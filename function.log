@@ -9337,3 +9337,126 @@
 2026-12-04 05:50:49 - INFO - root:main.py:734 - [订阅白名单] 匹配到 0 个频道
 2026-12-04 05:50:49 - INFO - root:main.py:738 - [汇总] 频道分类 6 个，总频道数 65，总URL数 396
 2026-12-04 05:50:49 - INFO - root:main.py:828 - [输出统计] 最终输出 65 频道 / 315 URL
+2026-12-04 18:53:43 - INFO - root:main.py:193 - [别名映射] 从 config/alias.txt 加载 10030 条别名规则
+2026-12-04 18:53:43 - INFO - root:main.py:666 - [抓取] 执行完整抓取流程，config.source_urls=5 个, hotel=True
+2026-12-04 18:53:44 - WARNING - root:main.py:87 - [EPG映射] 从 http://e.erw.cc/e.xml.gz 加载失败，尝试下一个源: 567 Server Error: Unknown Status for url: http://e.erw.cc/e.xml.gz
+2026-12-04 18:53:57 - INFO - root:main.py:85 - [EPG映射] 从 https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz 加载成功
+2026-12-04 18:53:58 - WARNING - root:main.py:87 - [EPG映射] 从 http://epg.51zmt.top:8000/e.xml.gz 加载失败，尝试下一个源: Not a gzipped file (b'<?')
+2026-12-04 18:53:58 - INFO - root:main.py:89 - [EPG映射] 共合并加载 529 个频道 ID
+2026-12-04 18:53:58 - INFO - root:main.py:303 - [抓取] 开始: http://145.239.65.119:20157/all.txt
+2026-12-04 18:53:58 - INFO - root:main.py:303 - [抓取] 开始: https://cdn.qd.je/live.m3u
+2026-12-04 18:53:58 - INFO - root:main.py:303 - [抓取] 开始: http://rihou.cc:567/gggg.nzk
+2026-12-04 18:53:58 - INFO - root:main.py:303 - [抓取] 开始: http://193.123.86.190:14888/TV/iptv.php
+2026-12-04 18:53:58 - INFO - root:main.py:303 - [抓取] 开始: https://gh.927223.xyz/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u
+2026-12-04 18:53:58 - ERROR - root:main.py:369 - [抓取] http://rihou.cc:567/gggg.nzk 网络错误: ClientConnectorDNSError: Cannot connect to host rihou.cc:567 ssl:default [No address associated with hostname]
+2026-12-04 18:53:58 - ERROR - root:main.py:369 - [抓取] http://145.239.65.119:20157/all.txt 网络错误: ClientConnectorError: Cannot connect to host 145.239.65.119:20157 ssl:default [Connect call failed ('145.239.65.119', 20157)]
+2026-12-04 18:53:58 - ERROR - root:main.py:369 - [抓取] https://cdn.qd.je/live.m3u 网络错误: ClientConnectorDNSError: Cannot connect to host cdn.qd.je:443 ssl:default [No address associated with hostname]
+2026-12-04 18:53:58 - INFO - root:main.py:312 - [抓取] http://193.123.86.190:14888/TV/iptv.php 获取成功，判断为m3u格式
+2026-12-04 18:53:58 - INFO - root:main.py:356 - [抓取] http://193.123.86.190:14888/TV/iptv.php 抓取成功，包含频道分类: 央视频道, 卫视频道, 睛彩频道, 咪视界, 历年春晚, 轮播
+2026-12-04 18:53:58 - INFO - root:main.py:357 - [抓取] http://193.123.86.190:14888/TV/iptv.php 共获取 188 个 URL
+2026-12-04 18:53:58 - INFO - root:main.py:363 - [抓取] http://193.123.86.190:14888/TV/iptv.php 样本频道: ['CCTV1', 'CCTV1', 'CCTV2', 'CCTV2', 'CCTV3', '安徽卫视', '安徽卫视', '北京卫视', '北京卫视', '重庆卫视']
+2026-12-04 18:53:58 - ERROR - root:main.py:369 - [抓取] https://gh.927223.xyz/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u 网络错误: ClientResponseError: 403, message='Forbidden', url='https://gh.927223.xyz/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u'
+2026-12-04 18:53:58 - INFO - root:main.py:385 - [抓取] 等待所有源完成...
+2026-12-04 18:53:58 - INFO - root:main.py:276 - [匹配统计] 模板 137 频道，在线 188 URL，匹配 62 URL
+2026-12-04 18:53:58 - INFO - root:main.py:673 - [酒店源] 开始抓取...
+2026-12-04 18:53:59 - INFO - fetch_hotel:fetch_hotel.py:69 - [酒店源] 共获取 404 个节点
+2026-12-04 18:53:59 - INFO - fetch_hotel:fetch_hotel.py:79 - [酒店源] 类型分布: {'hsmdtv': 13, 'jsmpeg': 63, 'txiptv': 196, 'zhgxtv': 132}
+2026-12-04 18:54:09 - INFO - fetch_hotel:fetch_hotel.py:272 - [酒店源] 延迟探测 404 个 host，存活 138，取最快 80 个
+2026-12-04 18:54:13 - INFO - fetch_hotel:fetch_hotel.py:306 - [酒店源] 解析完成，共 2016 个频道-URL 组合
+2026-12-04 18:54:13 - INFO - root:main.py:276 - [匹配统计] 模板 137 频道，在线 2016 URL，匹配 1595 URL
+2026-12-04 18:54:13 - INFO - root:main.py:688 - [酒店源] 匹配到 79 个频道
+2026-12-04 18:54:13 - INFO - root:main.py:693 - [组播源] 开始抓取...
+2026-12-04 18:54:13 - INFO - fetch_multicast:fetch_multicast.py:112 - [组播源] 共 990 条，保留 973 条（dead=0，省份过滤=0，运营商过滤=0）
+2026-12-04 18:54:13 - INFO - root:main.py:276 - [匹配统计] 模板 137 频道，在线 973 URL，匹配 484 URL
+2026-12-04 18:54:13 - INFO - root:main.py:707 - [组播源] 匹配到 81 个频道
+2026-12-04 18:54:13 - INFO - root:main.py:714 - [质量检测] 开始全量检测（无缓存模式）... enable_ffprobe=True, ffprobe_timeout=6s, min_resolution=1080
+2026-12-04 18:54:13 - INFO - check:check.py:714 - 开始质量检测，共 2141 个 URL，并发数 10，HTTP 超时 3.5s，FFprobe 启用，超时 6s
+2026-12-04 18:55:59 - INFO - check:check.py:699 - [质量检测] 进度: 100/2141 (4%)
+2026-12-04 18:57:53 - INFO - check:check.py:699 - [质量检测] 进度: 200/2141 (9%)
+2026-12-04 18:59:43 - INFO - check:check.py:699 - [质量检测] 进度: 300/2141 (14%)
+2026-12-04 19:01:23 - INFO - check:check.py:699 - [质量检测] 进度: 400/2141 (18%)
+2026-12-04 19:03:13 - INFO - check:check.py:699 - [质量检测] 进度: 500/2141 (23%)
+2026-12-04 19:05:03 - INFO - check:check.py:699 - [质量检测] 进度: 600/2141 (28%)
+2026-12-04 19:06:51 - INFO - check:check.py:699 - [质量检测] 进度: 700/2141 (32%)
+2026-12-04 19:08:31 - INFO - check:check.py:699 - [质量检测] 进度: 800/2141 (37%)
+2026-12-04 19:09:54 - INFO - check:check.py:699 - [质量检测] 进度: 900/2141 (42%)
+2026-12-04 19:11:19 - INFO - check:check.py:699 - [质量检测] 进度: 1000/2141 (46%)
+2026-12-04 19:13:02 - INFO - check:check.py:699 - [质量检测] 进度: 1100/2141 (51%)
+2026-12-04 19:14:28 - INFO - check:check.py:699 - [质量检测] 进度: 1200/2141 (56%)
+2026-12-04 19:15:52 - INFO - check:check.py:699 - [质量检测] 进度: 1300/2141 (60%)
+2026-12-04 19:17:37 - INFO - check:check.py:699 - [质量检测] 进度: 1400/2141 (65%)
+2026-12-04 19:19:07 - INFO - check:check.py:699 - [质量检测] 进度: 1500/2141 (70%)
+2026-12-04 19:20:35 - INFO - check:check.py:699 - [质量检测] 进度: 1600/2141 (74%)
+2026-12-04 19:21:52 - INFO - check:check.py:699 - [质量检测] 进度: 1700/2141 (79%)
+2026-12-04 19:23:06 - INFO - check:check.py:699 - [质量检测] 进度: 1800/2141 (84%)
+2026-12-04 19:24:35 - INFO - check:check.py:699 - [质量检测] 进度: 1900/2141 (88%)
+2026-12-04 19:25:57 - INFO - check:check.py:699 - [质量检测] 进度: 2000/2141 (93%)
+2026-12-04 19:27:13 - INFO - check:check.py:699 - [质量检测] 进度: 2100/2141 (98%)
+2026-12-04 19:27:51 - INFO - check:check.py:699 - [质量检测] 进度: 2141/2141 (100%)
+2026-12-04 19:27:51 - INFO - check:check.py:754 - 质量检测完成: 总计=2046 通过=619 失败=104 超时=1266 错误=57
+2026-12-04 19:27:51 - INFO - check:check.py:796 - 过滤后: 保留 420 个有效源，移除 1667 个失效源
+2026-12-04 19:27:51 - INFO - root:main.py:655 - [黑名单建议] 以下域名检测频繁失败，可考虑加入 url_blacklist：
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://cloud.sunrisecom.wang:8888  失败次数=106  (failed=3, timeout=103)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://111.193.236.179:8888  失败次数=79  (timeout=79)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://113.205.183.157:8001  失败次数=65  (failed=4, timeout=61)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://59.39.89.130:60901  失败次数=59  (failed=19, timeout=40)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://120.238.94.82:9901udp:  失败次数=58  (error=58)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://112.27.5.218:9901  失败次数=57  (timeout=57)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://120.198.86.186:9901  失败次数=56  (failed=1, timeout=55)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://180.212.220.96:8888  失败次数=52  (timeout=52)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://183.239.248.218:8181  失败次数=51  (timeout=51)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://139.211.217.79:9004  失败次数=45  (error=1, timeout=44)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://222.134.245.16:9901  失败次数=44  (failed=2, timeout=42)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://218.13.170.98:9901  失败次数=43  (timeout=43)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://120.238.84.45:9901  失败次数=41  (failed=1, timeout=40)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://222.86.13.180:9999  失败次数=37  (timeout=37)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://61.136.172.236:9901  失败次数=37  (timeout=37)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://223.78.65.165:9901  失败次数=36  (failed=11, timeout=25)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://59.173.120.157:7777  失败次数=35  (timeout=35)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://192.168.10.200:8008  失败次数=34  (timeout=34)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://221.226.51.220:50081  失败次数=33  (failed=3, timeout=30)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://113.25.252.226:9901  失败次数=33  (timeout=33)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://59.174.117.173:7777  失败次数=32  (timeout=32)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://61.162.52.6:8088  失败次数=32  (failed=8, timeout=24)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://111.59.24.227:8181  失败次数=32  (failed=14, timeout=18)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://139.227.221.147:9901  失败次数=31  (timeout=31)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://121.19.134.70:808  失败次数=31  (failed=3, timeout=28)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://175.0.71.18:8088  失败次数=30  (failed=1, timeout=29)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://101.18.28.97:808  失败次数=29  (failed=2, timeout=27)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://58.56.162.102:4466  失败次数=27  (failed=10, timeout=17)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://150.138.8.143  失败次数=26  (timeout=26)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://110.72.80.44:8181  失败次数=23  (failed=14, timeout=9)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://221.221.137.78:8000  失败次数=20  (timeout=20)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://113.90.154.189:9901  失败次数=18  (timeout=18)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://153.0.171.163:9901  失败次数=18  (timeout=18)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://111.4.82.49:8008  失败次数=16  (timeout=16)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://112.123.243.37:50085  失败次数=16  (failed=4, timeout=12)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://124.228.160.3:9901  失败次数=15  (timeout=15)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://60.223.94.153:9003  失败次数=12  (timeout=12)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://123.123.205.109:9998  失败次数=11  (failed=2, timeout=9)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://27.223.168.60:4000  失败次数=8  (timeout=8)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://123.114.17.174:8686  失败次数=8  (timeout=8)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://36.136.38.87:9901  失败次数=6  (failed=2, timeout=4)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://221.7.175.154:8445  失败次数=5  (timeout=5)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://123.123.194.32:9998  失败次数=4  (timeout=4)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://123.123.204.71:9998  失败次数=4  (timeout=4)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://119.39.9.8:9901  失败次数=3  (timeout=3)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://61.139.186.181:9003  失败次数=3  (timeout=3)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://144.123.220.43:80  失败次数=3  (timeout=3)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://113.9.150.10:9003  失败次数=2  (timeout=2)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://144.123.220.47:80  失败次数=1  (timeout=1)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://144.123.220.44:80  失败次数=1  (timeout=1)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://144.123.220.38:80  失败次数=1  (timeout=1)
+2026-12-04 19:27:51 - INFO - root:main.py:657 -   http://144.123.220.42:80  失败次数=1  (timeout=1)
+2026-12-04 19:27:51 - INFO - root:main.py:726 - [质量检测] 完成
+2026-12-04 19:27:51 - INFO - root:main.py:730 - [订阅白名单] 开始抓取保底源...
+2026-12-04 19:27:51 - INFO - root:main.py:303 - [抓取] 开始: http://192.168.1.31:2134
+2026-12-04 19:27:51 - INFO - root:main.py:303 - [抓取] 开始: http://192.168.1.31:18808/hoy-proxy.txt
+2026-12-04 19:27:51 - INFO - root:main.py:303 - [抓取] 开始: http://192.168.1.31:18080/channels.txt
+2026-12-04 19:28:01 - ERROR - root:main.py:367 - [抓取] http://192.168.1.31:2134 超时 (>10s)
+2026-12-04 19:28:01 - ERROR - root:main.py:367 - [抓取] http://192.168.1.31:18808/hoy-proxy.txt 超时 (>10s)
+2026-12-04 19:28:01 - ERROR - root:main.py:367 - [抓取] http://192.168.1.31:18080/channels.txt 超时 (>10s)
+2026-12-04 19:28:01 - INFO - root:main.py:276 - [匹配统计] 模板 137 频道，在线 0 URL，匹配 0 URL
+2026-12-04 19:28:01 - INFO - root:main.py:734 - [订阅白名单] 匹配到 0 个频道
+2026-12-04 19:28:01 - INFO - root:main.py:738 - [汇总] 频道分类 6 个，总频道数 63，总URL数 420
+2026-12-04 19:28:01 - INFO - root:main.py:828 - [输出统计] 最终输出 63 频道 / 317 URL
