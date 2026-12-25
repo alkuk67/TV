@@ -1,183 +1,334 @@
 公告-yuanzl77,#genre#
 www.776512.xyz,https://liuliuliu.tv/api/channels/233/stream
-更新时间：2026-12-24,https://gitlab.com/lr77/IPTV/-/raw/main/%E4%B8%BB%E8%A7%92.mp4
+更新时间：2026-12-25,https://gitlab.com/lr77/IPTV/-/raw/main/%E4%B8%BB%E8%A7%92.mp4
 请勿传播,https://liuliuliu.tv/api/channels/1997/stream
 央视频道,#genre#
-CCTV1,http://171.127.249.58:8084/rtp/226.0.2.153:9136$LR—IPV4【线路1】 【1920x1080@2550kbps 1Mbps】
-CCTV1,http://123.123.204.71:9998/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7541kbps 11Mbps】
-CCTV1,http://110.72.58.126:8181/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8859kbps 7Mbps】
-CCTV1,http://116.11.4.13:8181/tsfile/live/faacts/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@490kbps 469kbps】
-CCTV1,http://183.239.248.218:8181/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7413kbps 4Mbps】
-CCTV1,http://221.232.198.70:7777/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@7991kbps 4Mbps】
-CCTV1,http://113.90.154.189:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8643kbps 5Mbps】
-CCTV1,http://218.13.139.26:9901/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@7008kbps 3Mbps】
-CCTV2,http://61.138.99.166:1080/hls/2/index.m3u8$LR—IPV4【线路1】 【1920x1080@8062kbps 11Mbps】
-CCTV2,http://123.123.204.71:9998/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7699kbps 8Mbps】
-CCTV2,http://110.72.58.126:8181/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7817kbps 7Mbps】
-CCTV2,http://123.123.194.32:9998/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8292kbps 10Mbps】
-CCTV2,http://112.123.243.37:50085/tsfile/live/0002_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路5】 【1920x1080@8009kbps】
-CCTV3,http://171.127.249.58:8084/rtp/226.0.2.208:9576$LR—IPV4【线路1】 【1920x1080@2732kbps 2Mbps】
-CCTV3,http://116.11.4.13:8181/tsfile/live/faacts/0003_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@584kbps 229kbps】
-CCTV3,http://112.123.243.37:50085/tsfile/live/0003_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路3】 【1920x1080@7606kbps】
-CCTV4,http://171.127.249.58:8084/rtp/226.0.2.156:9160$LR—IPV4【线路1】 【1920x1080@2754kbps 1Mbps】
-CCTV4,http://110.72.58.126:8181/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7854kbps 6Mbps】
-CCTV4,http://221.221.137.78:9000/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8107kbps 6Mbps】
-CCTV4,http://61.138.99.166:1080/hls/4/index.m3u8$LR—IPV4【线路4】 【1920x1080@8134kbps 6Mbps】
-CCTV4,http://123.123.194.32:9998/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8100kbps 5Mbps】
-CCTV4,http://112.123.243.37:50085/tsfile/live/0004_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路6】 【1920x1080@7760kbps】
-CCTV4,http://221.232.198.25:7777/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@7798kbps】
-CCTV5,http://171.127.249.58:8084/rtp/226.0.2.209:9584$LR—IPV4【线路1】 【1920x1080@3050kbps 2Mbps】
-CCTV5,http://116.11.4.13:8181/tsfile/live/faacts/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@863kbps 691kbps】
-CCTV5,http://123.123.194.32:9998/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7839kbps 5Mbps】
-CCTV5,http://113.90.154.189:9901/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7511kbps 4Mbps】
-CCTV5,http://221.232.198.70:7777/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7850kbps 4Mbps】
-CCTV5,http://123.123.205.109:9998/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@7289kbps 3Mbps】
-CCTV5,http://112.123.243.37:50085/tsfile/live/0005_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路7】 【1920x1080@7979kbps】
-CCTV5,http://123.123.204.71:9998/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@7289kbps】
-CCTV5+,http://116.11.4.13:8181/tsfile/live/faacts/0016_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@561kbps 559kbps】
-CCTV5+,http://113.90.154.189:9901/tsfile/live/0018_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8036kbps 5Mbps】
-CCTV5+,http://120.238.84.45:9901/tsfile/live/1023_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@6383kbps 2Mbps】
-CCTV5+,http://221.221.137.78:9000/tsfile/live/0016_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@10270kbps 1Mbps】
-CCTV5+,http://61.138.99.166:1080/hls/16/index.m3u8$LR—IPV4【线路5】 【1920x1080@8024kbps】
-CCTV6,http://171.127.249.58:8084/rtp/226.0.2.210:9592$LR—IPV4【线路1】 【1920x1080@2363kbps 1Mbps】
-CCTV6,http://123.123.204.71:9998/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7096kbps 8Mbps】
-CCTV6,http://123.123.194.32:9998/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7448kbps 9Mbps】
-CCTV6,http://113.90.154.189:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7733kbps 4Mbps】
-CCTV6,http://123.123.205.109:9998/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7096kbps 1Mbps】
-CCTV6,http://221.232.198.70:7777/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@7453kbps 2Mbps】
-CCTV6,http://112.123.243.37:50085/tsfile/live/0007_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路7】 【1920x1080@8207kbps】
-CCTV7,http://171.127.249.58:8084/rtp/226.0.2.159:9184$LR—IPV4【线路1】 【1920x1080@3559kbps 1Mbps】
-CCTV7,http://113.90.154.189:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8093kbps 6Mbps】
-CCTV7,http://120.198.86.186:9901/tsfile/live/1027_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7991kbps 5Mbps】
-CCTV7,http://183.239.248.218:8181/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8086kbps 2Mbps】
-CCTV7,http://116.11.4.13:8181/tsfile/live/faacts/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@957kbps 382kbps】
-CCTV7,http://112.123.243.37:50085/tsfile/live/0008_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路6】 【1920x1080@7945kbps】
-CCTV8,http://113.90.154.189:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@7597kbps 7Mbps】
-CCTV8,http://221.232.198.70:7777/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8056kbps 6Mbps】
-CCTV8,http://111.4.82.49:8008/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8108kbps 2Mbps】
-CCTV8,http://112.123.243.37:50085/tsfile/live/0009_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路4】 【1920x1080@7191kbps】
-CCTV9,http://113.90.154.189:9901/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8220kbps 7Mbps】
-CCTV9,http://120.198.86.186:9901/tsfile/live/1029_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7881kbps 1Mbps】
-CCTV9,http://112.123.243.37:50085/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路3】 【1920x1080@8054kbps】
-CCTV9,http://116.11.4.13:8181/tsfile/live/faacts/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@833kbps 278kbps】
-CCTV10,http://171.127.249.58:8084/rtp/226.0.2.162:9208$LR—IPV4【线路1】 【1920x1080@3796kbps 1Mbps】
-CCTV10,http://113.90.154.189:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7749kbps 6Mbps】
-CCTV10,http://183.239.248.218:8181/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8114kbps 3Mbps】
-CCTV10,http://120.198.86.186:9901/tsfile/live/1030_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7395kbps 2Mbps】
-CCTV10,http://116.11.4.13:8181/tsfile/live/faacts/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@840kbps 226kbps】
-CCTV10,http://112.123.243.37:50085/tsfile/live/0011_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路6】 【1920x1080@8386kbps】
-CCTV11,http://116.11.4.13:8181/tsfile/live/faacts/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@2701kbps 2Mbps】
-CCTV11,http://183.239.248.218:8181/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8156kbps 5Mbps】
-CCTV11,http://221.232.198.70:7777/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8243kbps 4Mbps】
-CCTV11,http://113.90.154.189:9901/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8155kbps 3Mbps】
-CCTV11,http://111.4.82.49:8008/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8055kbps 2Mbps】
-CCTV11,http://120.238.84.45:9901/tsfile/live/1029_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@7874kbps 1Mbps】
-CCTV11,http://112.123.243.37:50085/tsfile/live/0012_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路7】 【1920x1080@8086kbps】
-CCTV11,http://219.140.5.106:7777/tsfile/live/1050_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@8259kbps 1Mbps】
-CCTV12,http://183.239.248.218:8181/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8116kbps 6Mbps】
-CCTV12,http://116.11.4.13:8181/tsfile/live/faacts/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@930kbps 603kbps】
-CCTV12,http://113.90.154.189:9901/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8193kbps 3Mbps】
-CCTV12,http://112.123.243.37:50085/tsfile/live/0013_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路4】 【1920x1080@8135kbps】
-CCTV12,http://61.138.99.166:1080/hls/12/index.m3u8$LR—IPV4【线路5】 【1920x1080@8077kbps】
-CCTV13,http://112.123.243.37:50085/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4 【1920x1080@8151kbps】
-CCTV14,http://171.127.249.58:8084/rtp/226.0.2.166:9240$LR—IPV4【线路1】 【1920x1080@2738kbps 715kbps】
-CCTV14,http://221.232.198.70:7777/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7601kbps 4Mbps】
-CCTV14,http://113.90.154.189:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7947kbps 2Mbps】
-CCTV14,http://116.11.4.13:8181/tsfile/live/faacts/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@890kbps 337kbps】
-CCTV14,http://112.123.243.37:50085/tsfile/live/0015_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路5】 【1920x1080@8139kbps】
-CCTV15,http://171.127.249.58:8084/rtp/226.0.2.32:8168$LR—IPV4【线路1】 【1920x1080@5562kbps 2Mbps】
-CCTV15,http://183.239.248.218:8181/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8241kbps 5Mbps】
-CCTV15,http://116.11.4.13:8181/tsfile/live/faacts/0015_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@456kbps 175kbps】
-CCTV15,http://112.123.243.37:50085/tsfile/live/0016_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路4】 【1920x1080@8096kbps】
-CCTV16,http://116.11.4.13:8181/tsfile/live/faacts/1021_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4 【1920x1080@526kbps】
-CCTV17,http://221.232.198.25:7777/tsfile/live/0112_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8157kbps 7Mbps】
-CCTV17,http://116.11.4.13:8181/tsfile/live/faacts/0019_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@534kbps 474kbps】
-CCTV17,http://221.232.198.70:7777/tsfile/live/0112_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8157kbps 3Mbps】
-CETV4,http://61.138.99.166:1080/hls/19/index.m3u8$LR—IPV4 【1920x1080@7932kbps 4Mbps】
+CCTV1,http://39.65.43.96:4002/udp/239.253.254.77:8000$LR—IPV4【线路1】 【1920x1080@7064kbps 3Mbps】
+CCTV1,http://39.65.101.217:4002/udp/239.253.254.77:8000$LR—IPV4【线路2】 【1920x1080@7214kbps 2Mbps】
+CCTV1,http://220.169.109.72:802/udp/239.76.253.151:9000$LR—IPV4【线路3】 【1920x1080@4086kbps 1Mbps】
+CCTV1,http://113.124.186.189:5006/udp/239.21.1.120:5002$LR—IPV4【线路4】 【1920x1080@4146kbps 2Mbps】
+CCTV1,http://110.72.58.126:8181/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7904kbps 14Mbps】
+CCTV1,http://183.239.248.218:8181/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8015kbps 14Mbps】
+CCTV1,http://123.123.205.109:9998/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8255kbps 9Mbps】
+CCTV1,http://116.11.4.13:8181/tsfile/live/faacts/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@457kbps 1Mbps】
+CCTV2,http://27.223.169.172:4002/udp/239.253.254.232:8000$LR—IPV4【线路1】 【1920x1080@6846kbps 3Mbps】
+CCTV2,http://39.65.43.96:4002/udp/239.253.254.232:8000$LR—IPV4【线路2】 【1920x1080@6835kbps 3Mbps】
+CCTV2,http://125.47.143.11:10000/rtp/225.1.4.74:1103$LR—IPV4【线路3】 【1920x1080@6786kbps 3Mbps】
+CCTV2,http://39.88.174.239:4002/udp/239.253.254.232:8000$LR—IPV4【线路4】 【1920x1080@6875kbps 2Mbps】
+CCTV2,http://39.65.101.217:4002/udp/239.253.254.232:8000$LR—IPV4【线路5】 【1920x1080@6943kbps 2Mbps】
+CCTV2,http://220.169.109.72:802/udp/239.76.246.152:1234$LR—IPV4【线路6】 【1920x1080@6497kbps 2Mbps】
+CCTV2,http://113.124.186.189:5006/udp/239.21.1.151:5002$LR—IPV4【线路7】 【1920x1080@4229kbps 2Mbps】
+CCTV2,http://220.169.109.72:802/udp/239.76.253.152:9000$LR—IPV4【线路8】 【1920x1080@6293kbps 2Mbps】
+CCTV3,http://39.65.43.96:4002/udp/239.253.254.191:8000$LR—IPV4【线路1】 【1920x1080@7081kbps 3Mbps】
+CCTV3,http://39.88.174.239:4002/udp/239.253.254.191:8000$LR—IPV4【线路2】 【1920x1080@7274kbps 2Mbps】
+CCTV3,http://39.65.101.217:4002/udp/239.253.254.191:8000$LR—IPV4【线路3】 【1920x1080@6939kbps 2Mbps】
+CCTV3,http://220.169.109.72:802/udp/239.76.253.153:9000$LR—IPV4【线路4】 【1920x1080@6203kbps 2Mbps】
+CCTV3,http://27.223.169.172:4002/udp/239.253.254.191:8000$LR—IPV4【线路5】 【1920x1080@7150kbps 2Mbps】
+CCTV4,http://27.223.169.172:4002/udp/239.253.254.187:8000$LR—IPV4【线路1】 【1920x1080@6995kbps 3Mbps】
+CCTV4,http://39.88.174.239:4002/udp/239.253.254.111:8000$LR—IPV4【线路2】 【1920x1080@6812kbps 3Mbps】
+CCTV4,http://113.124.186.189:5006/udp/239.21.1.154:5002$LR—IPV4【线路3】 【1920x1080@4577kbps 2Mbps】
+CCTV4,http://39.88.174.239:4002/udp/239.253.254.187:8000$LR—IPV4【线路4】 【1920x1080@6840kbps 3Mbps】
+CCTV4,http://39.88.174.239:4002/udp/239.253.254.186:8000$LR—IPV4【线路5】 【1920x1080@7033kbps 3Mbps】
+CCTV4,http://39.65.101.217:4002/udp/239.253.254.187:8000$LR—IPV4【线路6】 【1920x1080@6919kbps 3Mbps】
+CCTV4,http://39.65.43.96:4002/udp/239.253.254.111:8000$LR—IPV4【线路7】 【1920x1080@6673kbps 2Mbps】
+CCTV4,http://220.169.109.72:802/udp/239.76.245.195:1234$LR—IPV4【线路8】 【1920x1080@6370kbps 1Mbps】
+CCTV5,http://39.88.174.239:4002/udp/239.253.254.192:8000$LR—IPV4【线路1】 【1920x1080@6060kbps 3Mbps】
+CCTV5,http://220.169.109.72:802/udp/239.76.253.155:9000$LR—IPV4【线路2】 【1920x1080@5466kbps 2Mbps】
+CCTV5,http://125.47.143.11:10000/rtp/225.1.4.159:1195$LR—IPV4【线路3】 【1920x1080@7110kbps 3Mbps】
+CCTV5,http://27.223.169.172:4002/udp/239.253.254.192:8000$LR—IPV4【线路4】 【1920x1080@7556kbps 3Mbps】
+CCTV5,http://39.65.101.217:4002/udp/239.253.254.192:8000$LR—IPV4【线路5】 【1920x1080@7601kbps 3Mbps】
+CCTV5,http://39.65.43.96:4002/udp/239.253.254.192:8000$LR—IPV4【线路6】 【1920x1080@7679kbps 2Mbps】
+CCTV5,http://113.124.186.189:5006/udp/239.21.2.46:5002$LR—IPV4【线路7】 【1920x1080@4673kbps 2Mbps】
+CCTV5,http://116.11.4.13:8181/tsfile/live/faacts/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@1163kbps 2Mbps】
+CCTV5+,http://220.169.109.72:802/udp/239.76.246.168:1234$LR—IPV4【线路1】 【1920x1080@3850kbps 2Mbps】
+CCTV5+,http://39.88.174.239:4002/udp/239.253.254.80:8000$LR—IPV4【线路2】 【1920x1080@6504kbps 2Mbps】
+CCTV5+,http://39.65.43.96:4002/udp/239.253.254.80:8000$LR—IPV4【线路3】 【1920x1080@6830kbps 2Mbps】
+CCTV5+,http://27.223.169.172:4002/udp/239.253.254.80:8000$LR—IPV4【线路4】 【1920x1080@7083kbps 2Mbps】
+CCTV5+,http://113.124.186.189:5006/udp/239.21.1.142:5002$LR—IPV4【线路5】 【1920x1080@5233kbps 2Mbps】
+CCTV5+,http://113.206.103.227:8089/newlive/live/hls/6/live.m3u8$LR—IPV4【线路6】 【1920x1080@8204kbps 11Mbps】
+CCTV5+,http://118.122.144.115:8888/newlive/live/hls/6/live.m3u8$LR—IPV4【线路7】 【1920x1080@8181kbps 9Mbps】
+CCTV5+,http://113.205.161.214:8089/newlive/live/hls/6/live.m3u8$LR—IPV4【线路8】 【1920x1080@8204kbps 3Mbps】
+CCTV6,http://39.88.174.239:4002/udp/239.253.254.193:8000$LR—IPV4【线路1】 【1920x1080@6209kbps 3Mbps】
+CCTV6,http://39.65.101.217:4002/udp/239.253.254.193:8000$LR—IPV4【线路2】 【1920x1080@7080kbps 3Mbps】
+CCTV6,http://113.124.186.189:5006/udp/239.21.2.47:5002$LR—IPV4【线路3】 【1920x1080@4161kbps 2Mbps】
+CCTV6,http://125.47.143.11:10000/rtp/225.1.4.160:1196$LR—IPV4【线路4】 【1920x1080@6941kbps 2Mbps】
+CCTV6,http://27.223.169.172:4002/udp/239.253.254.193:8000$LR—IPV4【线路5】 【1920x1080@7594kbps 2Mbps】
+CCTV6,http://220.169.109.72:802/udp/239.76.246.156:1234$LR—IPV4【线路6】 【1920x1080@6267kbps 2Mbps】
+CCTV6,http://113.206.103.227:8089/newlive/live/hls/7/live.m3u8$LR—IPV4【线路7】 【1920x1080@7862kbps 12Mbps】
+CCTV6,http://113.205.161.214:8089/newlive/live/hls/7/live.m3u8$LR—IPV4【线路8】 【1920x1080@7862kbps 7Mbps】
+CCTV7,http://39.88.174.239:4002/udp/239.253.254.233:8000$LR—IPV4【线路1】 【1920x1080@6878kbps 3Mbps】
+CCTV7,http://39.65.101.217:4002/udp/239.253.254.233:8000$LR—IPV4【线路2】 【1920x1080@6762kbps 2Mbps】
+CCTV7,http://113.124.186.189:5006/udp/239.21.1.152:5002$LR—IPV4【线路3】 【1920x1080@4945kbps 2Mbps】
+CCTV7,http://123.123.204.71:9998/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8370kbps 9Mbps】
+CCTV7,http://123.123.205.109:9998/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8370kbps 9Mbps】
+CCTV7,http://183.239.248.218:8181/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8712kbps 9Mbps】
+CCTV7,http://123.123.194.32:9998/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8694kbps 8Mbps】
+CCTV7,http://61.162.52.6:8088/newlive/live/hls/8/live.m3u8$LR—IPV4【线路8】 【1920x1080@8103kbps 8Mbps】
+CCTV8,http://220.169.109.72:802/udp/239.76.246.158:1234$LR—IPV4【线路1】 【1920x1080@3489kbps 2Mbps】
+CCTV8,http://39.88.174.239:4002/udp/239.253.254.194:8000$LR—IPV4【线路2】 【1920x1080@6690kbps 3Mbps】
+CCTV8,http://39.65.43.96:4002/udp/239.253.254.194:8000$LR—IPV4【线路3】 【1920x1080@6974kbps 3Mbps】
+CCTV8,http://27.223.169.172:4002/udp/239.253.254.194:8000$LR—IPV4【线路4】 【1920x1080@6688kbps 2Mbps】
+CCTV8,http://39.65.101.217:4002/udp/239.253.254.194:8000$LR—IPV4【线路5】 【1920x1080@6692kbps 2Mbps】
+CCTV8,http://113.124.186.189:5006/udp/239.21.2.48:5002$LR—IPV4【线路6】 【1920x1080@3870kbps 2Mbps】
+CCTV8,http://123.123.204.71:9998/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@7056kbps 8Mbps】
+CCTV8,http://61.162.52.6:8088/newlive/live/hls/9/live.m3u8$LR—IPV4【线路8】 【1920x1080@8527kbps 8Mbps】
+CCTV9,http://39.65.101.217:4002/udp/239.253.254.79:8000$LR—IPV4【线路1】 【1920x1080@6847kbps 3Mbps】
+CCTV9,http://39.65.43.96:4002/udp/239.253.254.79:8000$LR—IPV4【线路2】 【1920x1080@6879kbps 3Mbps】
+CCTV9,http://27.223.169.172:4002/udp/239.253.254.79:8000$LR—IPV4【线路3】 【1920x1080@6727kbps 2Mbps】
+CCTV9,http://123.123.194.32:9998/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8311kbps 9Mbps】
+CCTV9,http://123.123.205.109:9998/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8311kbps 8Mbps】
+CCTV9,http://59.174.118.69:7777/tsfile/live/1048_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8199kbps 432kbps】
+CCTV9,http://59.175.10.132:7777/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@7898kbps】
+CCTV10,http://27.223.169.172:4002/udp/239.253.254.234:8000$LR—IPV4【线路1】 【1920x1080@4836kbps 2Mbps】
+CCTV10,http://39.88.174.239:4002/udp/239.253.254.234:8000$LR—IPV4【线路2】 【1920x1080@6988kbps 3Mbps】
+CCTV10,http://39.65.101.217:4002/udp/239.253.254.234:8000$LR—IPV4【线路3】 【1920x1080@6943kbps 2Mbps】
+CCTV10,http://125.47.143.11:10000/rtp/225.1.4.78:1107$LR—IPV4【线路4】 【1920x1080@6950kbps 2Mbps】
+CCTV10,http://113.124.186.189:5006/udp/239.21.1.155:5002$LR—IPV4【线路5】 【1920x1080@4242kbps 2Mbps】
+CCTV10,http://220.169.109.72:802/udp/239.76.246.160:1234$LR—IPV4【线路6】 【1920x1080@6339kbps 2Mbps】
+CCTV10,http://123.123.194.32:9998/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@7731kbps 9Mbps】
+CCTV10,http://123.123.205.109:9998/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@7731kbps 7Mbps】
+CCTV11,http://39.65.101.217:4002/udp/239.253.254.169:8000$LR—IPV4【线路1】 【1920x1080@7027kbps 2Mbps】
+CCTV11,http://27.223.169.172:4002/udp/239.253.254.169:8000$LR—IPV4【线路2】 【1920x1080@6855kbps 2Mbps】
+CCTV11,http://125.47.143.11:10000/rtp/225.1.4.215:1268$LR—IPV4【线路3】 【1920x1080@6327kbps 2Mbps】
+CCTV11,http://220.169.109.72:802/udp/239.76.245.251:1234$LR—IPV4【线路4】 【1920x1080@6392kbps 2Mbps】
+CCTV11,http://123.123.205.109:9998/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8287kbps 10Mbps】
+CCTV11,http://123.123.204.71:9998/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8006kbps 9Mbps】
+CCTV11,http://123.123.194.32:9998/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8287kbps 8Mbps】
+CCTV11,http://183.239.248.218:8181/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@8152kbps 2Mbps】
+CCTV12,http://220.169.109.72:802/udp/239.76.246.162:1234$LR—IPV4【线路1】 【1920x1080@4364kbps 2Mbps】
+CCTV12,http://39.65.101.217:4002/udp/239.253.254.235:8000$LR—IPV4【线路2】 【1920x1080@6953kbps 3Mbps】
+CCTV12,http://39.88.174.239:4002/udp/239.253.254.235:8000$LR—IPV4【线路3】 【1920x1080@6868kbps 2Mbps】
+CCTV12,http://123.123.205.109:9998/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8043kbps 10Mbps】
+CCTV12,http://123.123.194.32:9998/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8220kbps 10Mbps】
+CCTV12,http://183.239.248.218:8181/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8154kbps 3Mbps】
+CCTV12,http://118.122.144.115:8888/newlive/live/hls/13/live.m3u8$LR—IPV4【线路7】 【1920x1080@8078kbps 1Mbps】
+CCTV13,http://125.47.143.11:10000/rtp/225.1.4.113:1293$LR—IPV4【线路1】 【1920x1080@6112kbps 3Mbps】
+CCTV13,http://39.65.101.217:4002/udp/239.253.254.175:8000$LR—IPV4【线路2】 【1920x1080@6714kbps 3Mbps】
+CCTV13,http://39.88.174.239:4002/udp/239.253.254.175:8000$LR—IPV4【线路3】 【1920x1080@6865kbps 3Mbps】
+CCTV13,http://27.223.169.172:4002/udp/239.253.254.175:8000$LR—IPV4【线路4】 【1920x1080@6873kbps 2Mbps】
+CCTV13,http://220.169.109.72:802/udp/239.76.253.93:9000$LR—IPV4【线路5】 【1920x1080@6510kbps 2Mbps】
+CCTV13,http://113.124.186.189:5006/udp/239.21.2.3:5002$LR—IPV4【线路6】 【1920x1080@4594kbps 2Mbps】
+CCTV13,http://220.169.109.72:802/udp/239.76.246.93:1234$LR—IPV4【线路7】 【1920x1080@6271kbps 945kbps】
+CCTV13,http://123.123.205.109:9998/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@8159kbps 9Mbps】
+CCTV14,http://220.169.109.72:802/udp/239.76.253.164:9000$LR—IPV4【线路1】 【1920x1080@3218kbps 2Mbps】
+CCTV14,http://39.65.101.217:4002/udp/239.253.254.236:8000$LR—IPV4【线路2】 【1920x1080@7074kbps 3Mbps】
+CCTV14,http://39.88.174.239:4002/udp/239.253.254.236:8000$LR—IPV4【线路3】 【1920x1080@7130kbps 3Mbps】
+CCTV14,http://39.65.43.96:4002/udp/239.253.254.236:8000$LR—IPV4【线路4】 【1920x1080@6899kbps 2Mbps】
+CCTV14,http://27.223.169.172:4002/udp/239.253.254.236:8000$LR—IPV4【线路5】 【1920x1080@7061kbps 2Mbps】
+CCTV14,http://113.124.186.189:5006/udp/239.21.1.157:5002$LR—IPV4【线路6】 【1920x1080@5080kbps 2Mbps】
+CCTV14,http://123.123.194.32:9998/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8137kbps 6Mbps】
+CCTV14,http://123.123.204.71:9998/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@8144kbps 8Mbps】
+CCTV15,http://39.88.174.239:4002/udp/239.253.254.170:8000$LR—IPV4【线路1】 【1920x1080@6980kbps 3Mbps】
+CCTV15,http://39.65.101.217:4002/udp/239.253.254.170:8000$LR—IPV4【线路2】 【1920x1080@6836kbps 3Mbps】
+CCTV15,http://125.47.143.11:10000/rtp/225.1.4.216:1269$LR—IPV4【线路3】 【1920x1080@6976kbps 2Mbps】
+CCTV15,http://220.169.109.72:802/udp/239.76.245.252:1234$LR—IPV4【线路4】 【1920x1080@6052kbps 2Mbps】
+CCTV15,http://183.239.248.218:8181/tsfile/live/0015_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8053kbps 8Mbps】
+CCTV15,http://219.140.5.106:7777/tsfile/live/1054_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8050kbps】
+CCTV16,http://220.169.109.72:802/udp/239.76.246.214:1234$LR—IPV4【线路1】 【3840x2160@6097kbps 2Mbps】
+CCTV16,http://220.169.109.72:802/udp/239.76.246.98:1234$LR—IPV4【线路2】 【1920x1080@6080kbps 705kbps】
+CCTV17,http://39.65.43.96:4002/udp/239.253.254.168:8000$LR—IPV4【线路1】 【1920x1080@6680kbps 3Mbps】
+CCTV17,http://39.88.174.239:4002/udp/239.253.254.168:8000$LR—IPV4【线路2】 【1920x1080@7187kbps 2Mbps】
+CCTV17,http://27.223.169.172:4002/udp/239.253.254.168:8000$LR—IPV4【线路3】 【1920x1080@7172kbps 2Mbps】
+CCTV17,http://113.124.186.189:5006/udp/239.21.1.186:5002$LR—IPV4【线路4】 【1920x1080@4762kbps 1Mbps】
+CCTV17,http://59.173.123.158:7777/tsfile/live/1073_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8096kbps 645kbps】
+CETV1,http://113.124.186.189:5006/udp/239.21.2.7:5002$LR—IPV4【线路1】 【1920x1080@4498kbps 2Mbps】
+CETV1,http://39.88.174.239:4002/udp/239.253.254.110:8000$LR—IPV4【线路2】 【1920x1080@7048kbps 2Mbps】
+CETV1,http://39.65.101.217:4002/udp/239.253.254.110:8000$LR—IPV4【线路3】 【1920x1080@6711kbps 2Mbps】
+CETV1,http://39.65.43.96:4002/udp/239.253.254.110:8000$LR—IPV4【线路4】 【1920x1080@6914kbps 639kbps】
+CETV4,http://39.65.43.96:4002/udp/239.253.254.116:8000$LR—IPV4【线路1】 【1920x1080@7004kbps 2Mbps】
+CETV4,http://27.223.169.172:4002/udp/239.253.254.116:8000$LR—IPV4【线路2】 【1920x1080@8359kbps 3Mbps】
+CETV4,http://39.88.174.239:4002/udp/239.253.254.116:8000$LR—IPV4【线路3】 【1920x1080@8211kbps 3Mbps】
+CETV4,http://39.65.101.217:4002/udp/239.253.254.116:8000$LR—IPV4【线路4】 【1920x1080@7010kbps 2Mbps】
 广东频道,#genre#
-广东体育,http://120.238.84.45:9901/tsfile/live/1012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4 【1920x1080@7825kbps 1Mbps】
-深圳卫视,http://171.127.249.58:8084/rtp/226.0.2.147:9088$LR—IPV4【线路1】 【1920x1080@3694kbps 1Mbps】
-深圳卫视,http://110.72.58.126:8181/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7504kbps 8Mbps】
-深圳卫视,http://61.138.99.166:1080/hls/76/index.m3u8$LR—IPV4【线路3】 【1920x1080@8185kbps 9Mbps】
+深圳卫视,http://39.88.174.239:4002/udp/239.253.254.91:8000$LR—IPV4【线路1】 【1920x1080@7087kbps 3Mbps】
+深圳卫视,http://39.65.43.96:4002/udp/239.253.254.91:8000$LR—IPV4【线路2】 【1920x1080@6941kbps 2Mbps】
+深圳卫视,http://220.169.109.72:802/udp/239.76.253.188:9000$LR—IPV4【线路3】 【1920x1080@6682kbps 2Mbps】
+深圳卫视,http://220.169.109.72:802/udp/239.76.246.188:1234$LR—IPV4【线路4】 【1920x1080@6219kbps 2Mbps】
+深圳卫视,http://27.223.169.172:4002/udp/239.253.254.91:8000$LR—IPV4【线路5】 【1920x1080@6828kbps 2Mbps】
+深圳卫视,http://113.124.186.189:5006/udp/239.21.1.93:5002$LR—IPV4【线路6】 【1920x1080@5809kbps 2Mbps】
+深圳卫视,http://123.123.194.32:9998/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8362kbps 10Mbps】
+深圳卫视,http://110.72.58.126:8181/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@7598kbps 6Mbps】
 卫视频道,#genre#
-湖南卫视,http://110.72.58.126:8181/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@7276kbps 8Mbps】
-湖南卫视,http://221.232.198.25:7777/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7834kbps 1Mbps】
-湖南卫视,http://112.123.243.37:50085/tsfile/live/1002_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路3】 【1920x1080@8117kbps】
-浙江卫视,http://171.127.249.58:8084/rtp/226.0.2.144:9064$LR—IPV4【线路1】 【1920x1080@3452kbps 1Mbps】
-浙江卫视,http://110.72.58.126:8181/tsfile/live/0124_2.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7793kbps 5Mbps】
-浙江卫视,http://183.239.248.218:8181/tsfile/live/0124_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7733kbps 4Mbps】
-浙江卫视,http://112.123.243.37:50085/tsfile/live/0019_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路4】 【1920x1080@8214kbps】
-东方卫视,http://61.138.99.166:1080/hls/66/index.m3u8$LR—IPV4【线路1】 【1920x1080@8497kbps】
-东方卫视,http://112.123.243.37:50085/tsfile/live/0124_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路2】 【1920x1080@7447kbps】
-北京卫视,http://171.127.249.58:8084/rtp/226.0.2.177:9328$LR—IPV4【线路1】 【1920x1080@4880kbps 2Mbps】
-北京卫视,http://110.72.58.126:8181/tsfile/live/0122_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7627kbps 5Mbps】
-北京卫视,http://219.140.5.106:7777/tsfile/live/1063_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8110kbps 3Mbps】
-北京卫视,http://112.123.243.37:50085/tsfile/live/0127_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路4】 【1920x1080@8161kbps】
-江苏卫视,http://171.127.249.58:8084/rtp/226.0.2.176:9320$LR—IPV4【线路1】 【1920x1080@4636kbps 1Mbps】
-江苏卫视,http://61.138.99.166:1080/hls/61/index.m3u8$LR—IPV4【线路2】 【1920x1080@7431kbps 5Mbps】
-江苏卫视,http://112.123.243.37:50085/tsfile/live/0017_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路3】 【1920x1080@7918kbps】
-安徽卫视,http://171.127.249.58:8084/rtp/226.0.2.145:9072$LR—IPV4【线路1】 【1920x1080@4378kbps 2Mbps】
-安徽卫视,http://42.227.91.32:9003/hls/34/index.m3u8$LR—IPV4【线路2】 【1920x1080@8126kbps 4Mbps】
-安徽卫视,http://120.238.84.45:9901/tsfile/live/1060_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7835kbps 2Mbps】
-重庆卫视,http://171.127.249.58:8084/rtp/226.0.2.174:9304$LR—IPV4【线路1】 【1920x1080@3410kbps 2Mbps】
-重庆卫视,http://183.239.248.218:8181/tsfile/live/0142_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7923kbps 6Mbps】
-四川卫视,http://171.127.249.58:8084/rtp/226.0.2.179:9344$LR—IPV4【线路1】 【1920x1080@5188kbps 1Mbps】
-四川卫视,http://110.72.58.126:8181/tsfile/live/0123_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7617kbps 8Mbps】
-东南卫视,http://171.127.249.58:8084/rtp/226.0.2.188:9416$LR—IPV4 【1920x1080@4942kbps 2Mbps】
-深圳卫视,http://112.123.243.37:50085/tsfile/live/1000_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4
-广东卫视,http://171.127.249.58:8084/rtp/226.0.2.146:9080$LR—IPV4【线路1】 【1920x1080@5182kbps 2Mbps】
-广东卫视,http://110.72.58.126:8181/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7490kbps 6Mbps】
-广东卫视,http://183.239.248.218:8181/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8526kbps 1Mbps】
-广东卫视,http://112.123.243.37:50085/tsfile/live/0135_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路4】 【1920x1080@8130kbps】
-广西卫视,http://171.127.249.58:8084/rtp/226.0.2.231:9760$LR—IPV4 【1920x1080@4201kbps 2Mbps】
-甘肃卫视,http://171.127.249.58:8084/rtp/226.0.2.55:8352$LR—IPV4【线路1】 【1920x1080@5623kbps 2Mbps】
-甘肃卫视,http://42.227.91.32:9003/hls/51/index.m3u8$LR—IPV4【线路2】 【1920x1080@7970kbps 742kbps】
-贵州卫视,http://171.127.249.58:8084/rtp/226.0.2.180:9352$LR—IPV4【线路1】 【1920x1080@3593kbps 2Mbps】
-贵州卫视,http://112.123.243.37:50085/tsfile/live/0130_2.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路2】 【1920x1080@6297kbps】
-河北卫视,http://171.127.249.58:8084/rtp/226.0.2.178:9336$LR—IPV4【线路1】 【1920x1080@5172kbps 1Mbps】
-河北卫视,http://61.138.99.166:1080/hls/78/index.m3u8$LR—IPV4【线路2】 【1920x1080@8254kbps 10Mbps】
-河北卫视,http://120.238.84.45:9901/tsfile/live/1064_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7883kbps】
-河北卫视,http://112.123.243.37:50085/tsfile/live/0018_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路4】 【1920x1080@7439kbps】
-河南卫视,http://171.127.249.58:8084/rtp/226.0.2.52:8328$LR—IPV4 【1920x1080@4304kbps 1Mbps】
-黑龙江卫视,http://171.127.249.58:8084/rtp/226.0.2.151:9120$LR—IPV4【线路1】 【1920x1080@4884kbps 2Mbps】
-黑龙江卫视,http://112.123.243.37:50085/tsfile/live/0142_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路2】 【1920x1080@8026kbps】
-湖北卫视,http://171.127.249.58:8084/rtp/226.0.2.150:9112$LR—IPV4【线路1】 【1920x1080@5191kbps 2Mbps】
-湖北卫视,http://110.72.58.126:8181/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7601kbps 8Mbps】
-湖北卫视,http://221.232.198.25:7777/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8206kbps 6Mbps】
-湖北卫视,http://219.140.4.76:7777/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8144kbps 2Mbps】
-湖北卫视,http://219.140.7.249:7777/tsfile/live/1056_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8497kbps 3Mbps】
-湖北卫视,http://59.175.10.132:7777/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8206kbps 1Mbps】
-江西卫视,http://171.127.249.58:8084/rtp/226.0.2.54:8344$LR—IPV4【线路1】 【1920x1080@4524kbps 1Mbps】
-江西卫视,http://221.232.198.25:7777/tsfile/live/0138_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7920kbps 6Mbps】
-江西卫视,http://219.140.5.106:7777/tsfile/live/1072_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8040kbps 3Mbps】
-江西卫视,http://221.232.198.70:7777/tsfile/live/0138_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7920kbps 5Mbps】
-吉林卫视,http://171.127.249.58:8084/rtp/226.0.2.58:8376$LR—IPV4【线路1】 【1920x1080@4779kbps 1Mbps】
-吉林卫视,http://120.238.84.45:9901/tsfile/live/1066_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8067kbps 2Mbps】
-辽宁卫视,http://171.127.249.58:8084/rtp/226.0.2.173:9296$LR—IPV4【线路1】 【1920x1080@3656kbps 2Mbps】
-辽宁卫视,http://111.4.82.49:8008/tsfile/live/0121_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@5305kbps 2Mbps】
-辽宁卫视,http://42.227.91.32:9003/hls/42/index.m3u8$LR—IPV4【线路3】 【1920x1080@8045kbps 1Mbps】
-辽宁卫视,http://121.19.134.70:808/tsfile/live/1017_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7043kbps 1Mbps】
-辽宁卫视,http://59.174.118.69:7777/tsfile/live/1070_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@6080kbps 2Mbps】
-辽宁卫视,http://61.138.99.166:1080/hls/72/index.m3u8$LR—IPV4【线路6】 【1920x1080@7995kbps】
-辽宁卫视,http://112.123.243.37:50085/tsfile/live/0126_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路7】 【1920x1080@7117kbps】
-山东卫视,http://171.127.249.58:8084/rtp/226.0.2.149:9104$LR—IPV4【线路1】 【1920x1080@4533kbps 2Mbps】
-山东卫视,http://110.72.58.126:8181/tsfile/live/0131_2.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7811kbps 8Mbps】
-山东卫视,http://112.123.243.37:50085/tsfile/live/0122_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路3】 【1920x1080@7927kbps】
-天津卫视,http://171.127.249.58:8084/rtp/226.0.2.148:9096$LR—IPV4【线路1】 【1920x1080@3781kbps 2Mbps】
-天津卫视,http://110.72.58.126:8181/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7653kbps 8Mbps】
-天津卫视,http://59.174.118.69:7777/tsfile/live/1067_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7984kbps 498kbps】
-天津卫视,http://42.227.91.32:9003/hls/32/index.m3u8$LR—IPV4【线路4】 【1920x1080@8099kbps 1Mbps】
-天津卫视,http://219.140.5.106:7777/tsfile/live/1067_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7984kbps 1Mbps】
-天津卫视,http://112.123.243.37:50085/tsfile/live/0128_1.m3u8?key=txiptv&playlive=0&authid=0$LR—IPV4【线路6】 【1920x1080@8025kbps】
-新疆卫视,http://171.127.249.58:8084/rtp/226.0.2.67:8448$LR—IPV4 【1920x1080@4557kbps 2Mbps】
-西藏卫视,http://171.127.249.58:8084/rtp/226.0.2.66:8440$LR—IPV4 【1920x1080@5085kbps 2Mbps】
-兵团卫视,http://171.127.249.58:8084/rtp/226.0.2.62:8408$LR—IPV4 【1920x1080@4537kbps 2Mbps】
+湖南卫视,http://39.65.43.96:4002/udp/239.253.254.82:8000$LR—IPV4【线路1】 【1920x1080@6745kbps 2Mbps】
+湖南卫视,http://39.88.174.239:4002/udp/239.253.254.82:8000$LR—IPV4【线路2】 【1920x1080@7780kbps 2Mbps】
+湖南卫视,http://39.65.101.217:4002/udp/239.253.254.82:8000$LR—IPV4【线路3】 【1920x1080@6854kbps 2Mbps】
+湖南卫视,http://27.223.169.172:4002/udp/239.253.254.28:8000$LR—IPV4【线路4】 【3840x2160@7464kbps 2Mbps】
+湖南卫视,http://39.65.101.217:4002/udp/239.253.254.28:8000$LR—IPV4【线路5】 【3840x2160@7226kbps 2Mbps】
+湖南卫视,http://220.169.109.72:802/udp/239.76.246.63:1234$LR—IPV4【线路6】 【3840x2160@9310kbps 2Mbps】
+湖南卫视,http://220.169.109.72:802/udp/239.76.253.101:9000$LR—IPV4【线路7】 【1920x1080@5217kbps 2Mbps】
+湖南卫视,http://113.124.186.189:5006/udp/239.21.1.158:5002$LR—IPV4【线路8】 【1920x1080@5206kbps 2Mbps】
+浙江卫视,http://27.223.169.172:4002/udp/239.253.254.84:8000$LR—IPV4【线路1】 【1920x1080@4767kbps 2Mbps】
+浙江卫视,http://39.65.43.96:4002/udp/239.253.254.84:8000$LR—IPV4【线路2】 【1920x1080@6487kbps 3Mbps】
+浙江卫视,http://220.169.109.72:802/udp/239.76.246.182:1234$LR—IPV4【线路3】 【1920x1080@5461kbps 2Mbps】
+浙江卫视,http://39.65.101.217:4002/udp/239.253.254.84:8000$LR—IPV4【线路4】 【1920x1080@6648kbps 2Mbps】
+浙江卫视,http://39.88.174.239:4002/udp/239.253.254.84:8000$LR—IPV4【线路5】 【1920x1080@6812kbps 2Mbps】
+浙江卫视,http://113.124.186.189:5006/udp/239.21.1.90:5002$LR—IPV4【线路6】 【1920x1080@4955kbps 2Mbps】
+浙江卫视,http://110.72.58.126:8181/tsfile/live/0124_2.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8091kbps 7Mbps】
+浙江卫视,http://183.239.248.218:8181/tsfile/live/0124_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@8433kbps 1Mbps】
+东方卫视,http://39.88.174.239:4002/udp/239.253.254.86:8000$LR—IPV4【线路1】 【1920x1080@6510kbps 2Mbps】
+东方卫视,http://39.65.43.96:4002/udp/239.253.254.86:8000$LR—IPV4【线路2】 【1920x1080@7530kbps 3Mbps】
+东方卫视,http://125.47.143.11:10000/rtp/225.1.4.85:1114$LR—IPV4【线路3】 【1920x1080@6302kbps 3Mbps】
+东方卫视,http://113.124.186.189:5006/udp/239.21.1.111:5002$LR—IPV4【线路4】 【1920x1080@4997kbps 2Mbps】
+东方卫视,http://220.169.109.72:802/udp/239.76.253.186:9000$LR—IPV4【线路5】 【1920x1080@6623kbps 1Mbps】
+东方卫视,http://220.169.109.72:802/udp/239.76.246.186:1234$LR—IPV4【线路6】 【1920x1080@4528kbps 1Mbps】
+东方卫视,http://123.123.194.32:9998/tsfile/live/0107_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8233kbps 5Mbps】
+东方卫视,http://118.122.144.115:8888/newlive/live/hls/29/live.m3u8$LR—IPV4【线路8】 【1920x1080@7484kbps 2Mbps】
+北京卫视,http://39.65.43.96:4002/udp/239.253.254.85:8000$LR—IPV4【线路1】 【1920x1080@6477kbps 3Mbps】
+北京卫视,http://125.47.143.11:10000/rtp/225.1.4.81:1110$LR—IPV4【线路2】 【1920x1080@6234kbps 3Mbps】
+北京卫视,http://113.124.186.189:5006/udp/239.21.1.88:5002$LR—IPV4【线路3】 【1920x1080@4545kbps 2Mbps】
+北京卫视,http://39.65.101.217:4002/udp/239.253.254.85:8000$LR—IPV4【线路4】 【1920x1080@6651kbps 2Mbps】
+北京卫视,http://27.223.169.172:4002/udp/239.253.254.85:8000$LR—IPV4【线路5】 【1920x1080@6762kbps 2Mbps】
+北京卫视,http://220.169.109.72:802/udp/239.76.253.184:9000$LR—IPV4【线路6】 【1920x1080@6695kbps 2Mbps】
+北京卫视,http://220.169.109.72:802/udp/239.76.246.150:1234$LR—IPV4【线路7】 【3840x2160@6025kbps 2Mbps】
+北京卫视,http://110.72.58.126:8181/tsfile/live/0122_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@7786kbps 5Mbps】
+江苏卫视,http://39.65.43.96:4002/udp/239.253.254.83:8000$LR—IPV4【线路1】 【1920x1080@6916kbps 3Mbps】
+江苏卫视,http://39.88.174.239:4002/udp/239.253.254.83:8000$LR—IPV4【线路2】 【1920x1080@6796kbps 2Mbps】
+江苏卫视,http://125.47.143.11:10000/rtp/225.1.4.83:1112$LR—IPV4【线路3】 【1920x1080@6838kbps 2Mbps】
+江苏卫视,http://39.65.101.217:4002/udp/239.253.254.83:8000$LR—IPV4【线路4】 【1920x1080@6712kbps 2Mbps】
+江苏卫视,http://220.169.109.72:802/udp/239.76.246.181:1234$LR—IPV4【线路5】 【1920x1080@4012kbps 1Mbps】
+江苏卫视,http://123.123.204.71:9998/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8030kbps 10Mbps】
+江苏卫视,http://123.123.194.32:9998/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8030kbps 10Mbps】
+江苏卫视,http://123.123.205.109:9998/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@8030kbps 8Mbps】
+安徽卫视,http://39.65.101.217:4002/udp/239.253.254.87:8000$LR—IPV4【线路1】 【1920x1080@6870kbps 3Mbps】
+安徽卫视,http://27.223.169.172:4002/udp/239.253.254.87:8000$LR—IPV4【线路2】 【1920x1080@6945kbps 2Mbps】
+安徽卫视,http://220.169.109.72:802/udp/239.76.245.196:1234$LR—IPV4【线路3】 【1920x1080@6597kbps 2Mbps】
+安徽卫视,http://113.124.186.189:5006/udp/239.21.1.159:5002$LR—IPV4【线路4】 【1920x1080@4892kbps 2Mbps】
+安徽卫视,http://123.123.194.32:9998/tsfile/live/0130_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7741kbps 9Mbps】
+安徽卫视,http://123.123.204.71:9998/tsfile/live/0130_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@7958kbps 8Mbps】
+安徽卫视,http://123.123.205.109:9998/tsfile/live/0130_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@7958kbps 8Mbps】
+重庆卫视,http://220.169.109.72:802/udp/239.76.253.92:9000$LR—IPV4【线路1】 【1920x1080@2996kbps 2Mbps】
+重庆卫视,http://39.65.101.217:4002/udp/239.253.254.38:8000$LR—IPV4【线路2】 【1920x1080@7092kbps 3Mbps】
+重庆卫视,http://27.223.169.172:4002/udp/239.253.254.38:8000$LR—IPV4【线路3】 【1920x1080@6753kbps 2Mbps】
+重庆卫视,http://113.124.186.189:5006/udp/239.21.1.233:5002$LR—IPV4【线路4】 【1920x1080@4961kbps 2Mbps】
+重庆卫视,http://121.19.134.70:808/tsfile/live/1027_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8075kbps】
+四川卫视,http://220.169.109.72:802/udp/239.76.246.91:1234$LR—IPV4【线路1】 【1920x1080@5258kbps 2Mbps】
+四川卫视,http://39.65.43.96:4002/udp/239.253.254.123:8000$LR—IPV4【线路2】 【3840x2160@6651kbps 3Mbps】
+四川卫视,http://39.65.101.217:4002/udp/239.253.254.123:8000$LR—IPV4【线路3】 【3840x2160@7144kbps 3Mbps】
+四川卫视,http://39.65.43.96:4002/udp/239.253.254.180:8000$LR—IPV4【线路4】 【1920x1080@6659kbps 3Mbps】
+四川卫视,http://27.223.169.172:4002/udp/239.253.254.180:8000$LR—IPV4【线路5】 【1920x1080@6741kbps 2Mbps】
+四川卫视,http://39.65.101.217:4002/udp/239.253.254.180:8000$LR—IPV4【线路6】 【1920x1080@6797kbps 2Mbps】
+四川卫视,http://113.124.186.189:5006/udp/239.21.2.15:5002$LR—IPV4【线路7】 【1920x1080@4734kbps 2Mbps】
+四川卫视,http://110.72.58.126:8181/tsfile/live/0123_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@7492kbps 5Mbps】
+东南卫视,http://39.88.174.239:4002/udp/239.253.254.105:8000$LR—IPV4【线路1】 【1920x1080@6933kbps 3Mbps】
+东南卫视,http://39.65.101.217:4002/udp/239.253.254.105:8000$LR—IPV4【线路2】 【1920x1080@6996kbps 3Mbps】
+东南卫视,http://125.47.143.11:10000/rtp/225.1.4.228:1274$LR—IPV4【线路3】 【1920x1080@6821kbps 2Mbps】
+东南卫视,http://220.169.109.72:802/udp/239.76.252.190:9000$LR—IPV4【线路4】 【1920x1080@6088kbps 2Mbps】
+东南卫视,http://220.169.109.72:802/udp/239.76.245.190:1234$LR—IPV4【线路5】 【1920x1080@5672kbps 2Mbps】
+东南卫视,http://118.122.144.115:8888/newlive/live/hls/20/live.m3u8$LR—IPV4【线路6】 【1920x1080@8337kbps 8Mbps】
+东南卫视,http://120.40.39.246:352/newlive/live/hls/20/live.m3u8$LR—IPV4【线路7】 【1920x1080@8105kbps 6Mbps】
+东南卫视,http://61.162.52.6:8088/newlive/live/hls/20/live.m3u8$LR—IPV4【线路8】 【1920x1080@8204kbps 3Mbps】
+深圳卫视,http://39.65.101.217:4002/udp/239.253.254.91:8000$LR—IPV4 【6750kbps 2Mbps】
+广东卫视,http://113.124.186.189:5006/udp/239.21.1.92:5002$LR—IPV4【线路1】 【1920x1080@4969kbps 2Mbps】
+广东卫视,http://39.88.174.239:4002/udp/239.253.254.90:8000$LR—IPV4【线路2】 【1920x1080@6875kbps 3Mbps】
+广东卫视,http://220.169.109.72:802/udp/239.76.245.189:1234$LR—IPV4【线路3】 【1920x1080@6132kbps 2Mbps】
+广东卫视,http://123.123.194.32:9998/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8730kbps 9Mbps】
+广东卫视,http://110.72.58.126:8181/tsfile/live/0125_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7493kbps 8Mbps】
+广东卫视,http://123.123.204.71:9998/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8146kbps 8Mbps】
+广东卫视,http://123.123.205.109:9998/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8146kbps 8Mbps】
+广东卫视,http://118.122.144.115:8888/newlive/live/hls/34/live.m3u8$LR—IPV4【线路8】 【1920x1080@8684kbps 1Mbps】
+广西卫视,http://39.88.174.239:4002/udp/239.253.254.197:8000$LR—IPV4【线路1】 【1920x1080@6313kbps 2Mbps】
+广西卫视,http://39.65.101.217:4002/udp/239.253.254.197:8000$LR—IPV4【线路2】 【1920x1080@6391kbps 2Mbps】
+厦门卫视,http://120.40.39.246:352/newlive/live/hls/28/live.m3u8$LR—IPV4【线路1】 【1920x1080@8240kbps 5Mbps】
+厦门卫视,http://118.122.144.115:8888/newlive/live/hls/28/live.m3u8$LR—IPV4【线路2】 【1920x1080@7978kbps 2Mbps】
+甘肃卫视,http://39.65.43.96:4002/udp/239.253.254.74:8000$LR—IPV4【线路1】 【1920x1080@6420kbps 2Mbps】
+甘肃卫视,http://39.88.174.239:4002/udp/239.253.254.74:8000$LR—IPV4【线路2】 【1920x1080@7629kbps 2Mbps】
+甘肃卫视,http://27.223.169.172:4002/udp/239.253.254.74:8000$LR—IPV4【线路3】 【1920x1080@6517kbps 2Mbps】
+甘肃卫视,http://113.124.186.189:5006/udp/239.21.2.22:5002$LR—IPV4【线路4】 【1920x1080@4973kbps 1Mbps】
+贵州卫视,http://220.169.109.72:802/udp/239.76.252.198:9000$LR—IPV4【线路1】 【1920x1080@4501kbps 2Mbps】
+贵州卫视,http://113.124.186.189:5006/udp/239.21.1.166:5002$LR—IPV4【线路2】 【1920x1080@4212kbps 2Mbps】
+贵州卫视,http://220.169.109.72:802/udp/239.76.245.198:1234$LR—IPV4【线路3】 【1920x1080@4455kbps 2Mbps】
+贵州卫视,http://123.123.205.109:9998/tsfile/live/0120_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7113kbps 10Mbps】
+贵州卫视,http://123.123.194.32:9998/tsfile/live/0120_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7077kbps 6Mbps】
+贵州卫视,http://123.123.204.71:9998/tsfile/live/0120_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@7113kbps 6Mbps】
+贵州卫视,http://118.122.144.115:8888/newlive/live/hls/39/live.m3u8$LR—IPV4【线路7】 【1920x1080@8313kbps 353kbps】
+河北卫视,http://220.169.109.72:802/udp/239.76.245.199:1234$LR—IPV4【线路1】 【1920x1080@3354kbps 2Mbps】
+河北卫视,http://27.223.169.172:4002/udp/239.253.254.112:8000$LR—IPV4【线路2】 【1920x1080@3982kbps 2Mbps】
+河北卫视,http://39.65.101.217:4002/udp/239.253.254.112:8000$LR—IPV4【线路3】 【1920x1080@6109kbps 2Mbps】
+河北卫视,http://118.122.144.115:8888/newlive/live/hls/33/live.m3u8$LR—IPV4【线路4】 【1920x1080@8036kbps 4Mbps】
+河北卫视,http://120.40.39.246:352/newlive/live/hls/33/live.m3u8$LR—IPV4【线路5】 【1920x1080@8253kbps 3Mbps】
+河南卫视,http://39.65.101.217:4002/udp/239.253.254.190:8000$LR—IPV4【线路1】 【1920x1080@7491kbps 3Mbps】
+河南卫视,http://125.47.143.11:10000/rtp/225.1.4.98:1127$LR—IPV4【线路2】 【1920x1080@6391kbps 2Mbps】
+河南卫视,http://27.223.169.172:4002/udp/239.253.254.190:8000$LR—IPV4【线路3】 【1920x1080@7853kbps 2Mbps】
+河南卫视,http://220.169.109.72:802/udp/239.76.246.202:1234$LR—IPV4【线路4】 【1920x1080@5787kbps 2Mbps】
+河南卫视,http://220.169.109.72:802/udp/239.76.253.202:9000$LR—IPV4【线路5】 【1920x1080@5931kbps 2Mbps】
+河南卫视,http://219.140.7.249:7777/tsfile/live/1075_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8368kbps 1Mbps】
+黑龙江卫视,http://39.65.43.96:4002/udp/239.253.254.93:8000$LR—IPV4【线路1】 【1920x1080@6670kbps 3Mbps】
+黑龙江卫视,http://39.88.174.239:4002/udp/239.253.254.93:8000$LR—IPV4【线路2】 【1920x1080@6731kbps 3Mbps】
+黑龙江卫视,http://27.223.169.172:4002/udp/239.253.254.93:8000$LR—IPV4【线路3】 【1920x1080@6632kbps 2Mbps】
+黑龙江卫视,http://220.169.109.72:802/udp/239.76.253.200:9000$LR—IPV4【线路4】 【1920x1080@6086kbps 2Mbps】
+黑龙江卫视,http://39.65.101.217:4002/udp/239.253.254.93:8000$LR—IPV4【线路5】 【1920x1080@6783kbps 3Mbps】
+黑龙江卫视,http://125.47.143.11:10000/rtp/225.1.4.91:1120$LR—IPV4【线路6】 【1920x1080@6407kbps 2Mbps】
+黑龙江卫视,http://220.169.109.72:802/udp/239.76.246.200:1234$LR—IPV4【线路7】 【1920x1080@6159kbps 2Mbps】
+黑龙江卫视,http://113.124.186.189:5006/udp/239.21.1.91:5002$LR—IPV4【线路8】 【1920x1080@4661kbps 1Mbps】
+湖北卫视,http://220.169.109.72:802/udp/239.76.246.193:1234$LR—IPV4【线路1】 【1920x1080@4186kbps 2Mbps】
+湖北卫视,http://125.47.143.11:10000/rtp/225.1.4.89:1118$LR—IPV4【线路2】 【1920x1080@6703kbps 3Mbps】
+湖北卫视,http://27.223.169.172:4002/udp/239.253.254.88:8000$LR—IPV4【线路3】 【1920x1080@6690kbps 2Mbps】
+湖北卫视,http://39.88.174.239:4002/udp/239.253.254.88:8000$LR—IPV4【线路4】 【1920x1080@7099kbps 3Mbps】
+湖北卫视,http://113.124.186.189:5006/udp/239.21.1.163:5002$LR—IPV4【线路5】 【1920x1080@5120kbps 2Mbps】
+湖北卫视,http://220.169.109.72:802/udp/239.76.253.193:9000$LR—IPV4【线路6】 【1920x1080@5952kbps 2Mbps】
+湖北卫视,http://123.123.194.32:9998/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@7742kbps 10Mbps】
+湖北卫视,http://110.72.58.126:8181/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@7560kbps 8Mbps】
+江西卫视,http://220.169.109.72:802/udp/239.76.245.225:1234$LR—IPV4【线路1】 【1920x1080@2600kbps 2Mbps】
+江西卫视,http://39.65.43.96:4002/udp/239.253.254.47:8000$LR—IPV4【线路2】 【1920x1080@6896kbps 2Mbps】
+江西卫视,http://39.88.174.239:4002/udp/239.253.254.47:8000$LR—IPV4【线路3】 【1920x1080@6885kbps 2Mbps】
+江西卫视,http://113.124.186.189:5006/udp/239.21.1.167:5002$LR—IPV4【线路4】 【1920x1080@5049kbps 2Mbps】
+江西卫视,http://183.239.248.218:8181/tsfile/live/0138_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7750kbps 3Mbps】
+吉林卫视,http://39.65.101.217:4002/udp/239.253.254.173:8000$LR—IPV4【线路1】 【1920x1080@6909kbps 3Mbps】
+吉林卫视,http://27.223.169.172:4002/udp/239.253.254.173:8000$LR—IPV4【线路2】 【1920x1080@6581kbps 2Mbps】
+吉林卫视,http://220.169.109.72:802/udp/239.76.253.201:9000$LR—IPV4【线路3】 【1920x1080@6288kbps 2Mbps】
+吉林卫视,http://113.124.186.189:5006/udp/239.21.2.49:5002$LR—IPV4【线路4】 【1920x1080@5075kbps 2Mbps】
+辽宁卫视,http://39.65.43.96:4002/udp/239.253.254.92:8000$LR—IPV4【线路1】 【1920x1080@3955kbps 2Mbps】
+辽宁卫视,http://39.65.101.217:4002/udp/239.253.254.92:8000$LR—IPV4【线路2】 【1920x1080@4114kbps 2Mbps】
+辽宁卫视,http://39.88.174.239:4002/udp/239.253.254.92:8000$LR—IPV4【线路3】 【1920x1080@4626kbps 2Mbps】
+辽宁卫视,http://125.47.143.11:10000/rtp/225.1.4.167:1208$LR—IPV4【线路4】 【1920x1080@6928kbps 2Mbps】
+辽宁卫视,http://113.124.186.189:5006/udp/239.21.1.164:5002$LR—IPV4【线路5】 【1920x1080@4955kbps 2Mbps】
+宁夏卫视,http://125.47.143.11:10000/rtp/225.1.4.43:1072$LR—IPV4【线路1】 【1920x1080@6522kbps 2Mbps】
+宁夏卫视,http://219.145.59.166:8888/tsfile/live/1049_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8506kbps 6Mbps】
+青海卫视,http://39.65.43.96:4002/udp/239.253.254.195:8000$LR—IPV4【线路1】 【1920x1080@6135kbps 3Mbps】
+青海卫视,http://27.223.169.172:4002/udp/239.253.254.195:8000$LR—IPV4【线路2】 【1920x1080@6025kbps 2Mbps】
+青海卫视,http://39.65.101.217:4002/udp/239.253.254.195:8000$LR—IPV4【线路3】 【1920x1080@6233kbps 2Mbps】
+青海卫视,http://125.47.143.11:10000/rtp/225.1.4.44:1073$LR—IPV4【线路4】 【1920x1080@6445kbps 2Mbps】
+山东卫视,http://39.65.43.96:4002/udp/239.253.254.78:8000$LR—IPV4【线路1】 【1920x1080@7159kbps 3Mbps】
+山东卫视,http://220.169.109.72:802/udp/239.76.253.195:9000$LR—IPV4【线路2】 【1920x1080@5989kbps 2Mbps】
+山东卫视,http://220.169.109.72:802/udp/239.76.246.195:1234$LR—IPV4【线路3】 【1920x1080@6172kbps 2Mbps】
+山东卫视,http://27.223.169.172:4002/udp/239.253.254.78:8000$LR—IPV4【线路4】 【1920x1080@7017kbps 1Mbps】
+山东卫视,http://110.72.58.126:8181/tsfile/live/0131_2.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8134kbps 7Mbps】
+天津卫视,http://39.88.174.239:4002/udp/239.253.254.89:8000$LR—IPV4【线路1】 【1920x1080@6850kbps 2Mbps】
+天津卫视,http://39.65.101.217:4002/udp/239.253.254.89:8000$LR—IPV4【线路2】 【1920x1080@6972kbps 2Mbps】
+天津卫视,http://27.223.169.172:4002/udp/239.253.254.89:8000$LR—IPV4【线路3】 【1920x1080@6863kbps 2Mbps】
+天津卫视,http://113.124.186.189:5006/udp/239.21.1.165:5002$LR—IPV4【线路4】 【1920x1080@4629kbps 2Mbps】
+天津卫视,http://220.169.109.72:802/udp/239.76.253.185:9000$LR—IPV4【线路5】 【1920x1080@6669kbps 2Mbps】
+天津卫视,http://110.72.58.126:8181/tsfile/live/0135_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@7595kbps 7Mbps】
+海南卫视,http://39.88.174.239:4002/udp/239.253.254.179:8000$LR—IPV4【线路1】 【1920x1080@6909kbps 2Mbps】
+海南卫视,http://27.223.169.172:4002/udp/239.253.254.179:8000$LR—IPV4【线路2】 【1920x1080@6838kbps 2Mbps】
+海南卫视,http://220.169.109.72:802/udp/239.76.246.203:1234$LR—IPV4【线路3】 【1920x1080@6624kbps 2Mbps】
+海南卫视,http://220.169.109.72:802/udp/239.76.253.203:9000$LR—IPV4【线路4】 【1920x1080@5795kbps 2Mbps】
+海南卫视,http://113.124.186.189:5006/udp/239.21.2.14:5002$LR—IPV4【线路5】 【1920x1080@4887kbps 2Mbps】
+云南卫视,http://39.65.43.96:4002/udp/239.253.254.196:8000$LR—IPV4【线路1】 【1920x1080@3600kbps 3Mbps】
+云南卫视,http://39.88.174.239:4002/udp/239.253.254.196:8000$LR—IPV4【线路2】 【1920x1080@7116kbps 2Mbps】
+云南卫视,http://220.169.109.72:802/udp/239.76.254.60:9000$LR—IPV4【线路3】 【1920x1080@6631kbps 2Mbps】
+云南卫视,http://39.65.101.217:4002/udp/239.253.254.196:8000$LR—IPV4【线路4】 【1920x1080@7096kbps 2Mbps】
+西藏卫视,http://125.47.143.11:10000/rtp/225.1.4.46:1075$LR—IPV4 【1920x1080@3397kbps 3Mbps】
+兵团卫视,http://125.47.143.11:10000/rtp/225.1.4.97:1126$LR—IPV4 【1920x1080@6943kbps 2Mbps】
 港·澳·台,#genre#
-凤凰香港,http://183.239.248.218:8181/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4 【1920x1080@7998kbps 1Mbps】
+凤凰中文,http://220.169.109.72:802/udp/239.76.246.134:1234$LR—IPV4 【1920x1080@6148kbps 1Mbps】
 少儿频道,#genre#
-动漫秀场,http://171.127.249.58:8084/rtp/226.0.2.183:9376$LR—IPV4 【1920x1080@3568kbps 2Mbps】
-哈哈炫动,http://171.127.249.58:8084/rtp/226.0.2.44:8264$LR—IPV4 【1920x1080@3688kbps 2Mbps】
-金鹰卡通,http://171.127.249.58:8084/rtp/226.0.2.172:9288$LR—IPV4 【1920x1080@3050kbps 2Mbps】
+卡酷少儿,http://39.65.101.217:4002/udp/239.253.254.66:8000$LR—IPV4【线路1】 【1920x1080@7541kbps 3Mbps】
+卡酷少儿,http://27.223.169.172:4002/udp/239.253.254.66:8000$LR—IPV4【线路2】 【1920x1080@6519kbps 2Mbps】
+卡酷少儿,http://39.65.43.96:4002/udp/239.253.254.66:8000$LR—IPV4【线路3】 【1920x1080@7425kbps 2Mbps】
+动漫秀场,http://39.65.43.96:4002/udp/239.253.254.115:8000$LR—IPV4【线路1】 【1920x1080@6036kbps 3Mbps】
+动漫秀场,http://39.88.174.239:4002/udp/239.253.254.115:8000$LR—IPV4【线路2】 【1920x1080@6457kbps 2Mbps】
+动漫秀场,http://39.65.101.217:4002/udp/239.253.254.115:8000$LR—IPV4【线路3】 【1920x1080@6355kbps 3Mbps】
+哈哈炫动,http://113.124.186.189:5006/udp/239.21.1.51:5002$LR—IPV4 【1920x1080@4506kbps 2Mbps】
+金鹰卡通,http://220.169.109.72:802/udp/239.76.246.107:1234$LR—IPV4【线路1】 【1920x1080@4739kbps 2Mbps】
+金鹰卡通,http://27.223.169.172:4002/udp/239.253.254.117:8000$LR—IPV4【线路2】 【1920x1080@7482kbps 2Mbps】
+金鹰卡通,http://39.65.43.96:4002/udp/239.253.254.117:8000$LR—IPV4【线路3】 【1920x1080@7033kbps 2Mbps】
 影视频道,#genre#
-CHC动作电影,http://171.127.249.58:8084/rtp/226.0.2.94:8012$LR—IPV4 【1920x1080@3704kbps 2Mbps】
+CHC动作电影,http://39.65.43.96:4002/udp/239.253.254.153:8000$LR—IPV4【线路1】 【1920x1080@6950kbps 3Mbps】
+CHC动作电影,http://39.88.174.239:4002/udp/239.253.254.153:8000$LR—IPV4【线路2】 【1920x1080@7231kbps 2Mbps】
+CHC动作电影,http://125.47.143.11:10000/rtp/225.1.4.208:1261$LR—IPV4【线路3】 【1920x1080@6544kbps 2Mbps】
+CHC动作电影,http://27.223.169.172:4002/udp/239.253.254.153:8000$LR—IPV4【线路4】 【1920x1080@7091kbps 2Mbps】
+CHC家庭影院,http://39.65.101.217:4002/udp/239.253.254.152:8000$LR—IPV4【线路1】 【1920x1080@6543kbps 3Mbps】
+CHC家庭影院,http://39.65.43.96:4002/udp/239.253.254.152:8000$LR—IPV4【线路2】 【1920x1080@6984kbps 3Mbps】
+CHC家庭影院,http://27.223.169.172:4002/udp/239.253.254.152:8000$LR—IPV4【线路3】 【1920x1080@6799kbps 2Mbps】
 
