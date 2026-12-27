@@ -30,7 +30,7 @@ source_urls = [
     "http://rihou.cc:567/gggg.nzk",
     "http://193.123.86.190:14888/TV/iptv.php",
     "https://iptv.445569.xyz/live.m3u",
-    "https://gh.927223.xyz/https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+    "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
     #"https://github.776512.xyz/https://raw.githubusercontent.com/yuanzl77/zf/refs/heads/main/testtg.txt",
 ]
 
