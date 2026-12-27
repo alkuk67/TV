@@ -227,7 +227,7 @@ pre#log-full { font-size: 12px; line-height: 1.8; padding: 12px; background: #f8
   
   <div id="config" class="tab-content hidden">
     <div class="card">
-      <h3>主配置 (config.py)</h3>
+      <h3>主配置 (config.json)</h3>
       <div id="config-editor" class="CodeMirror" style="background:#1e1e1e;border-radius:10px;min-height:310px;"></div>
 <input type="hidden" id="config-editor-value">
       <div style="margin-top: 16px;">
@@ -312,6 +312,7 @@ pre#log-full { font-size: 12px; line-height: 1.8; padding: 12px; background: #f8
     </div>
     <p style="margin:0 0 16px;font-size:13px;color:#64748b;">设置后所有数据接口需要密码才能访问；留空保存可取消密码保护。</p>
     <div style="display:flex;flex-direction:column;gap:10px;">
+      <input type="password" id="pwd-current" placeholder="当前密码（首次设置可留空）" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;outline:none;">
       <input type="password" id="pwd-new" placeholder="新密码" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;outline:none;">
       <input type="password" id="pwd-confirm" placeholder="确认新密码" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px;outline:none;">
     </div>
@@ -404,6 +405,7 @@ async function doLogout() {
   showLogin();
 }
 function openPwdModal() {
+  document.getElementById('pwd-current').value = '';
   document.getElementById('pwd-new').value = '';
   document.getElementById('pwd-confirm').value = '';
   document.getElementById('pwd-modal').classList.add('show');
@@ -412,15 +414,17 @@ function closePwdModal() {
   document.getElementById('pwd-modal').classList.remove('show');
 }
 async function savePassword() {
+  const current_password = document.getElementById('pwd-current').value;
   const pwd = document.getElementById('pwd-new').value;
   const confirm = document.getElementById('pwd-confirm').value;
   if (pwd !== confirm) { alert('两次输入的密码不一致'); return; }
-  const res = await fetch('/api/settings/password', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({password: pwd})});
-  if (res.status === 200) {
+  const res = await fetch('/api/settings/password', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({current_password, password: pwd})});
+  if (res.ok) {
     closePwdModal();
     alert(pwd ? '密码已设置，下次访问需要登录' : '已取消密码保护');
   } else {
-    alert('保存失败，请先登录');
+    const err = await res.json().catch(() => ({}));
+    alert('保存失败: ' + (err.error || res.status));
   }
 }
 // ── 主逻辑 ──────────────────────────────────────────────────────
@@ -517,14 +521,19 @@ function _setControlsUI(status) {
   }
 }
 
+let _pollTimer = null;
+let _pollInFlight = false;
 async function pollStatus() {
+  if (_pollInFlight) return;
+  if (_pollTimer) { clearTimeout(_pollTimer); _pollTimer = null; }
+  _pollInFlight = true;
   try {
     const res = await fetch('/api/status');
     const data = await res.json();
     _setStatusUI(data.status);
     _setControlsUI(data.status);
     if (stopRequested && (data.status === 'running' || data.status === 'stopping')) {
-      setTimeout(pollStatus, 500);
+      _pollTimer = setTimeout(pollStatus, 500);
       return;
     }
     const phaseEl = document.getElementById('phase-text');
@@ -535,19 +544,21 @@ async function pollStatus() {
     if (barEl) barEl.style.width = (data.progress || 0) + '%';
     if (data.status === 'done' || data.status === 'completed' || data.status === 'idle') {
       stopRequested = false;
-      
       stopLogRefresh();
       _stopStatusRefresh();
       _setControlsUI('idle');
-      // Refresh channel data and logs when task completes
-      // 任务完成后立刻刷新概览统计，并恢复常规轮询
       loadOverview();
       if (!document.getElementById('channels').classList.contains('hidden')) renderChannels();
       if (!document.getElementById('logs').classList.contains('hidden')) { refreshLogs(); }
       return;
     }
-    setTimeout(pollStatus, 1000);
-  } catch(e) { console.error('pollStatus:', e); }
+    _pollTimer = setTimeout(pollStatus, 1000);
+  } catch(e) {
+    console.error('pollStatus:', e);
+    _pollTimer = setTimeout(pollStatus, 2000);
+  } finally {
+    _pollInFlight = false;
+  }
 }
 
 async function loadOverview() {
@@ -600,7 +611,9 @@ async function loadOverview() {
         pollStatus();
     } else {
       _stopStatusRefresh();
-      statusRefreshInterval = setInterval(loadOverview, 10000);
+      statusRefreshInterval = setInterval(() => {
+        if (!document.hidden) loadOverview();
+      }, 10000);
     }
   } catch(e) { console.error('loadOverview:', e); }
 }
@@ -637,9 +650,11 @@ async function renderChannels(filter='') {
       return;
     }
     const lineCount = {};
+    const firstUrlMap = {};
     allChannels.forEach(ch => {
       const key = ch.name + '||' + ch.group;
       lineCount[key] = (lineCount[key] || 0) + 1;
+      if (!(key in firstUrlMap)) firstUrlMap[key] = ch.url;
     });
     // Get last update time from server
     let updateTime = '';
@@ -648,14 +663,24 @@ async function renderChannels(filter='') {
       const statusData = await statusRes.json();
       updateTime = statusData.last_update || '';
     } catch(e) {}
-    const grid = document.createElement('div');
-    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;';
-    filtered.slice(0, 200).forEach((ch, idx) => {
+    function bindCopyBtn(btn) {
+      btn.onmouseover = function() { this.style.background = '#2563eb'; this.style.color = '#fff'; this.style.borderColor = '#2563eb'; };
+      btn.onmouseout = function() { this.style.background = 'none'; this.style.color = '#64748b'; this.style.borderColor = '#e2e8f0'; };
+      btn.onclick = function() {
+        copyText(this.dataset.url).then(function() {
+          const orig = btn.textContent;
+          btn.textContent = '已复制';
+          setTimeout(function() { btn.textContent = orig; }, 1500);
+        });
+      };
+    }
+    function createChannelCard(ch) {
       const card = document.createElement('div');
-      card.style.cssText = 'background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;gap:12px;transition:box-shadow 0.15s,border-color 0.15s;cursor:default;';
+      card.style.cssText = 'background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;transition:box-shadow 0.15s,border-color 0.15s;cursor:default;';
       card.onmouseenter = () => { card.style.boxShadow = '0 4px 12px rgba(37,99,235,0.12)'; card.style.borderColor = '#2563eb'; };
       card.onmouseleave = () => { card.style.boxShadow = ''; card.style.borderColor = '#e2e8f0'; };
-      const lines = lineCount[ch.name + '||' + ch.group] || 1;
+      const key = ch.name + '||' + ch.group;
+      const lines = lineCount[key] || 1;
       const linesBadge = lines > 1
         ? '<span style="background:#ede9fe;color:#7c3aed;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;">' + lines + '线</span>'
         : '<span style="background:#f1f5f9;color:#94a3b8;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;">1线</span>';
@@ -671,14 +696,7 @@ async function renderChannels(filter='') {
       const groupTag = ch.group
         ? '<span style="font-size:11px;color:#94a3b8;background:#f8fafc;border:1px solid #e2e8f0;padding:2px 8px;border-radius:6px;white-space:nowrap;">' + esc(ch.group) + '</span>'
         : '';
-      const firstUrl = (function() {
-        for (const g of data.groups || []) {
-          for (const c of (g.channels || [])) {
-            if (c.name === ch.name && c.group === ch.group) return c.url;
-          }
-        }
-        return ch.url;
-      })();
+      const firstUrl = firstUrlMap[key] || ch.url;
       const copyBtn = '<button class="copy-btn" data-url="' + esc(firstUrl) + '" style="background:none;border:1px solid #e2e8f0;border-radius:6px;padding:4px 10px;cursor:pointer;color:#64748b;font-size:12px;transition:all 0.15s;white-space:nowrap;">复制</button>';
       const timeTag = updateTime
         ? '<span style="font-size:11px;color:#94a3b8;">' + esc(updateTime) + '</span>'
@@ -692,87 +710,27 @@ async function renderChannels(filter='') {
           linesBadge + ' ' + resBadge + ' ' + bitrateBadge + ' ' + speedBadge +
         '</div>' +
       '</div>' + '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">' + timeTag + copyBtn + '</div>';
-      grid.appendChild(card);
-    });
+      const btn = card.querySelector('.copy-btn');
+      if (btn) bindCopyBtn(btn);
+      return card;
+    }
+    const grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;';
+    filtered.slice(0, 200).forEach(ch => grid.appendChild(createChannelCard(ch)));
     container.appendChild(grid);
     if (filtered.length > 200) {
       const more = document.createElement('div');
       more.style.cssText = 'text-align:center;padding:12px;color:#94a3b8;font-size:12px;border-top:1px dashed #e2e8f0;margin-top:8px;';
       more.innerHTML = '仅显示前200个，请使用搜索功能筛选（共' + filtered.length + '个）' +
-        ' <button id=\"show-all-btn\" style=\"background:none;border:1px solid #2563eb;color:#2563eb;border-radius:6px;padding:2px 10px;cursor:pointer;font-size:12px;margin-left:8px;\">展开全部</button>';
-      document.getElementById('show-all-btn').addEventListener('click', function() {
-        this.parentElement.remove();
-        filtered.slice(200).forEach(function(ch) {
-          const card = document.createElement('div');
-          card.style.cssText = 'background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;transition:box-shadow 0.15s,border-color 0.15s;cursor:default;';
-          card.onmouseenter = function() { card.style.boxShadow = '0 4px 12px rgba(37,99,235,0.12)'; card.style.borderColor = '#2563eb'; };
-          card.onmouseleave = function() { card.style.boxShadow = ''; card.style.borderColor = '#e2e8f0'; };
-          const lines = lineCount[ch.name + '||' + ch.group] || 1;
-          const linesBadge = lines > 1
-            ? '<span style=\"background:#ede9fe;color:#7c3aed;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;\">' + lines + '线</span>'
-            : '<span style=\"background:#f1f5f9;color:#94a3b8;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;\">1线</span>';
-          const resBadge = ch.resolution
-            ? '<span style=\"background:#dbeafe;color:#2563eb;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;\">' + esc(ch.resolution) + '</span>'
-            : '<span style=\"background:#f1f5f9;color:#94a3b8;padding:2px 8px;border-radius:6px;font-size:12px;\">-</span>';
-          const bitrateBadge = ch.bitrate
-            ? '<span style=\"background:#dcfce7;color:#16a34a;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;\">' + esc(ch.bitrate) + '</span>'
-            : '';
-          const speedBadge = ch.speed
-            ? '<span style=\"background:#fee2e2;color:#dc2626;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;\">' + esc(ch.speed) + '</span>'
-            : '<span style=\"background:#f1f5f9;color:#94a3b8;padding:2px 8px;border-radius:6px;font-size:12px;\">-</span>';
-          const groupTag = ch.group
-            ? '<span style=\"font-size:11px;color:#94a3b8;background:#f8fafc;border:1px solid #e2e8f0;padding:2px 8px;border-radius:6px;white-space:nowrap;\">' + esc(ch.group) + '</span>'
-            : '';
-          const firstUrl = (function() {
-            for (var gi = 0; gi < data.groups.length; gi++) {
-              var g = data.groups[gi];
-              for (var ci = 0; ci < g.channels.length; ci++) {
-                var c = g.channels[ci];
-                if (c.name === ch.name && c.group === ch.group) return c.url;
-              }
-            }
-            return ch.url;
-          })();
-          const copyBtn = '<button class=\"copy-btn\" data-url=\"' + esc(firstUrl) + '\" style=\"background:none;border:1px solid #e2e8f0;border-radius:6px;padding:4px 10px;cursor:pointer;color:#64748b;font-size:12px;transition:all 0.15s;white-space:nowrap;\">复制</button>';
-          card.innerHTML = '<div style=\"flex:1;min-width:0;\">' +
-            '<div style=\"display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;\">' +
-              '<span style=\"font-weight:600;color:#1e293b;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\">' + esc(ch.name) + '</span>' +
-              groupTag +
-            '</div>' +
-            '<div style=\"display:flex;gap:6px;flex-wrap:wrap;\">' +
-              linesBadge + ' ' + resBadge + ' ' + bitrateBadge + ' ' + speedBadge +
-            '</div>' +
-          '</div>' + '<div style=\"display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;\">' + timeTag + copyBtn + '</div>';
-          grid.appendChild(card);
-        });
-        document.querySelectorAll(".copy-btn").forEach(function(btn) {
-          btn.onmouseover = function() { this.style.background = "#2563eb"; this.style.color = "#fff"; this.style.borderColor = "#2563eb"; };
-          btn.onmouseout = function() { this.style.background = "none"; this.style.color = "#64748b"; this.style.borderColor = "#e2e8f0"; };
-          btn.onclick = function() {
-            copyText(this.dataset.url).then(function() {
-              const orig = btn.textContent;
-              btn.textContent = "已复制";
-              setTimeout(function() { btn.textContent = orig; }, 1500);
-            });
-          };
-        });
+        ' <button id="show-all-btn" style="background:none;border:1px solid #2563eb;color:#2563eb;border-radius:6px;padding:2px 10px;cursor:pointer;font-size:12px;margin-left:8px;">展开全部</button>';
+      more.querySelector('#show-all-btn').addEventListener('click', function() {
+        more.remove();
+        filtered.slice(200).forEach(ch => grid.appendChild(createChannelCard(ch)));
       });
       container.appendChild(more);
     }
-    // Bind copy button events
-    document.querySelectorAll(".copy-btn").forEach(function(btn) {
-      btn.onmouseover = function() { this.style.background = "#2563eb"; this.style.color = "#fff"; this.style.borderColor = "#2563eb"; };
-      btn.onmouseout = function() { this.style.background = "none"; this.style.color = "#64748b"; this.style.borderColor = "#e2e8f0"; };
-      btn.onclick = function() {
-        copyText(this.dataset.url).then(function() {
-          const orig = btn.textContent;
-          btn.textContent = "已复制";
-          setTimeout(function() { btn.textContent = orig; }, 1500);
-        });
-      };
-    });
   } catch(e) {
-    container.innerHTML = '<div class="loading" style="padding:40px;text-align:center;color:#ef4444;">加载失败: ' + e.message + '</div>';
+    container.innerHTML = '<div class="loading" style="padding:40px;text-align:center;color:#ef4444;">加载失败: ' + esc(e && e.message ? e.message : String(e)) + '</div>';
   }
 }
 function filterChannels(val) { renderChannels(val); }
@@ -792,27 +750,42 @@ async function loadAlias() {
 
 async function saveAlias() {
   const content = aliasEditor ? aliasEditor.getValue() : '';
-  await fetch('/api/file/save/alias.txt', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({content})});
+  const res = await fetch('/api/file/save/alias.txt', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({content})});
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    alert('保存失败: ' + (err.error || res.status));
+    return;
+  }
   alert('alias.txt 已保存');
 }
 
 async function saveDemo() {
   const content = demoEditor ? demoEditor.getValue() : '';
-  await fetch('/api/file/save/demo.txt', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({content})});
+  const res = await fetch('/api/file/save/demo.txt', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({content})});
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    alert('保存失败: ' + (err.error || res.status));
+    return;
+  }
   alert('demo.txt 已保存');
 }
 
 async function loadConfig() {
   const res = await fetch('/api/config');
   const data = await res.json();
-  initConfigEditor(data.content);
+  initConfigEditor(data.content, data.format);
   await loadDemo();
   await loadAlias();
 }
 
 async function saveConfig() {
   const content = configEditor ? configEditor.getValue() : document.getElementById('config-editor-value').value;
-  await fetch('/api/config/save', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({content})});
+  const res = await fetch('/api/config/save', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({content})});
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    alert('保存失败: ' + (err.error || res.status));
+    return;
+  }
   alert('配置已保存');
 }
 
@@ -862,10 +835,20 @@ async function loadOutput() {
   data.files.forEach(f => {
     const tr = document.createElement('tr');
     tr.innerHTML = '<td>' + esc(f.name) + '</td><td>' + (f.size/1024).toFixed(1) + ' KB</td><td>' + new Date(f.mtime*1000).toLocaleString('zh-CN') + '</td><td>' +
-      '<button class="btn btn-secondary" style="padding:6px 12px;font-size:12px;margin-right:4px" onclick="previewFile(\'' + esc(f.name) + '\')">预览</button>' +
-      '<button class="btn btn-secondary" style="padding:6px 12px;font-size:12px;margin-right:4px" onclick="copyPlayUrl(\'' + esc(f.name) + '\')">播放地址</button>' +
-      '<button class="btn btn-secondary" style="padding:6px 12px;font-size:12px;margin-right:4px" onclick="downloadFile(\'' + esc(f.name) + '\')">下载</button>' +
-      '<button class="btn btn-secondary" style="padding:6px 12px;font-size:12px;color:#dc2626" onclick="deleteFile(\'' + esc(f.name) + '\')">删除</button></td>';
+      '<button class="btn btn-secondary out-action" data-action="preview" data-filename="' + esc(f.name) + '" style="padding:6px 12px;font-size:12px;margin-right:4px">预览</button>' +
+      '<button class="btn btn-secondary out-action" data-action="copy" data-filename="' + esc(f.name) + '" style="padding:6px 12px;font-size:12px;margin-right:4px">播放地址</button>' +
+      '<button class="btn btn-secondary out-action" data-action="download" data-filename="' + esc(f.name) + '" style="padding:6px 12px;font-size:12px;margin-right:4px">下载</button>' +
+      '<button class="btn btn-secondary out-action" data-action="delete" data-filename="' + esc(f.name) + '" style="padding:6px 12px;font-size:12px;color:#dc2626">删除</button></td>';
+    tr.querySelectorAll('.out-action').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.filename;
+        const action = btn.dataset.action;
+        if (action === 'preview') previewFile(name);
+        else if (action === 'copy') copyPlayUrl(name);
+        else if (action === 'download') downloadFile(name);
+        else if (action === 'delete') deleteFile(name);
+      });
+    });
     tbody.appendChild(tr);
   });
 }
@@ -921,7 +904,10 @@ document.addEventListener('keydown', () => { isUserOnline = true; lastActivityTi
 document.addEventListener('click', () => { isUserOnline = true; lastActivityTime = Date.now(); });
 
 function startLogRefresh() {
-  logRefreshInterval = setInterval(refreshLogs, REFRESH_FAST);
+  if (logRefreshInterval) clearInterval(logRefreshInterval);
+  logRefreshInterval = setInterval(() => {
+    if (!document.hidden) refreshLogs();
+  }, REFRESH_FAST);
   _bindLogScroll(document.getElementById('log-preview'));
   _bindLogScroll(document.getElementById('log-full'));
 }
@@ -1037,8 +1023,9 @@ async function openScheduleModal() {
 function closeScheduleModal() {
   document.getElementById('schedule-modal').classList.remove('show');
 }
-// Poll schedule when modal is open
+// Poll schedule when modal is open (pause when tab hidden)
 setInterval(async () => {
+  if (document.hidden) return;
   const modal = document.getElementById('schedule-modal');
   if (modal && modal.classList.contains('show')) {
     try {
@@ -1188,7 +1175,7 @@ function aboutUpdate() {
 <script>
 // Initialize CodeMirror for config editor
 let configEditor = null;
-function initConfigEditor(content) {
+function initConfigEditor(content, format) {
   if (configEditor) {
     configEditor.setValue(content || '');
     return;
@@ -1200,7 +1187,7 @@ function initConfigEditor(content) {
     mode: 'python',
     theme: 'material-darker',
     lineNumbers: true,
-    tabSize: 4,
+    tabSize: format === 'json' ? 2 : 4,
     indentWithTabs: false,
     styleActiveLine: true,
     autoCloseBrackets: true,
@@ -1227,16 +1214,22 @@ function initAliasEditor(content) {
   });
 }
 
-// Sidebar status poll (every 10s, independent of overview tab)
+// Sidebar status poll (every 10s, paused while tab is hidden)
 setInterval(async function() {
+  if (document.hidden) return;
   try {
     const res = await fetch('/api/status');
     const data = await res.json();
-    const dot = document.getElementById('status-dot');
-    const label = document.getElementById('status-label');
     _setStatusUI(data.status);
   } catch(e) {}
 }, 10000);
+
+// 切回标签页时立即同步状态与日志
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden) return;
+  loadOverview();
+  if (logRefreshInterval) refreshLogs();
+});
 
 // Also init demo editor
 let demoEditor = null;

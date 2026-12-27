@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """IPTV Web Dashboard - Flask版"""
-import os, sys, json, time, threading, re, secrets
+import os, sys, json, time, threading, re, secrets, signal
 from flask import Flask, request, jsonify, send_file, send_from_directory
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -13,7 +13,8 @@ sys.path.insert(0, ROOT)
 import check as _check
 
 app = Flask(__name__, static_folder=os.path.join(ROOT, "web"), static_url_path="")
-app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+if os.environ.get("TRUST_PROXY", "").strip().lower() in ("1", "true", "yes"):
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 # 需要登录才能访问的静态文件（含频道元数据或旧版页面备份）
 _SENSITIVE_STATIC = {
@@ -26,6 +27,7 @@ _SENSITIVE_STATIC = {
 
 _run_process = None
 _run_start_time = None
+_quality_start_time = None
 _run_progress = 0
 _run_phase = ""
 _stop_requested = False
@@ -35,25 +37,84 @@ _config_cache_time = 0
 _run_lock = threading.Lock()
 _log_lock = threading.Lock()
 _config_lock = threading.Lock()
+_settings_lock = threading.Lock()
 _schedule_lock = threading.Lock()
 _schedule_thread = None
 _next_run_time = None
 _schedule_signature = None
+
+
+def _atomic_write_text(path, content):
+    parent = os.path.dirname(os.path.abspath(path))
+    os.makedirs(parent, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(dir=parent, prefix=f".{os.path.basename(path)}.")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.replace(tmp_path, path)
+    except Exception:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+        raise
+
+
+def _read_last_lines(path, max_lines):
+    """从文件末尾按块读取最后 max_lines 行，避免把整个大日志读入内存。"""
+    if max_lines <= 0 or not os.path.isfile(path):
+        return []
+    chunk_size = 8192
+    data = bytearray()
+    with open(path, "rb") as f:
+        f.seek(0, os.SEEK_END)
+        pos = f.tell()
+        newline_count = 0
+        while pos > 0 and newline_count <= max_lines:
+            read_size = min(chunk_size, pos)
+            pos -= read_size
+            f.seek(pos)
+            chunk = f.read(read_size)
+            data[:0] = chunk
+            newline_count += chunk.count(b"\n")
+    lines = data.decode("utf-8", errors="ignore").splitlines()
+    return lines[-max_lines:]
 
 def request_stop():
     with _run_lock:
         global _stop_requested
         _stop_requested = True
 
+_CONFIG_JSON_PATH = os.path.join(ROOT, "config", "config.json")
+_ALLOWED_CONFIG_KEYS = {
+    "ip_version_priority", "source_priority", "max_lines_per_channel", "sort_mode",
+    "enable_isp_split", "source_urls", "subscription_whitelist", "fetch_timeout",
+    "hotel_config", "multicast_config", "url_blacklist", "enable_announcements",
+    "announcements", "epg_urls", "channel_logo_template", "enable_quality_check",
+    "check_timeout", "check_max_conn", "ffprobe_path", "enable_ffprobe",
+    "ffprobe_max_streams", "ffprobe_timeout", "bitrate_sample_sec", "min_bitrate",
+    "min_resolution", "deep_probe_timeout", "min_speed_kbps", "speed_test_timeout",
+    "speed_test_max_bytes", "bursty_ratio", "bursty_max_gap_ms",
+    "skip_private_ips", "skip_redundant_speed_test", "dead_host_ttl_hours",
+    "host_fail_threshold", "per_host_max_conn",
+    "http_max_conn", "ffprobe_max_conn", "ffprobe_use_proxy", "allowed_isps",
+}
+
+
 def _load_config():
     global _config_cache, _config_cache_time
     now = time.time()
     with _config_lock:
         if _config_cache is None or now - _config_cache_time > 60:
-            config_path = os.path.join(ROOT, "config", "config.py")
             try:
-                with open(config_path, "r", encoding="utf-8", errors="ignore") as f:
-                    _config_cache = f.read()
+                if os.path.isfile(_CONFIG_JSON_PATH):
+                    with open(_CONFIG_JSON_PATH, "r", encoding="utf-8") as f:
+                        _config_cache = f.read()
+                else:
+                    config_path = os.path.join(ROOT, "config", "config.py")
+                    with open(config_path, "r", encoding="utf-8", errors="ignore") as f:
+                        _config_cache = f.read()
                 _config_cache_time = now
             except Exception:
                 pass
@@ -134,11 +195,10 @@ def _scheduler_loop():
                 # 原实现提前 30s 触发，此时 now 未到预定时间，_compute_next_run 不会推进，
                 # next_run 停在过去导致调度只触发一次后永久失效
                 if now >= next_run:
-                    with _run_lock:
-                        if _run_process is None or _run_process.poll() is not None:
-                            threading.Thread(target=run_main, daemon=True).start()
-                            _compute_next_run(_load_settings())
-                            _schedule_signature = signature
+                    started, _payload, _code = _start_main_task()
+                    if started:
+                        _compute_next_run(_load_settings())
+                        _schedule_signature = signature
             time.sleep(5)
         except Exception:
             time.sleep(30)
@@ -204,7 +264,7 @@ def api_schedule_set():
 
 
 _PROGRESS_PATTERNS = [
-    (r"\u522b\u540d\u6620\u5c04.*\u52a0\u8f7d.*\u6761\u4ef6\u89c4\u5219", "\u52a0\u8f7d\u522b\u540d\u89c4\u5219...", 5),
+    (r"\u522b\u540d\u6620\u5c04.*\u52a0\u8f7d.*\u522b\u540d\u89c4\u5219", "\u52a0\u8f7d\u522b\u540d\u89c4\u5219...", 5),
     (r"EPG\u6620\u5c04.*\u52a0\u8f7d\u6210\u529f", "\u52a0\u8f7dEPG\u6620\u5c04...", 10),
     (r"EPG\u6620\u5c04.*\u5408\u5e76.*\u9891\u9053", "\u5408\u5e76\u9891\u9053\u6570\u636e...", 15),
     (r"\u9152\u5e97\u6e90.*\u5f00\u59cb\u6293\u53d6", "\u6293\u53d6\u9152\u5e97\u6e90...", 30),
@@ -225,11 +285,10 @@ def _infer_external_progress():
         return 5, "\u521d\u59cb\u5316\u4e2d..."
     try:
         with _log_lock:
-            with open(log_path, "r", encoding="utf-8", errors="ignore") as f:
-                lines = f.readlines()
+            lines = _read_last_lines(log_path, 200)
     except OSError:
         return 5, "\u521d\u59cb\u5316\u4e2d..."
-    for line in reversed(lines[-200:]):
+    for line in reversed(lines):
         m = re.search(r"\d+/\d+\s*\((\d+)%\)", line)
         if m:
             return int(m.group(1)), "\u8d28\u91cf\u68c0\u6d4b\u4e2d..."
@@ -239,24 +298,23 @@ def _infer_external_progress():
     return 5, "\u521d\u59cb\u5316\u4e2d..."
 
 
-def run_main():
-    global _run_process, _run_start_time, _run_progress, _run_phase
+def _start_main_task():
+    """纯后端启动函数（不依赖 Flask app context），返回 (started, payload, status_code)。"""
+    global _run_process, _run_start_time, _quality_start_time, _run_progress, _run_phase, _stop_requested
     with _run_lock:
         if _run_process is not None and _run_process.poll() is None:
-            return jsonify({"error": "正在运行中"}), 409
+            return False, {"error": "正在运行中"}, 409
         if _external_main_pids():
-            # Docker CMD 等外部启动的 main.py 正在运行，避免两个进程并发写 output
-            return jsonify({"error": "已有后台任务在运行"}), 409
+            return False, {"error": "已有后台任务在运行"}, 409
         _run_progress = 5
         _run_phase = "初始化中..."
-        global _stop_requested
         _stop_requested = False
         _run_start_time = time.time()
+        _quality_start_time = None
         log_path = os.path.join(ROOT, "function.log")
         try:
             open(log_path, "a", encoding="utf-8").close()
         except OSError:
-            # function.log 缺失或挂载异常时回退到临时目录，保证运行与进度跟踪不中断
             log_path = os.path.join(tempfile.gettempdir(), "function.log")
         proc = subprocess.Popen(
             [sys.executable, os.path.join(ROOT, "main.py")],
@@ -268,8 +326,9 @@ def run_main():
             env={**os.environ, "IPTV_SUPERVISED": "1"},
         )
         _run_process = proc
+
         def _read_log():
-            global _run_progress, _run_phase, _run_process
+            global _run_progress, _run_phase, _run_process, _quality_start_time
             with open(log_path, "a", encoding="utf-8") as log_file:
                 for line in proc.stdout:
                     line = line.strip()
@@ -277,7 +336,6 @@ def run_main():
                         with _log_lock:
                             log_file.write(line + "\n")
                             log_file.flush()
-                        # Real progress from check module
                         prog_match = re.search(r'\d+/\d+\s*\((\d+)%\)', line)
                         if prog_match:
                             with _run_lock:
@@ -285,24 +343,17 @@ def run_main():
                             continue
                         for pattern, phase, prog in _PROGRESS_PATTERNS:
                             if prog is None:
-                                # Quality check start: match log message instead of line number
-                                if '[质量检测] 开始' in line:
-                                    m = True
-                                else:
-                                    m = re.search(pattern, line)
+                                m = ('[质量检测] 开始' in line) or bool(re.search(pattern, line))
                                 if m:
-                                    import time as _time
-                                    global _quality_start_time
-                                    if "_quality_start_time" not in globals():
-                                        _quality_start_time = _time.time()
                                     with _run_lock:
+                                        if _quality_start_time is None:
+                                            _quality_start_time = time.time()
                                         _run_phase = phase
-                                        elapsed = _time.time() - _quality_start_time
+                                        elapsed = time.time() - _quality_start_time
                                         _run_progress = min(55 + int(elapsed / 60.0 * 30), 85)
                                     break
                             else:
-                                m = re.search(pattern, line)
-                                if m:
+                                if re.search(pattern, line):
                                     with _run_lock:
                                         _run_phase = phase
                                         _run_progress = prog
@@ -314,8 +365,14 @@ def run_main():
                         break
             with _run_lock:
                 _run_process = None
+
         threading.Thread(target=_read_log, daemon=True).start()
-    return jsonify({"status": "running", "pid": proc.pid, "progress": 5, "phase": "初始化中..."})
+    return True, {"status": "running", "pid": proc.pid, "progress": 5, "phase": "初始化中..."}, 200
+
+
+def run_main():
+    _ok, payload, code = _start_main_task()
+    return jsonify(payload), code
 
 def _external_main_pids():
     """查找由外部启动的 main.py 进程 PID（如 Docker 容器 CMD 里自动运行的那个），
@@ -348,7 +405,7 @@ def _kill_external_main():
     """终止外部启动的 main.py 进程（容器启动时自动运行的那个）。"""
     for pid in _external_main_pids():
         try:
-            os.kill(pid, subprocess.signal.SIGTERM)
+            os.kill(pid, signal.SIGTERM)
         except (ProcessLookupError, PermissionError):
             pass
 
@@ -451,11 +508,10 @@ def get_latest_log(tail=500):
     if not os.path.isfile(log_path):
         return jsonify({"lines": []})
     try:
+        tail = max(1, min(int(tail or 500), 5000))
         with _log_lock:
-            with open(log_path, "r", encoding="utf-8", errors="ignore") as f:
-                all_lines = f.readlines()
-        lines = all_lines[-tail:]
-        return jsonify({"lines": [l.rstrip("\n") for l in lines]})
+            lines = _read_last_lines(log_path, tail)
+        return jsonify({"lines": lines})
     except Exception as e:
         return jsonify({"error": str(e), "lines": []})
 
@@ -489,8 +545,8 @@ def get_channels():
                     current_group = line.split(",")[0].strip()
                     groups.append({"name": current_group, "channels": []})
                 elif current_group:
-                    parts = line.split(",")
-                    if len(parts) >= 2:
+                    parts = line.split(",", 1)
+                    if len(parts) == 2:
                         name = parts[0].strip()
                         url = parts[1].strip()
                         resolution = ""
@@ -567,13 +623,13 @@ def api_file_save(filename):
     if len(content) > 500000:
         return jsonify({"error": "Content too large"}), 413
     fp = os.path.join(ROOT, "config", filename)
-    with open(fp, "w", encoding="utf-8") as f:
-        f.write(content)
+    _atomic_write_text(fp, content)
     return jsonify({"ok": True})
 
 @app.route("/api/config")
 def api_config():
-    return jsonify({"content": _load_config()})
+    mode = "json" if os.path.isfile(_CONFIG_JSON_PATH) else "python"
+    return jsonify({"content": _load_config(), "format": mode})
 
 @app.route("/api/config/save", methods=["POST"])
 def api_config_save():
@@ -582,14 +638,21 @@ def api_config_save():
     content = data.get("content", "")
     if len(content) > 500000:
         return jsonify({"error": "Content too large"}), 413
-    config_path = os.path.join(ROOT, "config", "config.py")
+    # 优先以纯 JSON 数据格式保存，彻底避免 Web 端覆写可执行 Python 代码
+    try:
+        parsed = json.loads(content)
+    except json.JSONDecodeError as e:
+        return jsonify({"error": f"JSON 格式错误 (第 {e.lineno} 行第 {e.colno} 列): {e.msg}"}), 400
+    if not isinstance(parsed, dict):
+        return jsonify({"error": "配置必须是 JSON 对象"}), 400
+    unknown_keys = sorted(set(parsed.keys()) - _ALLOWED_CONFIG_KEYS)
+    if unknown_keys:
+        return jsonify({"error": f"存在未知配置项: {', '.join(unknown_keys)}"}), 400
+    formatted = json.dumps(parsed, ensure_ascii=False, indent=2) + "\n"
     with _config_lock:
-        with open(config_path, "w", encoding="utf-8", errors="ignore") as f:
-            f.write(content)
+        _atomic_write_text(_CONFIG_JSON_PATH, formatted)
         _config_cache = None
-    # 配置在下次运行时生效。不要向子进程发信号：main.py 没有注册 SIGUSR1 处理器，
-    # Linux/Docker 下默认动作是终止进程，会把正在运行的检测直接杀掉
-    return jsonify({"ok": True, "message": "配置已保存"})
+    return jsonify({"ok": True, "format": "json", "message": "配置已保存（JSON 纯数据模式，下次运行生效）"})
 
 @app.route("/channel_data.js")
 def channel_data_js():
@@ -625,41 +688,51 @@ def _check_auth():
     token = request.cookies.get("iptv_token", "")
     if not token:
         return False
+    now = time.time()
     with _auth_lock:
+        expired = [k for k, v in _sessions.items() if v < now]
+        for k in expired:
+            _sessions.pop(k, None)
         exp = _sessions.get(token)
-    if not exp:
-        return False
-    if exp < time.time():
-        with _auth_lock:
-            _sessions.pop(token, None)
-        return False
-    return True
+    return bool(exp and exp >= now)
+
+
+def _is_hashed_password(stored: str) -> bool:
+    return isinstance(stored, str) and stored.startswith(("pbkdf2:", "scrypt:"))
 
 
 def _verify_password(pwd, stored):
-    """校验密码：兼容旧明文与 pbkdf2 哈希。"""
+    """校验密码：兼容旧明文与 werkzeug pbkdf2/scrypt 哈希。"""
     if not stored:
         return False
-    try:
-        if check_password_hash(stored, pwd):
-            return True
-    except (ValueError, TypeError):
-        pass
+    if _is_hashed_password(stored):
+        try:
+            return check_password_hash(stored, pwd)
+        except (ValueError, TypeError):
+            return False
     return secrets.compare_digest(stored, pwd)
+
+
+def _prune_login_fails(now):
+    stale = [
+        ip for ip, entry in _login_fails.items()
+        if (not entry["locked_until"] or now >= entry["locked_until"])
+        and now - entry["window_start"] > _LOGIN_FAIL_WINDOW
+    ]
+    for ip in stale:
+        _login_fails.pop(ip, None)
 
 
 def _login_blocked():
     ip = request.remote_addr or "unknown"
     now = time.time()
     with _login_fail_lock:
+        _prune_login_fails(now)
         entry = _login_fails.get(ip)
         if not entry:
             return False
         if entry["locked_until"] and now < entry["locked_until"]:
             return True
-        if now - entry["window_start"] > _LOGIN_FAIL_WINDOW:
-            _login_fails.pop(ip, None)
-            return False
         return entry["count"] >= _LOGIN_MAX_FAILS
 
 
@@ -737,7 +810,7 @@ def api_login():
         _record_login_failure()
         return jsonify({"error": "密码错误"}), 401
     # 旧明文密码登录成功后自动升级为哈希存储
-    if settings["password"].count("$") < 2:
+    if not _is_hashed_password(settings["password"]):
         settings["password"] = generate_password_hash(settings["password"])
         _save_settings(settings)
     _clear_login_failures()
@@ -759,14 +832,15 @@ def api_logout():
     return resp
 
 def _load_settings():
-    if os.path.exists(_settings_path):
-        with open(_settings_path, "r", encoding="utf-8") as f:
-            return json.load(f)
+    with _settings_lock:
+        if os.path.exists(_settings_path):
+            with open(_settings_path, "r", encoding="utf-8") as f:
+                return json.load(f)
     return {"autostart": False, "schedule": {"enabled": False, "time": "06:00", "interval": "daily"}}
 
 def _save_settings(data):
-    with open(_settings_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    with _settings_lock:
+        _atomic_write_text(_settings_path, json.dumps(data, ensure_ascii=False, indent=2))
 
 
 def _get_share_token():
@@ -795,17 +869,9 @@ def api_settings_autostart():
 
 @app.route("/api/settings/schedule", methods=["POST"])
 def api_settings_schedule():
-    data = request.get_json() or {}
-    settings = _load_settings()
-    if "schedule" not in settings:
-        settings["schedule"] = {}
-    settings["schedule"].update({
-        "enabled": data.get("enabled", False),
-        "time": data.get("time", "06:00"),
-        "interval": data.get("interval", "daily")
-    })
-    _save_settings(settings)
-    return jsonify({"ok": True})
+    result = api_schedule_set()
+    _start_scheduler()
+    return result
 
 
 
@@ -813,32 +879,31 @@ def api_settings_schedule():
 
 def _cleanup_old_logs():
     """Clear log entries older than 7 days."""
-    import time as _time
     log_path = os.path.join(ROOT, "function.log")
     if not os.path.isfile(log_path):
         return 0
-    cutoff = _time.time() - 7 * 86400  # 7 days
+    cutoff = time.time() - 7 * 86400  # 7 days
     kept = 0
     try:
-        with open(log_path, 'r', encoding='utf-8', errors='replace') as f:
-            lines = f.readlines()
-        new_lines = []
-        for line in lines:
-            try:
-                ts_str = line[:19]
-                ts = _time.mktime(_time.strptime(ts_str, "%Y-%m-%d %H:%M:%S"))
-                if ts >= cutoff:
+        with _log_lock:
+            with open(log_path, 'r', encoding='utf-8', errors='replace') as f:
+                lines = f.readlines()
+            new_lines = []
+            for line in lines:
+                try:
+                    ts_str = line[:19]
+                    ts = time.mktime(time.strptime(ts_str, "%Y-%m-%d %H:%M:%S"))
+                    if ts >= cutoff:
+                        new_lines.append(line)
+                        kept += 1
+                except (ValueError, IndexError):
                     new_lines.append(line)
                     kept += 1
-            except (ValueError, IndexError):
-                new_lines.append(line)
-                kept += 1
-        if len(new_lines) < len(lines):
-            with open(log_path, 'w', encoding='utf-8') as f:
-                f.writelines(new_lines)
-            print(f"[Log] 自动清理: 保留 {kept} 条，删除 {len(lines) - kept} 条旧日志")
-        else:
-            print(f"[Log] 无需清理，共 {kept} 条")
+            if len(new_lines) < len(lines):
+                _atomic_write_text(log_path, "".join(new_lines))
+                print(f"[Log] 自动清理: 保留 {kept} 条，删除 {len(lines) - kept} 条旧日志")
+            else:
+                print(f"[Log] 无需清理，共 {kept} 条")
     except Exception as e:
         print(f"[Log] 清理失败: {e}")
     return kept
@@ -853,35 +918,51 @@ def api_logs_cleanup():
 
 @app.route('/api/settings/password', methods=['POST'])
 def api_settings_password():
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
     settings = _load_settings()
+    stored = settings.get('password', '')
+    if stored:
+        current_pwd = data.get('current_password', '')
+        if not _verify_password(current_pwd, stored):
+            return jsonify({'error': '当前密码错误'}), 403
     pwd = data.get('password', '')
     settings['password'] = generate_password_hash(pwd) if pwd else ''
     _save_settings(settings)
+    if not pwd:
+        with _auth_lock:
+            _sessions.clear()
     return jsonify({'ok': True})
+
+
+def _resolve_output_file(filename):
+    output_dir = os.path.realpath(os.path.join(ROOT, "output"))
+    filepath = os.path.realpath(os.path.join(output_dir, filename))
+    if os.path.isfile(filepath) and os.path.dirname(filepath) == output_dir:
+        return filepath
+    return None
+
 
 @app.route("/output/<path:filename>")
 def serve_output_file(filename):
-    output_dir = os.path.join(ROOT, "output")
-    filepath = os.path.join(output_dir, filename)
-    if os.path.isfile(filepath) and os.path.dirname(os.path.abspath(filepath)) == os.path.abspath(output_dir):
+    filepath = _resolve_output_file(filename)
+    if filepath:
         return send_file(filepath)
     return jsonify({"error": "Not found"}), 404
 
 
 @app.route("/api/output/download/<path:filename>", methods=["GET"])
 def api_output_download(filename):
-    output_dir = os.path.join(ROOT, "output")
-    filepath = os.path.join(output_dir, filename)
-    if os.path.isfile(filepath) and os.path.dirname(os.path.abspath(filepath)) == os.path.abspath(output_dir):
-        return send_file(filepath, as_attachment=True, download_name=filename)
+    filepath = _resolve_output_file(filename)
+    if filepath:
+        return send_file(filepath, as_attachment=True, download_name=os.path.basename(filepath))
     return jsonify({"error": "Not found"}), 404
 
 @app.route("/api/output/delete/<path:filename>", methods=["DELETE"])
 def api_output_delete(filename):
-    output_dir = os.path.join(ROOT, "output")
-    filepath = os.path.join(output_dir, filename)
-    if os.path.isfile(filepath) and os.path.dirname(os.path.abspath(filepath)) == os.path.abspath(output_dir):
+    if not filename.endswith((".m3u", ".txt")):
+        return jsonify({"error": "不允许删除此类型文件"}), 400
+    filepath = _resolve_output_file(filename)
+    if filepath:
         os.remove(filepath)
         return jsonify({"ok": True})
     return jsonify({"error": "Not found"}), 404
@@ -899,17 +980,19 @@ def api_schedule_post():
 
 @app.route("/api/schedule/start", methods=["POST"])
 def api_schedule_start_now():
-    with _run_lock:
-        if _run_process is not None and _run_process.poll() is None:
-            return jsonify({"error": "正在运行中"}), 409
-    threading.Thread(target=run_main, daemon=True).start()
-    return jsonify({"ok": True})
+    started, payload, code = _start_main_task()
+    if not started:
+        return jsonify(payload), code
+    return jsonify({"ok": True, **payload})
 
 if __name__ == "__main__":
     PORT = int(os.environ.get("PORT", "5077"))
     print(f"[Web] IPTV dashboard started: http://localhost:{PORT}")
     _start_scheduler()
     _cleanup_old_logs()
+    if _load_settings().get("autostart", False):
+        started, payload, _code = _start_main_task()
+        print(f"[Autostart] {'已启动' if started else payload.get('error', '跳过')}")
     try:
         from waitress import serve
         serve(app, host="0.0.0.0", port=PORT, threads=16)

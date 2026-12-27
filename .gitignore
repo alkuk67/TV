@@ -8,6 +8,13 @@ web/__pycache__/
 
 # Backups
 *.bak
+*.backup
+
+# Runtime logs, cache, and local secrets
+function.log
+*.log
+cache/
+config/settings.json
 
 # Stop signal for graceful shutdown
 .stop_signal

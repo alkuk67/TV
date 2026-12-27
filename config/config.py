@@ -128,3 +128,35 @@ speed_test_max_bytes = 512 * 1024
 # bursty_max_gap_ms : 最大间隔超过此值（ms）才算脉冲
 bursty_ratio      = 4.0
 bursty_max_gap_ms = 800
+
+# ── 性能优化选项 ────────────────────────────────────────────────────
+# skip_private_ips          : True=预过滤私网/回环/保留 IP（内网代理用户可设 False）
+# skip_redundant_speed_test : True=ffprobe 采样已测出速度时跳过二次下载测速
+# dead_host_ttl_hours       : 熔断死主机跨轮次缓存小时数（0=关闭）
+# host_fail_threshold       : 单主机连续超时/连接失败几次后熔断（0=关闭）
+# per_host_max_conn         : 单主机最大并发检测数
+skip_private_ips          = True
+skip_redundant_speed_test = True
+dead_host_ttl_hours       = 6
+host_fail_threshold       = 3
+per_host_max_conn         = 4
+ffprobe_use_proxy         = False
+ffprobe_max_conn          = 20
+
+# ── 纯数据配置覆盖（config/config.json）─────────────────────────────
+# Web 面板保存配置只写纯 JSON（不执行/不覆写 Python 代码），彻底消除代码注入面。
+import json as _json
+import os as _os
+
+_JSON_CONFIG_PATH = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "config.json")
+if _os.path.isfile(_JSON_CONFIG_PATH):
+    try:
+        with open(_JSON_CONFIG_PATH, "r", encoding="utf-8") as _f:
+            _overrides = _json.load(_f)
+        if isinstance(_overrides, dict):
+            for _k, _v in _overrides.items():
+                if not _k.startswith("_") and _k in globals():
+                    globals()[_k] = _v
+    except Exception as _e:
+        import logging as _logging
+        _logging.getLogger(__name__).warning("加载 config/config.json 失败，使用默认 config.py: %s", _e)

@@ -7,12 +7,9 @@ import time
 import logging
 import aiohttp
 import config.config as config
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import urljoin, urlparse, urlunparse
 
 logger = logging.getLogger(__name__)
-_logger_fmt = logging.Formatter("%(asctime)s - %(levelname)s - %(name)s:%(filename)s:%(lineno)d - %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
-for _h in logger.handlers:
-    _h.setFormatter(_logger_fmt)
 
 
 def _as_timeout(timeout):
@@ -54,14 +51,21 @@ async def _fetch_text(session, url, timeout):
         return None
 
 
-async def fetch_nodes():
+async def fetch_nodes(session=None):
     """从速度测试站拉取节点列表，按 allowed_orgs 过滤。"""
     hotel_api = config.hotel_config.get("hotel_api")
+    if not hotel_api:
+        logger.warning("[酒店源] hotel_api 未配置，跳过")
+        return []
     allowed_orgs = config.hotel_config.get("allowed_orgs", [])
     timeout = aiohttp.ClientTimeout(total=15)
-    connector = aiohttp.TCPConnector(limit=5, ssl=False)
-    async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
+    if session is not None:
         data = await _fetch_json(session, hotel_api, timeout)
+    else:
+        verify_ssl = bool(config.hotel_config.get("verify_ssl", True))
+        connector = aiohttp.TCPConnector(limit=5, ssl=verify_ssl)
+        async with aiohttp.ClientSession(connector=connector, timeout=timeout) as temp_session:
+            data = await _fetch_json(temp_session, hotel_api, timeout)
     if not data or "results" not in data:
         logger.warning("[酒店源] 未获取到节点数据")
         return []
@@ -91,12 +95,12 @@ async def parse_txiptv(session, host, timeout):
         name = ch.get("name", "").strip()
         path = ch.get("url", "").strip()
         if name and path:
-            full_url = path if path.startswith("http") else f"{host}{path}"
+            full_url = path if path.startswith(("http://", "https://")) else urljoin(f"{host.rstrip('/')}/", path)
             result[name] = full_url
     return result
 
 
-async def parse_zhgxtrv(session, host, timeout):
+async def parse_zhgxtv(session, host, timeout):
     """ZHGXTV: 返回 {channel_name: url}，过滤乱码行"""
     result = {}
     url = f"{host}/ZHGXTV/Public/json/live_interface.txt"
@@ -122,8 +126,12 @@ async def parse_zhgxtrv(session, host, timeout):
                 channel_url = urlunparse((host_parsed.scheme or "http", host_parsed.netloc, parsed.path or "/", parsed.params, parsed.query, parsed.fragment))
             result[name] = channel_url
         elif channel_url.startswith("/"):
-            result[name] = f"{host}{channel_url}"
+            result[name] = urljoin(f"{host.rstrip('/')}/", channel_url)
     return result
+
+
+# Backwards-compatible alias for the previous typo name
+parse_zhgxtrv = parse_zhgxtv
 
 
 async def parse_jsmpeg(session, host, timeout):
@@ -156,17 +164,17 @@ HSMDTV_CHANNEL_NAMES = {
     6: "CCTV5+", 7: "CCTV6", 8: "CCTV7", 9: "CCTV8", 10: "CCTV9",
     11: "CCTV10", 12: "CCTV11", 13: "CCTV12", 14: "CCTV13",
     15: "CCTV14", 16: "CCTV15", 17: "CCTV16", 18: "CGTN",
-    19: "\u798f\u5efa\u7efc\u5408", 20: "\u4e1c\u5357\u536b\u89c6",
-    21: "\u798f\u5efa\u4e61\u6751\u632f\u5174", 22: "\u798f\u5efa\u65b0\u95fb",
-    23: "\u798f\u5efa\u7535\u89c6\u5267", 24: "\u798f\u5efa\u65c5\u6e38",
-    25: "\u798f\u5efa\u7ecf\u6d4e\u751f\u6d3b", 26: "\u798f\u5efa\u5c11\u513f",
-    27: "\u6d77\u5ce1\u536b\u89c6", 28: "\u53a6\u95e8\u536b\u89c6",
-    29: "\u4e1c\u65b9\u536b\u89c6", 30: "\u6e56\u5357\u536b\u89c6",
-    31: "\u6c5f\u82cf\u536b\u89c6", 32: "\u6d59\u6c5f\u536b\u89c6",
-    33: "\u6cb3\u5317\u536b\u89c6", 34: "\u5e7f\u4e1c\u536b\u89c6",
-    35: "\u5c71\u4e1c\u536b\u89c6", 36: "\u6e56\u5317\u536b\u89c6",
-    37: "\u6df1\u5733\u536b\u89c6", 38: "\u9ed1\u9f99\u6c5f\u536b\u89c6",
-    39: "\u8d35\u5dde\u536b\u89c6", 40: "\u5b89\u5fbd\u536b\u89c6",
+    19: "福建综合", 20: "东南卫视",
+    21: "福建乡村振兴", 22: "福建新闻",
+    23: "福建电视剧", 24: "福建旅游",
+    25: "福建经济生活", 26: "福建少儿",
+    27: "海峡卫视", 28: "厦门卫视",
+    29: "东方卫视", 30: "湖南卫视",
+    31: "江苏卫视", 32: "浙江卫视",
+    33: "河北卫视", 34: "广东卫视",
+    35: "山东卫视", 36: "湖北卫视",
+    37: "深圳卫视", 38: "黑龙江卫视",
+    39: "贵州卫视", 40: "安徽卫视",
 }
 
 
@@ -174,19 +182,19 @@ HSMDTV_CANARY_IDS = (1, 21, 40)
 
 
 async def parse_hsmdtv(session, host, timeout):
-    """HSMDTV: no list API; canary-probe host liveness, then emit the fixed lineup."""
+    """HSMDTV: no list API; sequentially canary-probe host liveness, then emit the fixed lineup."""
     result = {}
-
-    # Probe a small canary set first; a dead host fails fast instead of
-    # burning 40 requests. Alive hosts emit the full fixed lineup and let
-    # the downstream quality check prune any dead id.
-    canary = await asyncio.gather(
-        *(_probe_hsm_id(session, host, n, timeout) for n in HSMDTV_CANARY_IDS)
-    )
-    if not any(canary):
+    # Probe sequentially so healthy hosts succeed on the first request (id=1)
+    # and dead hosts respect the outer concurrency semaphore without multiplying load 3x.
+    alive = False
+    for n in HSMDTV_CANARY_IDS:
+        if await _probe_hsm_id(session, host, n, timeout) is not None:
+            alive = True
+            break
+    if not alive:
         return result
-    for n in HSMDTV_CHANNEL_NAMES:
-        result[HSMDTV_CHANNEL_NAMES[n]] = f"{host}/newlive/live/hls/{n}/live.m3u8"
+    for n, name in HSMDTV_CHANNEL_NAMES.items():
+        result[name] = f"{host}/newlive/live/hls/{n}/live.m3u8"
     return result
 
 
@@ -210,28 +218,7 @@ async def fetch_all_from_hotel():
     主入口：获取所有节点，按类型解析，返回 channels 格式。
     返回: {category: {channel_name: [urls]}}
     """
-    nodes = await fetch_nodes()
-    if not nodes:
-        return {}
-
-    by_type = {}
-    seen_hosts = set()
-    for node in nodes:
-        mt = node.get("matchType", "unknown")
-        # Skip repeated hosts from the upstream list to avoid re-probing them.
-        host = (node.get("link") or "").rstrip("/")
-        if (mt, host) in seen_hosts:
-            continue
-        seen_hosts.add((mt, host))
-        by_type.setdefault(mt, []).append(node)
-
-    # 节点 API（频道列表 JSON/文本）响应体可能很大，用独立超时（默认 15s，
-    # 可在 hotel_config 里加 "timeout" 调整）。不能复用 check_timeout
-    # （3.5s，那是单流检测超时），否则大部分节点会解析超时
-    # Short connect timeout: unreachable hosts fail in ~5s instead of the full 15s.
     timeout = aiohttp.ClientTimeout(total=config.hotel_config.get("timeout", 15), connect=5)
-    # Hotel parsing is lightweight JSON/text fetching; a higher concurrency
-    # than check_max_conn is safe and cuts wall time on large node lists.
     concurrency = int(config.hotel_config.get("concurrency", 50))
     connector = aiohttp.TCPConnector(limit=concurrency, ssl=False)
     channels = {}
@@ -243,16 +230,15 @@ async def fetch_all_from_hotel():
         if mt == "txiptv":
             return await parse_txiptv(session, host, timeout)
         if mt == "zhgxtv":
-            return await parse_zhgxtrv(session, host, timeout)
+            return await parse_zhgxtv(session, host, timeout)
         if mt == "jsmpeg":
             return await parse_jsmpeg(session, host, timeout)
         if mt == "hsmdtv":
             return await parse_hsmdtv(session, host, timeout)
         return {}
 
-
     async def _select_best_hosts(all_nodes, session):
-        """Probe host latency, keep the fastest max_hosts alive ones."""
+        """Probe host latency, prefer 2xx/3xx over 4xx, drop 5xx and unreachable hosts."""
         probe_timeout = aiohttp.ClientTimeout(total=3, connect=2)
 
         async def _probe(node):
@@ -260,9 +246,12 @@ async def fetch_all_from_hotel():
             t0 = time.monotonic()
             try:
                 async with sem:
-                    async with session.get(f"{host}/", timeout=probe_timeout):
-                        pass
-                return (time.monotonic() - t0, node)
+                    async with session.get(f"{host}/", timeout=probe_timeout) as resp:
+                        status = resp.status
+                if status >= 500:
+                    return (None, node)
+                tier = 0 if status < 400 else 1
+                return ((tier, time.monotonic() - t0), node)
             except Exception:
                 return (None, node)
 
@@ -276,9 +265,10 @@ async def fetch_all_from_hotel():
             picked.setdefault(mt, []).append(n)
         return picked
 
-
     async def _parse_node(mt, node, session):
-        host = node.get("link", "").rstrip("/")
+        host = (node.get("link") or "").rstrip("/")
+        if not host.startswith(("http://", "https://")):
+            return
         try:
             async with sem:
                 result = await asyncio.wait_for(
@@ -290,6 +280,22 @@ async def fetch_all_from_hotel():
             logger.warning(f"[酒店源] {node.get('link')} 解析异常: {e}")
 
     async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
+        nodes = await fetch_nodes(session=session)
+        if not nodes:
+            return {}
+
+        by_type = {}
+        seen_hosts = set()
+        for node in nodes:
+            mt = node.get("matchType", "unknown")
+            host = (node.get("link") or "").rstrip("/")
+            if not host.startswith(("http://", "https://")):
+                continue
+            if (mt, host) in seen_hosts:
+                continue
+            seen_hosts.add((mt, host))
+            by_type.setdefault(mt, []).append(node)
+
         if max_hosts > 0:
             all_nodes = [node for nl in by_type.values() for node in nl]
             if len(all_nodes) > max_hosts:

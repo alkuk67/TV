@@ -7,12 +7,6 @@ import aiohttp
 import config.config as config
 
 logger = logging.getLogger(__name__)
-_logger_fmt = logging.Formatter(
-    "%(asctime)s - %(levelname)s - %(name)s:%(filename)s:%(lineno)d - %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S",
-)
-for _h in logger.handlers:
-    _h.setFormatter(_logger_fmt)
 
 
 async def _fetch_json(session, url):
@@ -40,7 +34,8 @@ async def fetch_multicast_channels():
         return {}
 
     timeout = aiohttp.ClientTimeout(total=15)
-    connector = aiohttp.TCPConnector(limit=5, ssl=False)
+    verify_ssl = bool(config.multicast_config.get("verify_ssl", True))
+    connector = aiohttp.TCPConnector(limit=5, ssl=verify_ssl)
 
     async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
         data = await _fetch_json(session, mc_api)
@@ -70,8 +65,6 @@ async def fetch_multicast_channels():
     total = len(items)
     alive_count = 0
     dead_count = 0
-    no_alive_count = 0
-    with_alive_passed = 0
     loc_skip = 0
     op_skip = 0
     channels = {}
@@ -81,8 +74,8 @@ async def fetch_multicast_channels():
         if not isinstance(item, dict):
             continue
 
-        channel_name = item.get("channel_name", "").strip()
-        stream_url = item.get("stream_url", "").strip()
+        channel_name = (item.get("channel_name") or "").strip()
+        stream_url = (item.get("stream_url") or "").strip()
         if not channel_name or not stream_url:
             continue
         if (channel_name, stream_url) in seen:
@@ -92,10 +85,6 @@ async def fetch_multicast_channels():
         if alive == "dead":
             dead_count += 1
             continue
-        if alive is None:
-            no_alive_count += 1
-        else:
-            with_alive_passed += 1
 
         # 省份/运营商过滤
         if filter_location and item.get("location", "") != filter_location:

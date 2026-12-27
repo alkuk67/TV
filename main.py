@@ -1,5 +1,11 @@
-﻿import re
+import re
 import asyncio
+import gzip
+import ipaddress
+import socket
+import tempfile
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
 import aiohttp
 import requests as sync_requests
 import logging
@@ -60,19 +66,30 @@ def parse_template(template_file):
     return template_channels
 
 
+_MAX_EPG_BYTES = 50 * 1024 * 1024  # 50 MB decompression guard
+
+
+def _read_gzip_limited(data: bytes, max_bytes: int = _MAX_EPG_BYTES) -> bytes:
+    import io
+    with gzip.GzipFile(fileobj=io.BytesIO(data)) as gz:
+        out = gz.read(max_bytes + 1)
+    if len(out) > max_bytes:
+        raise ValueError(f"EPG decompressed size exceeds {max_bytes} bytes")
+    return out
+
+
 def fetch_epg_id_map():
     """从 config.epg_urls 依次加载 EPG，按频道名合并映射。保底源放末尾。"""
-    import gzip
-    import xml.etree.ElementTree as ET
     epg_id_map = {}
     for epg_url in config.epg_urls:
         try:
             resp = sync_requests.get(epg_url, timeout=15)
             resp.raise_for_status()
-            # .gz 链接需要解压，.xml 链接直接用
             if epg_url.endswith(".gz"):
-                xml_data = gzip.decompress(resp.content)
+                xml_data = _read_gzip_limited(resp.content)
             else:
+                if len(resp.content) > _MAX_EPG_BYTES:
+                    raise ValueError(f"EPG size exceeds {_MAX_EPG_BYTES} bytes")
                 xml_data = resp.content
             tree = ET.fromstring(xml_data)
             for ch in tree.findall("channel"):
@@ -92,80 +109,92 @@ def fetch_epg_id_map():
     return epg_id_map
 
 
+def _decode_playlist_bytes(raw: bytes) -> str:
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("gbk", errors="replace")
+
+
+def _parse_playlist_text(text: str):
+    """统一解析 M3U / TXT 频道列表，修复无 EXTINF 前置行导致的 UnboundLocalError。"""
+    channels = OrderedDict()
+    lines = text.splitlines()
+    current_category = None
+    channel_name = None
+    is_m3u = any("#EXTINF" in line for line in lines[:15])
+    source_type = "m3u" if is_m3u else "txt"
+
+    if is_m3u:
+        for line in lines:
+            line = line.strip()
+            if line.startswith("#EXTINF"):
+                # 使用 [^"]* 避免把后面的 catchup-source 等引号属性一起吞进 group-title
+                g_match = re.search(r'group-title="([^"]*)"', line)
+                # 跳过所有引号包裹的属性，定位真正的频道名分隔逗号
+                n_match = re.match(r'^#EXTINF[^"]*(?:"[^"]*"[^"]*)*,(.*)$', line)
+                if g_match:
+                    current_category = g_match.group(1).strip()
+                    if current_category not in channels:
+                        channels[current_category] = []
+                channel_name = n_match.group(1).strip() if n_match else None
+            elif line and not line.startswith("#"):
+                channel_url = line.strip()
+                if current_category and channel_name:
+                    channels[current_category].append((channel_name, channel_url))
+    else:
+        for line in lines:
+            line = line.strip()
+            if "#genre#" in line:
+                current_category = line.split(",")[0].strip()
+                channels[current_category] = []
+            elif current_category:
+                match = re.match(r"^(.*?),(.*?)$", line)
+                if match:
+                    name = match.group(1).strip()
+                    channel_url = match.group(2).strip()
+                    channels[current_category].append((name, channel_url))
+                elif line:
+                    channels[current_category].append((line, ""))
+            elif line and not line.startswith("#"):
+                match = re.match(r"^(.*?),(.*?)$", line)
+                if match:
+                    name = match.group(1).strip()
+                    channel_url = match.group(2).strip()
+                    channels.setdefault("未分类", []).append((name, channel_url))
+
+    return channels, source_type
 
 
 def fetch_channels(url):
     channels = OrderedDict()
-
     try:
         response = sync_requests.get(url, timeout=10)
         response.raise_for_status()
-        response.encoding = "utf-8"
-        lines = response.text.split("\n")
-        current_category = None
-        is_m3u = any("#EXTINF" in line for line in lines[:15])
-        source_type = "m3u" if is_m3u else "txt"
+        text = _decode_playlist_bytes(response.content)
+        channels, source_type = _parse_playlist_text(text)
         logging.info(f"url: {url} 获取成功，判断为{source_type}格式")
-
-        if is_m3u:
-            for line in lines:
-                line = line.strip()
-                if line.startswith("#EXTINF"):
-                    match = re.search(r'group-title="(.*?)",(.*)', line)
-                    if match:
-                        current_category = match.group(1).strip()
-                        channel_name = match.group(2).strip()
-                        if current_category not in channels:
-                            channels[current_category] = []
-                    else:
-                        # 无 group-title 的 EXTINF：只更新频道名、不动当前分组，
-                        # 避免后续 URL 被记到上一个频道名下
-                        m2 = re.match(r'#EXTINF[^,]*,(.*)', line)
-                        channel_name = m2.group(1).strip() if m2 else None
-                elif line and not line.startswith("#"):
-                    channel_url = line.strip()
-                    if current_category and channel_name:
-                        channels[current_category].append((channel_name, channel_url))
-        else:
-            for line in lines:
-                line = line.strip()
-                if "#genre#" in line:
-                    current_category = line.split(",")[0].strip()
-                    channels[current_category] = []
-                elif current_category:
-                    match = re.match(r"^(.*?),(.*?)$", line)
-                    if match:
-                        channel_name = match.group(1).strip()
-                        channel_url = match.group(2).strip()
-                        channels[current_category].append((channel_name, channel_url))
-                    elif line:
-                        channels[current_category].append((line, ""))
-                elif not line.startswith("#"):
-                    match = re.match(r"^(.*?),(.*?)$", line)
-                    if match:
-                        channel_name = match.group(1).strip()
-                        channel_url = match.group(2).strip()
-                        channels.setdefault("未分类", []).append((channel_name, channel_url))
         if channels:
             categories = ", ".join(channels.keys())
             logging.info(f"url: {url} 抓取成功，包含频道分类: {categories}")
     except (sync_requests.RequestException, Exception) as e:
         logging.error(f"url: {url} 抓取失败。 Error: {e}")
-
     return channels
+
+
+_RE_BRACKETS = re.compile(r'[（(【\[][^（）()【\]】]*[）)】\]]')
+_RE_ORPHAN_BRACKETS = re.compile(r'[（）()【\]】.?]')
+_RE_SUFFIX = re.compile(r'(高清版|超高清版|频道|卫视频|高清|超高清|SD|sd|HD|hd)+$')
 
 
 def _normalize(name: str) -> str:
     s = name.strip()
     # 去掉括号及其内容，支持中英文圆括号/方括号/实心方头括号
-    s = re.sub(r'[（(【\[][^（）()【\]】]*[）)】\]]', '', s)
+    s = _RE_BRACKETS.sub('', s)
     # 清理残余的孤立括号字符，以及名字中的 . 和 ?（旧版行为，保留避免已有匹配回归）
-    s = re.sub(r'[（）()【\]】.?]', '', s)
-    # 去掉末尾常见后缀
-    suffixes = '高清版|超高清版|频道|卫视频|高清|超高清|SD|sd|HD|hd'
-    s = re.sub(r'(' + suffixes + ')$', '', s)
-    while re.search(r'(' + suffixes + ')$', s):
-        s = re.sub(r'(' + suffixes + ')$', '', s)
+    s = _RE_ORPHAN_BRACKETS.sub('', s)
+    # 一次性去掉末尾连续的常见后缀
+    s = _RE_SUFFIX.sub('', s)
     # 去掉连字符和空格
     s = s.replace('-', '').replace(' ', '')
     # 全部被剥离时回退到原名，避免不同频道归一化成同一个空串而互相误匹配
@@ -242,8 +271,13 @@ def _build_reverse_index(all_channels, alias_map):
                 norm_std = _normalize(std)
                 index.setdefault(norm_std, []).append((name, url))
                 continue
-            # 2. normalize 后匹配
+            # 2. normalize 后匹配（同时检查归一化名称是否命中别名表）
             norm = _normalize(name)
+            if alias_map and norm in alias_map:
+                std = alias_map[norm]
+                norm_std = _normalize(std)
+                index.setdefault(norm_std, []).append((name, url))
+                continue
             index.setdefault(norm, []).append((name, url))
             # 3. 正则别名匹配
             if alias_map and regex_patterns:
@@ -304,61 +338,18 @@ async def fetch_channels_async(session, url, timeout):
     try:
         async with session.get(url, timeout=timeout) as response:
             response.raise_for_status()
-            text = await response.text()
-            lines = text.split(chr(10))
-            current_category = None
-            is_m3u = any('#EXTINF' in line for line in lines[:15])
-            source_type = 'm3u' if is_m3u else 'txt'
+            raw = await response.read()
+            text = _decode_playlist_bytes(raw)
+            channels, source_type = _parse_playlist_text(text)
             logging.info(f'[抓取] {url} 获取成功，判断为{source_type}格式')
-
-            if is_m3u:
-                for line in lines:
-                    line = line.strip()
-                    if line.startswith('#EXTINF'):
-                        match = re.search(r'group-title="(.*?)",(.*)', line)
-                        if match:
-                            current_category = match.group(1).strip()
-                            channel_name = match.group(2).strip()
-                            if current_category not in channels:
-                                channels[current_category] = []
-                        else:
-                            # 无 group-title 的 EXTINF：只更新频道名、不动当前分组，
-                            # 避免后续 URL 被记到上一个频道名下
-                            m2 = re.match(r'#EXTINF[^,]*,(.*)', line)
-                            channel_name = m2.group(1).strip() if m2 else None
-                    elif line and not line.startswith('#'):
-                        channel_url = line.strip()
-                        if current_category and channel_name:
-                            channels[current_category].append((channel_name, channel_url))
-            else:
-                for line in lines:
-                    line = line.strip()
-                    if '#genre#' in line:
-                        current_category = line.split(',')[0].strip()
-                        channels[current_category] = []
-                    elif current_category:
-                        match = re.match(r'^(.*?),(.*?)$', line)
-                        if match:
-                            channel_name = match.group(1).strip()
-                            channel_url = match.group(2).strip()
-                            channels[current_category].append((channel_name, channel_url))
-                        elif line:
-                            channels[current_category].append((line, ''))
-                    elif not line.startswith('#'):
-                        match = re.match(r'^(.*?),(.*?)$', line)
-                        if match:
-                            channel_name = match.group(1).strip()
-                            channel_url = match.group(2).strip()
-                            channels.setdefault('未分类', []).append((channel_name, channel_url))
             if channels:
                 total_urls = sum(len(urls) for urls in channels.values())
                 categories = ', '.join(channels.keys())
                 logging.info(f'[抓取] {url} 抓取成功，包含频道分类: {categories}')
                 logging.info(f'[抓取] {url} 共获取 {total_urls} 个 URL')
-                # 打印样本频道名用于调试
                 sample_channels = []
                 for cat in list(channels.values())[:3]:
-                    for name, url_sample in list(cat)[:5]:
+                    for name, _url_sample in list(cat)[:5]:
                         sample_channels.append(name)
                 logging.info(f'[抓取] {url} 样本频道: {sample_channels[:10]}')
             else:
@@ -432,8 +423,19 @@ _whitelist_matched = {}
 
 
 def _mark_url_source(url_list, source_type):
+    priorities = config.source_priority
+    if isinstance(priorities, str):
+        priorities = [priorities]
+    new_rank = priorities.index(source_type) if source_type in priorities else len(priorities)
     for u in url_list:
-        _url_source_types[u.split("$", 1)[0]] = source_type
+        clean = u.split("$", 1)[0]
+        existing = _url_source_types.get(clean)
+        if existing is None:
+            _url_source_types[clean] = source_type
+        else:
+            old_rank = priorities.index(existing) if existing in priorities else len(priorities)
+            if new_rank < old_rank:
+                _url_source_types[clean] = source_type
 
 
 def _get_source_type(url: str, category: str = "") -> str:
@@ -497,11 +499,7 @@ def _speed_headroom_score(speed_kbps: float, bitrate_bps: int) -> float:
     return -1000 + ratio / 0.8 * 1000
 
 
-# Temporary per-run cache for _build_url_index, rebuilt on each sort batch
-_url_index_cache = {}
-_url_index_src_id = None
-
-def _url_sort_key(url: str, check_results: dict, category: str = ""):
+def _url_sort_key(url: str, check_results: dict, category: str = "", url_index: dict = None):
     clean = url.split(chr(36), 1)[0] if chr(36) in url else url
     is_v6 = is_ipv6(url)
     ipv6_first = config.ip_version_priority == "ipv6"
@@ -516,18 +514,12 @@ def _url_sort_key(url: str, check_results: dict, category: str = ""):
     width = 0
     speed_kbps = 0
     response_time_ms = 0
-    # check_results 为空（enable_quality_check=False）时下面这些不会被赋值，
-    # 必须先给默认值，否则引用时抛 NameError
     first_frame_delay_ms = 0
     jitter_ms = 0
     packet_loss = 0.0
     if check_results:
-        global _url_index_src_id
-        if not _url_index_cache or _url_index_src_id is not id(check_results):
-            _url_index_cache.clear()
-            _url_index_cache.update(_build_url_index(check_results))
-            _url_index_src_id = id(check_results)
-        r = _url_index_cache.get(clean, {})
+        idx = url_index if url_index is not None else _build_url_index(check_results)
+        r = idx.get(clean, {})
         if r:
             layer = r.get("layer", "http")
             fp = r.get("ffprobe", {})
@@ -542,26 +534,19 @@ def _url_sort_key(url: str, check_results: dict, category: str = ""):
             jitter_ms = sq.get("jitter_ms", 0)
             packet_loss = sq.get("packet_loss", 0.0)
             response_time_ms = r.get("response_time_ms", 0)
-    # 深度探测做过真实流下载测速，排序时应优于仅元数据/快筛结果
     layer_rank = 1 if layer == "deep" else 0
     sort_mode = getattr(config, "sort_mode", "balanced")
     if sort_mode == "quality":
-        quality_weight = 0.65
+        quality_weight, speed_weight = 0.65, 0.35
     elif sort_mode == "speed":
-        quality_weight = 0.40
+        quality_weight, speed_weight = 0.40, 0.60
     else:
-        quality_weight = 0.52
-    # 归一化基准必须是固定参考值。原来用 max(bitrate,1)/max(width,1) 会导致
-    # 每个源都相对自身归一，quality_score 恒为 1000，码率与分辨率完全失去排序作用
+        quality_weight, speed_weight = 0.55, 0.45
     REF_BITRATE = 10_000_000  # 10 Mbps 视为满分码率
     REF_WIDTH = 1920          # 1080p 视为满分宽度
     bitrate_score = min(bitrate / REF_BITRATE, 1.0) * 1000
-    # 速度分按"实测速度/视频码率"余量比打分，而非绝对速度：
-    # 10 Mbps 线路跑 2.5 Mbps 的流是满分，但只跑到 2 Mbps 则必卡
     speed_score = _speed_headroom_score(speed_kbps, bitrate)
     quality_score = bitrate_score * 0.45 + min(width / REF_WIDTH, 1.0) * 1000 * 0.55
-    # Stream quality scores (never filter, only affect ranking)
-    # First frame delay: <200ms=+400, <500ms=+200, <1000ms=0, >2000ms=-300
     ff_score = 0
     if first_frame_delay_ms > 0:
         if first_frame_delay_ms < 200:
@@ -572,7 +557,6 @@ def _url_sort_key(url: str, check_results: dict, category: str = ""):
             ff_score = 0
         else:
             ff_score = -min((first_frame_delay_ms - 1000) // 500 * 100, 300)
-    # Jitter: <100ms=+200, <300ms=+100, >500ms=-200
     jit_score = 0
     if jitter_ms > 0:
         if jitter_ms < 100:
@@ -583,13 +567,11 @@ def _url_sort_key(url: str, check_results: dict, category: str = ""):
             jit_score = 0
         else:
             jit_score = -min((jitter_ms - 300) // 200 * 100, 200)
-    # Packet loss: >0% penalizes
     pl_score = 0
     if packet_loss > 0:
         pl_score = -int(packet_loss * 500)
-    # FFprobe 无元数据：说明分辨率/码率未知，排序时固定扣分
     metadata_penalty = -300 if check_results and layer == "ffprobe_fail" else 0
-    combined_score = speed_score * 0.48 + quality_score * quality_weight + layer_rank * 500 + ff_score + jit_score + pl_score + metadata_penalty
+    combined_score = speed_score * speed_weight + quality_score * quality_weight + layer_rank * 500 + ff_score + jit_score + pl_score + metadata_penalty
     max_latency = 2000
     if response_time_ms > 0:
         latency_score = max(0, (1 - response_time_ms / max_latency)) * 1000
@@ -599,17 +581,13 @@ def _url_sort_key(url: str, check_results: dict, category: str = ""):
     return (ipv6_rank, source_rank, -final_score)
 
 
-def _get_meta_suffix(url: str, check_results: dict) -> str:
-    """从 check_results 提取 ffprobe 元数据，生成后缀如 【1920x1080@256kbps】"""
+def _get_meta_suffix(url: str, check_results: dict, url_index: dict = None) -> str:
+    """从 check_results 提取 ffprobe 元数据，生成后缀如 【1920x1080@256kbps 2.5Mbps】"""
     clean = url.split(chr(36), 1)[0] if chr(36) in url else url
     if not check_results:
         return ""
-    global _url_index_src_id
-    if not _url_index_cache or _url_index_src_id is not id(check_results):
-        _url_index_cache.clear()
-        _url_index_cache.update(_build_url_index(check_results))
-        _url_index_src_id = id(check_results)
-    r = _url_index_cache.get(clean, {})
+    idx = url_index if url_index is not None else _build_url_index(check_results)
+    r = idx.get(clean, {})
     if not r:
         return ""
     fp = r.get("ffprobe", {})
@@ -618,25 +596,18 @@ def _get_meta_suffix(url: str, check_results: dict) -> str:
         w, h = fp.get("width", 0), fp.get("height", 0)
         br = fp.get("bitrate", 0)
         speed = sp.get("speed_kbps", 0) if sp else 0
-        parts = []
-        if w and h:
-            parts.append(f"{w}x{h}")
-        if br > 0:
-            parts.append(f"{br//1000}kbps")
+        res_str = f"{w}x{h}" if (w and h) else ""
+        bit_str = f"{br // 1000}kbps" if br > 0 else ""
+        speed_str = ""
         if speed > 0:
-            if speed >= 1000:
-                parts.append(f"{speed//1000}Mbps")
-            else:
-                parts.append(f"{speed}kbps")
-        if parts or speed > 0:
-            res_str = f"{w}x{h}" if (w and h) else ""
-            bit_str = f"{br//1000}kbps" if br > 0 else ""
-            speed_str = ""
-            if speed > 0:
-                speed_str = f"{speed//1000}Mbps" if speed >= 1000 else f"{speed}kbps"
-            core = "@".join([s for s in [res_str, bit_str] if s])
-            suffix = f" 【{core} {speed_str}】" if speed_str else f" 【{core}】"
-            return suffix
+            speed_str = f"{speed / 1000:.1f}Mbps" if speed >= 1000 else f"{int(speed)}kbps"
+        core = "@".join([s for s in [res_str, bit_str] if s])
+        if core and speed_str:
+            return f" 【{core} {speed_str}】"
+        if core:
+            return f" 【{core}】"
+        if speed_str:
+            return f" 【{speed_str}】"
     return ""
 
 def _print_domain_suggestions(fail_domains: dict):
@@ -658,65 +629,131 @@ def _print_domain_suggestions(fail_domains: dict):
 
 
 
+def _escape_m3u_attr(value) -> str:
+    return str(value or "").replace('"', "&quot;").replace("\n", " ").replace("\r", " ")
+
+
+def _render_announcements(current_date: str) -> list:
+    """生成带日期替换的公告副本，不原地修改 config.announcements。"""
+    rendered = []
+    for group in getattr(config, "announcements", []) or []:
+        entries = []
+        for ann in group.get("entries", []):
+            name = ann.get("name")
+            if name is None or name == "__TIME__":
+                name = current_date
+            elif isinstance(name, str) and "__TIME__" in name:
+                name = name.replace("__TIME__", current_date)
+            entries.append({**ann, "name": name})
+        rendered.append({**group, "entries": entries})
+    return rendered
+
+
+def _atomic_write_text(filepath: str, content: str):
+    parent = os.path.dirname(os.path.abspath(filepath))
+    os.makedirs(parent, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(dir=parent, prefix=f".{os.path.basename(filepath)}.")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.replace(tmp_path, filepath)
+    except Exception:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+        raise
+
+
 async def async_main():
-    """异步主入口：fetch -> check -> write"""
+    """异步主入口：并发抓取（EPG/订阅/酒店/组播/白名单）-> 检测 -> 原子输出"""
     quality_checker.clear_stop_signal()
     _url_source_types.clear()
+    _whitelist_matched.clear()
     alias_map = load_alias_map()
-    logging.info("[抓取] 执行完整抓取流程，config.source_urls=%d 个, hotel=%s", len(config.source_urls), config.hotel_config.get("enabled"))
-    epg_id_map = fetch_epg_id_map()
     template_file = "config/demo.txt"
-    channels, template_channels = await filter_source_urls_async(template_file, alias_map)
+    template_channels = parse_template(template_file)
+    logging.info(
+        "[抓取] 执行完整抓取流程，config.source_urls=%d 个, hotel=%s, multicast=%s",
+        len(config.source_urls),
+        config.hotel_config.get("enabled"),
+        config.multicast_config.get("enabled"),
+    )
 
-    hotel_channels = {}
-    if config.hotel_config.get("enabled", False):
-        logging.info("[酒店源] 开始抓取...")
-        hotel_channels = await fetch_hotel.fetch_all_from_hotel()
-    # 酒店源按模板分类匹配
-    all_hotel = []
-    for cat, ch_dict in hotel_channels.items():
-        for name, url_list in ch_dict.items():
-            for url in url_list:
-                all_hotel.append((name, url))
+    loop = asyncio.get_running_loop()
+    epg_task = loop.run_in_executor(None, fetch_epg_id_map)
+    sub_task = filter_source_urls_async(template_file, alias_map)
+    hotel_task = (
+        fetch_hotel.fetch_all_from_hotel()
+        if config.hotel_config.get("enabled", False)
+        else asyncio.sleep(0, result={})
+    )
+    multicast_task = (
+        fetch_multicast.fetch_multicast_channels()
+        if config.multicast_config.get("enabled", False)
+        else asyncio.sleep(0, result={})
+    )
+    whitelist_task = (
+        fetch_subscription_whitelist(template_channels, alias_map)
+        if getattr(config, "subscription_whitelist", None)
+        else asyncio.sleep(0, result={})
+    )
+
+    epg_id_map, sub_res, hotel_channels, multicast_channels, wl_res = await asyncio.gather(
+        epg_task, sub_task, hotel_task, multicast_task, whitelist_task
+    )
+    channels, template_channels = sub_res
+
+    all_hotel = [
+        (name, url)
+        for ch_dict in hotel_channels.values()
+        for name, url_list in ch_dict.items()
+        for url in url_list
+    ]
     if all_hotel:
         hotel_matched = match_channels(template_channels, {"hotel": all_hotel}, alias_map)
+        hotel_ch_count = 0
         for cat, ch_dict in hotel_matched.items():
             for ch_name, url_list in ch_dict.items():
                 channels.setdefault(cat, {}).setdefault(ch_name, []).extend(url_list)
                 _mark_url_source(url_list, "hotel")
-        matched_count = sum(len(v) for v in channels.values())
-        logging.info(f"[酒店源] 匹配到 {matched_count} 个频道")
+                hotel_ch_count += 1
+        logging.info(f"[酒店源] 匹配到 {hotel_ch_count} 个频道")
 
-    # 组播源
-    multicast_channels = {}
-    if config.multicast_config.get("enabled", False):
-        logging.info("[组播源] 开始抓取...")
-        multicast_channels = await fetch_multicast.fetch_multicast_channels()
-    all_multicast = []
-    for cat, ch_dict in multicast_channels.items():
-        for name, url_list in ch_dict.items():
-            for url in url_list:
-                all_multicast.append((name, url))
+    all_multicast = [
+        (name, url)
+        for ch_dict in multicast_channels.values()
+        for name, url_list in ch_dict.items()
+        for url in url_list
+    ]
     if all_multicast:
         multicast_matched = match_channels(template_channels, {"multicast": all_multicast}, alias_map)
+        mc_ch_count = 0
         for cat, ch_dict in multicast_matched.items():
             for ch_name, url_list in ch_dict.items():
                 channels.setdefault(cat, {}).setdefault(ch_name, []).extend(url_list)
                 _mark_url_source(url_list, "multicast")
-        matched_count = sum(len(v) for v in channels.values())
-        logging.info(f"[组播源] 匹配到 {matched_count} 个频道")
+                mc_ch_count += 1
+        logging.info(f"[组播源] 匹配到 {mc_ch_count} 个频道")
+
+    if wl_res:
+        _whitelist_matched.update(wl_res)
+        wl_count = sum(len(v) for v in _whitelist_matched.values())
+        logging.info(f"[订阅白名单] 匹配到 {wl_count} 个频道")
 
     if quality_checker.check_stop_flag():
         logging.info('[主程序] 收到停止信号，退出')
         return
     check_results = None
     if config.enable_quality_check:
-        logging.info("[质量检测] 开始全量检测（无缓存模式）... enable_ffprobe=%s, ffprobe_timeout=%ss, min_resolution=%s", config.enable_ffprobe, config.ffprobe_timeout, config.min_resolution)
-        # ISP 运营商预过滤
+        logging.info(
+            "[质量检测] 开始全量检测（无缓存模式）... enable_ffprobe=%s, ffprobe_timeout=%ss, min_resolution=%s",
+            config.enable_ffprobe, config.ffprobe_timeout, config.min_resolution,
+        )
         channels, isp_removed = await quality_checker._isp_filter_urls(channels)
         if isp_removed > 0:
             logging.info(f"[ISP] 预过滤移除 {isp_removed} 个 URL")
-        # 直接全量检测
         check_results, fail_domains = await quality_checker.check_all(channels)
         if quality_checker.check_stop_flag():
             logging.info('[主程序] 收到停止信号，退出')
@@ -724,14 +761,6 @@ async def async_main():
         channels = quality_checker.filter_dead_urls(channels, check_results, accept_layers=("fast", "ffprobe", "deep"))
         _print_domain_suggestions(fail_domains)
         logging.info("[质量检测] 完成")
-
-    # 订阅白名单：普通订阅源，但跳过质量检测；命中模板后垫在该频道线路最后
-    if getattr(config, "subscription_whitelist", None):
-        logging.info("[订阅白名单] 开始抓取保底源...")
-        _whitelist_matched.clear()
-        _whitelist_matched.update(await fetch_subscription_whitelist(template_channels, alias_map))
-        count = sum(len(v) for v in _whitelist_matched.values())
-        logging.info(f"[订阅白名单] 匹配到 {count} 个频道")
 
     total_channels = sum(len(ch) for ch in channels.values())
     total_urls = sum(sum(len(urls) for urls in ch.values()) for ch in channels.values())
@@ -746,6 +775,7 @@ def _write_channels_to_files(f_m3u, f_txt, channels, template_channels, epg_id_m
     """Write sorted, filtered, whitelist-appended channel URLs to m3u and txt files."""
     output_channels = set()
     output_url_count = 0
+    url_index = _build_url_index(check_results) if check_results else {}
     for category, channel_list in template_channels.items():
         f_txt.write(f"{category},#genre#\n")
         if category in channels or category in _whitelist_matched:
@@ -754,35 +784,38 @@ def _write_channels_to_files(f_m3u, f_txt, channels, template_channels, epg_id_m
                 if channels.get(category, {}).get(channel_name) or whitelist_urls:
                     sorted_urls = sorted(
                         channels.get(category, {}).get(channel_name, []),
-                        key=lambda url: _url_sort_key(url, check_results, category)
+                        key=lambda url: _url_sort_key(url, check_results, category, url_index=url_index)
                     )
                     filtered_urls = []
                     for url in sorted_urls:
-                        if url and url not in written_urls and not any(blacklist in url for blacklist in config.url_blacklist):
+                        clean = url.split("$", 1)[0] if url else ""
+                        if clean and clean not in written_urls and not any(blacklist in clean for blacklist in config.url_blacklist):
                             filtered_urls.append(url)
-                            written_urls.add(url)
+                            written_urls.add(clean)
                     if config.max_lines_per_channel > 0 and len(filtered_urls) > config.max_lines_per_channel:
                         filtered_urls = filtered_urls[:config.max_lines_per_channel]
                     for wl_url in whitelist_urls:
-                        if wl_url and wl_url not in written_urls:
+                        clean_wl = wl_url.split("$", 1)[0] if wl_url else ""
+                        if clean_wl and clean_wl not in written_urls:
                             filtered_urls.append(wl_url)
-                            written_urls.add(wl_url)
+                            written_urls.add(clean_wl)
                     total_urls = len(filtered_urls)
                     for index, url in enumerate(filtered_urls, start=1):
+                        extra = _get_meta_suffix(url, check_results, url_index=url_index)
                         if is_ipv6(url):
-                            extra = _get_meta_suffix(url, check_results)
                             url_suffix = f"$LR\u2014IPV6{extra}" if total_urls == 1 else f"$LR\u2014IPV6\u3010\u7ebf\u8def{index}\u3011{extra}"
                         else:
-                            extra = _get_meta_suffix(url, check_results)
                             url_suffix = f"$LR\u2014IPV4{extra}" if total_urls == 1 else f"$LR\u2014IPV4\u3010\u7ebf\u8def{index}\u3011{extra}"
-                        if "$" in url:
-                            base_url = url.split("$", 1)[0]
-                        else:
-                            base_url = url
+                        base_url = url.split("$", 1)[0] if "$" in url else url
                         new_url = f"{base_url}{url_suffix}"
-                        tvg_id = epg_id_map.get(channel_name, channel_name)
-                        logo_url = config.channel_logo_template.format(channel_name=channel_name) if config.channel_logo_template else ""
-                        f_m3u.write(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{channel_name}" tvg-logo="{logo_url}" group-title="{category}",{channel_name}\n')
+                        tvg_id = _escape_m3u_attr(epg_id_map.get(channel_name, channel_name))
+                        tvg_name = _escape_m3u_attr(channel_name)
+                        group_title = _escape_m3u_attr(category)
+                        logo_url = _escape_m3u_attr(
+                            config.channel_logo_template.format(channel_name=channel_name)
+                            if config.channel_logo_template else ""
+                        )
+                        f_m3u.write(f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{tvg_name}" tvg-logo="{logo_url}" group-title="{group_title}",{channel_name}\n')
                         f_m3u.write(new_url + "\n")
                         f_txt.write(f"{channel_name},{new_url}\n")
                         output_channels.add((category, channel_name))
@@ -790,82 +823,94 @@ def _write_channels_to_files(f_m3u, f_txt, channels, template_channels, epg_id_m
     f_txt.write("\n")
     return len(output_channels), output_url_count
 
-def updateChannelUrlsM3U(channels, template_channels, epg_id_map=None, check_results=None):
+
+def _write_channel_file(filepath_txt, filepath_m3u, channels, template_channels, epg_id_map, check_results):
+    """原子写入单个 m3u/txt 输出文件对（含 __TIME__ 公告替换）。"""
+    import io
     written_urls = set()
-    output_url_count = 0
-    ch_count = 0
     epg_id_map = epg_id_map or {}
-
     current_date = datetime.now().strftime("%Y-%m-%d")
-    for group in config.announcements:
-        for announcement in group["entries"]:
-            name = announcement.get("name")
-            if name is None or name == "__TIME__":
-                name = current_date
-            elif isinstance(name, str) and "__TIME__" in name:
-                name = name.replace("__TIME__", current_date)
-            announcement["name"] = name
+    buf_m3u = io.StringIO()
+    buf_txt = io.StringIO()
+    epg_attr = ",".join(f'"{epg_url}"' for epg_url in config.epg_urls)
+    buf_m3u.write(f"#EXTM3U x-tvg-url={epg_attr}\n")
+    ann_count = 0
+    announcement_groups = _render_announcements(current_date) if config.enable_announcements else []
+    for group in announcement_groups:
+        grp_name = group["channel"]
+        grp_attr = _escape_m3u_attr(grp_name)
+        buf_txt.write(f"{grp_name},#genre#\n")
+        for ann in group["entries"]:
+            aname = _escape_m3u_attr(ann["name"])
+            alogo = _escape_m3u_attr(ann["logo"])
+            buf_m3u.write(f'#EXTINF:-1 tvg-id="{aname}" tvg-name="{aname}" tvg-logo="{alogo}" group-title="{grp_attr}",{ann["name"]}\n')
+            buf_m3u.write(f"{ann['url']}\n")
+            buf_txt.write(f"{ann['name']},{ann['url']}\n")
+            ann_count += 1
+    ch_count, ch_urls = _write_channels_to_files(buf_m3u, buf_txt, channels, template_channels, epg_id_map, check_results, written_urls)
+    _atomic_write_text(filepath_m3u, buf_m3u.getvalue())
+    _atomic_write_text(filepath_txt, buf_txt.getvalue())
+    return ch_count, ann_count + ch_urls
 
+
+def updateChannelUrlsM3U(channels, template_channels, epg_id_map=None, check_results=None):
     output_dir = "output"
     os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "live.m3u"), "w", encoding="utf-8") as f_m3u:
-        epg_attr = ",".join(chr(34)+epg_url+chr(34) for epg_url in config.epg_urls)
-        f_m3u.write(f"#EXTM3U x-tvg-url={epg_attr}\n")
-
-        with open(os.path.join(output_dir, "live.txt"), "w", encoding="utf-8") as f_txt:
-            announcement_groups = config.announcements if config.enable_announcements else []
-            for group in announcement_groups:
-                f_txt.write(f"{group['channel']},#genre#\n")
-                for announcement in group["entries"]:
-                    f_m3u.write(f"""#EXTINF:-1 tvg-id="{announcement['name']}" tvg-name="{announcement['name']}" tvg-logo="{announcement['logo']}" group-title="{group['channel']}",{announcement['name']}\n""")
-                    f_m3u.write(f"{announcement['url']}\n")
-                    f_txt.write(f"{announcement['name']},{announcement['url']}\n")
-                    output_url_count += 1
-
-            ch_count, ch_urls = _write_channels_to_files(f_m3u, f_txt, channels, template_channels, epg_id_map, check_results, written_urls)
-            output_url_count += ch_urls
-
+    total_valid = sum(len(urls) for cat in channels.values() for urls in cat.values())
+    existing_txt = os.path.join(output_dir, "live.txt")
+    if total_valid == 0 and os.path.isfile(existing_txt) and os.path.getsize(existing_txt) > 512:
+        logging.error(
+            "[输出保护] 本轮有效频道为 0，已保留现有 %s / live.m3u 未覆盖（请检查网络、代理或 ffprobe 状态）",
+            existing_txt,
+        )
+        return
+    ch_count, output_url_count = _write_channel_file(
+        existing_txt,
+        os.path.join(output_dir, "live.m3u"),
+        channels, template_channels, epg_id_map, check_results,
+    )
     logging.info("[输出统计] 最终输出 %d 频道 / %d URL", ch_count, output_url_count)
+
+
 def _get_domain(url: str) -> str:
     """从 URL 中提取 hostname（不含端口和路径）"""
     if not url:
         return ''
     stripped = url.split('$', 1)[0] if '$' in url else url
-    from urllib.parse import urlparse
-    parsed = urlparse(stripped)
-    return parsed.hostname or ''
+    return urlparse(stripped).hostname or ''
 
 
 def _classify_by_isp(channels: dict) -> tuple:
-    """按运营商分类频道，返回 (isp_channels, cdn_channels)"""
+    """按运营商分类频道（带域名 DNS 缓存），返回 (isp_channels, cdn_channels)"""
     checker = isp_checker.get_isp_checker()
     isp_channels = {}
     cdn_channels = {}
     cdn_count = 0
     isp_count = 0
-    import ipaddress
-    import socket
+    dns_cache = {}
+    ipv6_first = config.ip_version_priority == 'ipv6'
+
     for category, ch_dict in channels.items():
         for ch_name, url_list in ch_dict.items():
             for url in url_list:
                 domain = _get_domain(url)
                 if not domain:
                     continue
-                all_ips = []
-                try:
-                    ip_obj = ipaddress.ip_address(domain)
-                    all_ips = [str(ip_obj)]
-                except ValueError:
+                if domain not in dns_cache:
                     try:
-                        addr_info = socket.getaddrinfo(domain, None, socket.AF_UNSPEC, socket.SOCK_STREAM)
-                        all_ips = [info[4][0] for info in addr_info]
-                        ipv6_first = config.ip_version_priority == 'ipv6'
-                        _v4 = [ip for ip in all_ips if ipaddress.ip_address(ip).version == 4]
-                        _v6 = [ip for ip in all_ips if ipaddress.ip_address(ip).version == 6]
-                        all_ips = (_v6 + _v4) if ipv6_first else (_v4 + _v6)
-                    except Exception:
-                        all_ips = []
-                
+                        ip_obj = ipaddress.ip_address(domain)
+                        dns_cache[domain] = [str(ip_obj)]
+                    except ValueError:
+                        try:
+                            addr_info = socket.getaddrinfo(domain, None, socket.AF_UNSPEC, socket.SOCK_STREAM)
+                            ips = list(dict.fromkeys(info[4][0] for info in addr_info))
+                            _v4 = [ip for ip in ips if ipaddress.ip_address(ip).version == 4]
+                            _v6 = [ip for ip in ips if ipaddress.ip_address(ip).version == 6]
+                            dns_cache[domain] = (_v6 + _v4) if ipv6_first else (_v4 + _v6)
+                        except Exception:
+                            dns_cache[domain] = []
+                all_ips = dns_cache[domain]
+
                 isp_matched = False
                 for ip_str in all_ips:
                     isp = checker.get_isp(ip_str)
@@ -874,7 +919,7 @@ def _classify_by_isp(channels: dict) -> tuple:
                         isp_count += 1
                         isp_matched = True
                         break
-                
+
                 if not isp_matched:
                     cdn_channels.setdefault(category, {}).setdefault(ch_name, []).append(url)
                     cdn_count += 1
@@ -882,30 +927,15 @@ def _classify_by_isp(channels: dict) -> tuple:
     return isp_channels, cdn_channels
 
 
-def _write_channel_file(filepath_txt, filepath_m3u, channels, template_channels, epg_id_map, check_results):
-    """写入单个运营商的频道文件"""
-    written_urls = set()
-    epg_id_map = epg_id_map or {}
-    with open(filepath_m3u, 'w', encoding='utf-8') as f_m3u:
-        epg_attr = ','.join(chr(34)+epg_url+chr(34) for epg_url in config.epg_urls)
-        f_m3u.write(f'#EXTM3U x-tvg-url={epg_attr}\n')
-        with open(filepath_txt, 'w', encoding='utf-8') as f_txt:
-            announcement_groups = config.announcements if config.enable_announcements else []
-            for group in announcement_groups:
-                f_txt.write(f"{group['channel']},#genre#\n")
-                for announcement in group['entries']:
-                    f_m3u.write(f"""#EXTINF:-1 tvg-id="{announcement['name']}" tvg-name="{announcement['name']}" tvg-logo="{announcement['logo']}" group-title="{group['channel']}",{announcement['name']}\n""")
-                    f_m3u.write(f"{announcement['url']}\n")
-                    f_txt.write(f"{announcement['name']},{announcement['url']}\n")
-            _write_channels_to_files(f_m3u, f_txt, channels, template_channels, epg_id_map, check_results, written_urls)
-
-
 def _output_isp_files(channels, template_channels, epg_id_map, check_results):
-    """按运营商分类输出频道文件"""
+    """按运营商分类输出频道文件（无浅拷贝污染）"""
     isp_channels, cdn_channels = _classify_by_isp(channels)
-    isp_abbr = {'China Mobile': 'cmcc', 'China Telecom': 'ct', 'China Unicom': 'cu',
-                'China Education & Research Network': 'cernet', 'China Science & Technology Network': 'cstnet',
-                'Dr.Peng': 'dp', 'CDN': 'cdn'}
+    isp_abbr = {
+        'China Mobile': 'cmcc', 'China Telecom': 'ct', 'China Unicom': 'cu',
+        'China Education & Research Network': 'cernet',
+        'China Science & Technology Network': 'cstnet',
+        'Dr.Peng': 'dp', 'CDN': 'cdn',
+    }
     output_dir = 'output'
     os.makedirs(output_dir, exist_ok=True)
     updateChannelUrlsM3U(channels, template_channels, epg_id_map, check_results)
@@ -915,31 +945,17 @@ def _output_isp_files(channels, template_channels, epg_id_map, check_results):
         prefix = f'{abbr}_live'
         merged = {}
         for cat, ch_dict in isp_data.items():
-            merged[cat] = ch_dict
+            merged[cat] = {ch_name: list(urls) for ch_name, urls in ch_dict.items()}
         for cat, ch_dict in cdn_channels.items():
-            if cat not in merged:
-                merged[cat] = ch_dict
-            else:
-                for ch_name, urls in ch_dict.items():
-                    merged[cat].setdefault(ch_name, []).extend(urls)
-        # 补充 CDN-only 分类到运营商文件
-        all_isp_cats = set(isp_data.keys())
-        cdn_only_cats = set(cdn_channels.keys()) - all_isp_cats
-        for cat in cdn_only_cats:
-            if cat not in merged:
-                merged[cat] = {}
-            cat_cdn = cdn_channels.get(cat, {})
-            for ch_name, urls in cat_cdn.items():
-                if isinstance(urls, str):
-                    urls = [urls]
-                if ch_name not in merged[cat]:
-                    merged[cat][ch_name] = []
-                # 确保是列表再 extend
-                if isinstance(merged[cat][ch_name], list):
-                    merged[cat][ch_name].extend(urls)
-                else:
-                    merged[cat][ch_name] = urls
-        _write_channel_file(os.path.join(output_dir, f'{prefix}.txt'), os.path.join(output_dir, f'{prefix}.m3u'), merged, template_channels, epg_id_map, check_results)
+            dst_cat = merged.setdefault(cat, {})
+            for ch_name, urls in ch_dict.items():
+                dst_urls = [urls] if isinstance(urls, str) else list(urls)
+                dst_cat.setdefault(ch_name, []).extend(dst_urls)
+        _write_channel_file(
+            os.path.join(output_dir, f'{prefix}.txt'),
+            os.path.join(output_dir, f'{prefix}.m3u'),
+            merged, template_channels, epg_id_map, check_results,
+        )
         logging.info('[输出] 已生成 %s/%s.txt / %s/%s.m3u (%s)', output_dir, prefix, output_dir, prefix, isp_name)
 
 if __name__ == "__main__":

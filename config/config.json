@@ -1,0 +1,93 @@
+{
+  "ip_version_priority": "ipv4",
+  "source_priority": [
+    "multicast",
+    "hotel",
+    "subscription"
+  ],
+  "max_lines_per_channel": 8,
+  "sort_mode": "balanced",
+  "enable_isp_split": false,
+  "source_urls": [
+    "https://cdn.qd.je/live.m3u",
+    "http://rihou.cc:567/gggg.nzk",
+    "http://193.123.86.190:14888/TV/iptv.php",
+    "https://iptv.445569.xyz/live.m3u",
+    "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"
+  ],
+  "subscription_whitelist": [],
+  "fetch_timeout": 10,
+  "hotel_config": {
+    "hotel_api": "https://iptvs.pes.im",
+    "enabled": true,
+    "allowed_orgs": [],
+    "concurrency": 60,
+    "max_hosts": 80
+  },
+  "multicast_config": {
+    "multicast_api": "https://raw.githubusercontent.com/alkuk67/iptv-scrape/refs/heads/main/data/channels_all.json",
+    "enabled": true,
+    "enabled_location": "",
+    "enabled_operator": ""
+  },
+  "url_blacklist": [
+    "epg.pw/stream/",
+    "45.192.97.170:8880",
+    "ali-m-l.cztv.com",
+    "173.208.212.130:8181",
+    "61.221.215.25:8800",
+    "38.75.136.137:98"
+  ],
+  "enable_announcements": true,
+  "announcements": [
+    {
+      "channel": "公告-yuanzl77",
+      "entries": [
+        {
+          "name": "www.776512.xyz",
+          "url": "https://liuliuliu.tv/api/channels/233/stream",
+          "logo": "https://ts2.tc.mm.bing.net/th/id/OIP-C.2CL9t6gI2-c5n5DI9Sl_0QAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"
+        },
+        {
+          "name": "更新时间：__TIME__",
+          "url": "https://gitlab.com/lr77/IPTV/-/raw/main/%E4%B8%BB%E8%A7%92.mp4",
+          "logo": "https://ts2.tc.mm.bing.net/th/id/OIP-C.2CL9t6gI2-c5n5DI9Sl_0QAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"
+        },
+        {
+          "name": "请勿传播",
+          "url": "https://liuliuliu.tv/api/channels/1997/stream",
+          "logo": "https://ts2.tc.mm.bing.net/th/id/OIP-C.2CL9t6gI2-c5n5DI9Sl_0QAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"
+        }
+      ]
+    }
+  ],
+  "epg_urls": [
+    "http://e.erw.cc/e.xml.gz",
+    "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz",
+    "http://epg.51zmt.top:8000/e.xml.gz"
+  ],
+  "channel_logo_template": "https://tb.zbds.top/logo/{channel_name}.png",
+  "enable_quality_check": true,
+  "check_timeout": 3.5,
+  "check_max_conn": 10,
+  "ffprobe_path": "",
+  "enable_ffprobe": true,
+  "ffprobe_max_streams": 3,
+  "ffprobe_timeout": 6,
+  "bitrate_sample_sec": 3,
+  "min_bitrate": 0,
+  "min_resolution": "1080",
+  "deep_probe_timeout": 6,
+  "min_speed_kbps": 0,
+  "speed_test_timeout": 5,
+  "speed_test_max_bytes": 524288,
+  "bursty_ratio": 4.0,
+  "bursty_max_gap_ms": 800,
+  "skip_private_ips": true,
+  "skip_redundant_speed_test": true,
+  "dead_host_ttl_hours": 6,
+  "host_fail_threshold": 3,
+  "per_host_max_conn": 4,
+  "ffprobe_use_proxy": false,
+  "ffprobe_max_conn": 20
+}

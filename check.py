@@ -2,21 +2,25 @@
 IPTV 质量检测模块
 双引擎：HTTP 快筛 + FFprobe 中度探测
 """
-import re
 import asyncio
+import ipaddress
 import json
 import logging
 import os
+import re
+import shutil
 import subprocess
+import tempfile
+import time
+from urllib.parse import urljoin, urlparse
 import aiohttp
 import config.config as config
 
-_ffprobe_executor = None
-_deep_probe_executor = None
 _stop_flag = False
 # 跨进程停止标志文件：web/server.py 写入，main.py/check.py 轮询，
 # 使外部启动或子进程方式运行的 main.py 也能收到停止信号
 STOP_FLAG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stop.flag")
+DEAD_HOSTS_CACHE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache", "dead_hosts.json")
 
 
 def set_stop_flag(value):
@@ -63,17 +67,77 @@ def _strip_suffix(url: str) -> str:
 
 
 def _get_domain(url: str) -> str:
-    """从 URL 中提取基础域名（不含路径和端口）"""
+    """从 URL 中提取 scheme://host[:port]（正确保留 IPv6 端口）。"""
     if not url:
         return ""
-    stripped = url.split("$", 1)[0] if "$" in url else url
-    m = re.match(r"(https?://(?:\[?[^\[/\]]+\]?)?)", stripped)
-    return m.group(1) if m else ""
+    stripped = _strip_suffix(url)
+    parsed = urlparse(stripped)
+    if parsed.scheme in ("http", "https") and parsed.netloc:
+        return f"{parsed.scheme}://{parsed.netloc}"
+    return ""
+
+
+def _is_blacklisted(url: str) -> bool:
+    blacklist = getattr(config, "url_blacklist", None) or ()
+    return any(entry and entry in url for entry in blacklist)
+
+
+def _is_private_or_reserved_url(url: str) -> bool:
+    """识别 URL 中的内网/回环/链路本地/保留 IP 字面量。"""
+    hostname = urlparse(_strip_suffix(url)).hostname
+    if not hostname:
+        return False
+    try:
+        ip = ipaddress.ip_address(hostname)
+    except ValueError:
+        return False
+    return ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_unspecified
+
+
+def _load_dead_hosts(ttl_hours: float, cache_file: str = None) -> dict:
+    cache_file = cache_file or DEAD_HOSTS_CACHE_FILE
+    if ttl_hours <= 0 or not os.path.isfile(cache_file):
+        return {}
+    now = time.time()
+    ttl_sec = ttl_hours * 3600
+    try:
+        with open(cache_file, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        if not isinstance(raw, dict):
+            return {}
+        return {
+            host: meta for host, meta in raw.items()
+            if isinstance(meta, dict) and now - float(meta.get("ts", 0)) < ttl_sec
+        }
+    except Exception:
+        return {}
+
+
+def _save_dead_hosts(dead_hosts: dict, cache_file: str = None):
+    cache_file = cache_file or DEAD_HOSTS_CACHE_FILE
+    parent = os.path.dirname(os.path.abspath(cache_file))
+    os.makedirs(parent, exist_ok=True)
+    tmp_path = None
+    try:
+        fd, tmp_path = tempfile.mkstemp(dir=parent, prefix=".dead_hosts.")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(dead_hosts, f, ensure_ascii=False, indent=2)
+        os.replace(tmp_path, cache_file)
+        tmp_path = None
+    except Exception as e:
+        logger.debug(f"[质量检测] 保存死主机缓存失败: {e}")
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
 
 
 def _is_m3u8_url(url: str) -> bool:
     """判断是否为 m3u8 地址"""
-    return ".m3u8" in _strip_suffix(url) or "index.m3u8" in _strip_suffix(url)
+    lower = _strip_suffix(url).lower()
+    return ".m3u8" in lower or "index.m3u8" in lower
 
 
 def _get_base_url(url: str) -> str:
@@ -84,16 +148,17 @@ def _get_base_url(url: str) -> str:
 
 
 async def _http_fast_check(session, url, timeout):
-    import time
     result = {'url': url, 'status': 'unknown', 'detail': '', 'layer': 'fast'}
-    req_start = time.time()
+    req_start = time.monotonic()
+    connect_timeout = min(float(timeout), 2.5)
     try:
-        async with session.get(url, timeout=aiohttp.ClientTimeout(total=timeout)) as resp:
+        async with session.get(url, timeout=aiohttp.ClientTimeout(total=timeout, connect=connect_timeout)) as resp:
             if resp.status != 200:
                 result['status'] = 'failed'
                 result['detail'] = f'http_status={resp.status}'
-                result['response_time_ms'] = int((time.time() - req_start) * 1000)
+                result['response_time_ms'] = int((time.monotonic() - req_start) * 1000)
                 return result
+            content_type = (resp.headers.get('Content-Type') or '').lower()
             # 限量读取响应体（64KB）：直播 TS 流是无限流，读完整 body 必然
             # 撞上总超时而被误判为 timeout 失效
             data = bytearray()
@@ -105,10 +170,16 @@ async def _http_fast_check(session, url, timeout):
             if len(data) < 10:
                 result['status'] = 'empty'
                 result['detail'] = 'playlist is empty'
-                result['response_time_ms'] = int((time.time() - req_start) * 1000)
+                result['response_time_ms'] = int((time.monotonic() - req_start) * 1000)
                 return result
-            if '.m3u8' in url or 'index.m3u8' in url:
+            is_hls = _is_m3u8_url(url) or 'mpegurl' in content_type
+            if is_hls:
                 text = bytes(data).decode('utf-8', errors='replace')
+                if '#EXTM3U' not in text:
+                    result['status'] = 'failed'
+                    result['detail'] = 'invalid m3u8 (missing #EXTM3U)'
+                    result['response_time_ms'] = int((time.monotonic() - req_start) * 1000)
+                    return result
                 ts_lines = [l.strip() for l in text.splitlines()
                             if l.strip() and not l.strip().startswith('#')]
                 result['ts_count'] = len(ts_lines)
@@ -121,10 +192,16 @@ async def _http_fast_check(session, url, timeout):
             else:
                 result['status'] = 'ok'
                 result['detail'] = 'http_ok'
-            result['response_time_ms'] = int((time.time() - req_start) * 1000)
+            result['response_time_ms'] = int((time.monotonic() - req_start) * 1000)
     except asyncio.TimeoutError:
         result['status'] = 'timeout'
+        result['failure_kind'] = 'timeout'
         result['detail'] = f'timeout >{timeout}s'
+        result['response_time_ms'] = 9999
+    except aiohttp.ClientConnectorError as e:
+        result['status'] = 'error'
+        result['failure_kind'] = 'connect_error'
+        result['detail'] = str(e)
         result['response_time_ms'] = 9999
     except Exception as e:
         result['status'] = 'error'
@@ -177,13 +254,28 @@ async def _http_byte_check(session, url, timeout, min_bytes=100000):
         result["response_time_ms"] = 9999
     return result
 
-def _m3u8_speed_test_sync(url, timeout):
-    """深度探测 m3u8 直播流：解析 playlist、下载 TS 分片计算速度和流质量
+def _extract_m3u8_media_urls(m3u8_url: str, m3u8_content: str, limit: int = 5):
+    """解析 m3u8，返回 (segment_urls, variant_playlist_url)。"""
+    lines = [l.strip() for l in m3u8_content.splitlines() if l.strip()]
+    # Master playlist: follow the first variant playlist
+    for i, line in enumerate(lines):
+        if line.startswith("#EXT-X-STREAM-INF"):
+            for nxt in lines[i + 1:]:
+                if not nxt.startswith("#"):
+                    return [], urljoin(m3u8_url, nxt)
+    seg_urls = []
+    for line in lines:
+        if line.startswith("#"):
+            continue
+        full_url = urljoin(m3u8_url, line)
+        seg_urls.append(full_url)
+        if len(seg_urls) >= limit:
+            break
+    return seg_urls, None
 
-    使用原始 urllib 方案（同步阻塞），由 _m3u8_speed_test 放进线程池执行。
-    """
-    import time
-    import urllib.request
+
+async def _m3u8_speed_test(url, timeout, session=None):
+    """异步深度探测 m3u8 直播流：复用 aiohttp 会话，支持相对/带参数分片与 master playlist。"""
     timeout = max(float(timeout), 0.001)
     deadline = time.monotonic() + timeout
     result = {
@@ -198,117 +290,137 @@ def _m3u8_speed_test_sync(url, timeout):
         "stream_quality": {"first_frame_delay_ms": 0, "jitter_ms": 0, "packet_loss": 0.0},
     }
 
-    # 下载 m3u8 playlist
-    m3u8_start = time.time()
+    owns_session = session is None
+    if owns_session:
+        session = aiohttp.ClientSession(connector=aiohttp.TCPConnector(limit=4, ssl=False))
+
     try:
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            raise TimeoutError
-        with urllib.request.urlopen(url, timeout=remaining) as resp:
-            m3u8_content = resp.read().decode("utf-8", errors="replace")
-        m3u8_elapsed = time.time() - m3u8_start
-    except Exception:
-        result["status"] = "failed"
-        result["detail"] += " m3u8_fail"
-        result["speed_kbps"] = 0
-        return result
+        async def _fetch_text_capped(target_url, max_bytes=256 * 1024):
+            rem = deadline - time.monotonic()
+            if rem <= 0:
+                raise asyncio.TimeoutError
+            async with session.get(target_url, timeout=aiohttp.ClientTimeout(total=rem)) as resp:
+                if resp.status != 200:
+                    raise RuntimeError(f"http_status={resp.status}")
+                buf = bytearray()
+                while len(buf) < max_bytes:
+                    chunk = await resp.content.read(min(65536, max_bytes - len(buf)))
+                    if not chunk:
+                        break
+                    buf.extend(chunk)
+                return bytes(buf).decode("utf-8", errors="replace"), len(buf)
 
-    # 解析 m3u8，收集 TS 分片 URL（最多 5 个）
-    # Detect SCTE-35 ad insertion markers in m3u8 playlist
-    ad_markers = sum(1 for line in m3u8_content.splitlines()
-        if any(marker in line for marker in ("SCTE35", "CUE-OUT", "CUE-IN", "DATERANGE")))
-    result["ad_detected"] = ad_markers > 0
-    result["ad_marker_count"] = ad_markers
-    if ad_markers:
-        result["detail"] += f" ad_markers={ad_markers}"
-
-    base_url = _get_base_url(url)
-    ts_urls = []
-    for line in m3u8_content.splitlines():
-        line = line.strip()
-        if line and not line.startswith("#"):
-            if line.endswith(".ts"):
-                ts_urls.append(line)
-            elif "/" not in line and base_url and len(ts_urls) < 5:
-                ts_urls.append(base_url + line)
-        if len(ts_urls) >= 5:
-            break
-
-    if not ts_urls:
-        result["status"] = "failed"
-        result["detail"] += " no_ts"
-        result["speed_kbps"] = 0
-        return result
-
-    # 下载前 3 个 TS 分片，综合计算速度
-    total_bytes = len(m3u8_content.encode())
-    total_time = m3u8_elapsed
-    ts_downloaded = 0
-    seg_ms = []
-
-    for ts_rel in ts_urls[:3]:
-        ts_url = ts_rel if ts_rel.startswith("http") else base_url + ts_rel
+        # 下载 m3u8 playlist（若为 master playlist，最多跟进一层 variant）
+        m3u8_start = time.monotonic()
+        playlist_url = url
+        m3u8_content = ""
+        playlist_bytes = 0
         try:
-            ts_start = time.time()
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
+            for _depth in range(2):
+                m3u8_content, nbytes = await _fetch_text_capped(playlist_url)
+                playlist_bytes += nbytes
+                if "#EXTM3U" not in m3u8_content:
+                    raise RuntimeError("missing #EXTM3U")
+                ts_urls, variant_url = _extract_m3u8_media_urls(playlist_url, m3u8_content, limit=5)
+                if variant_url and not ts_urls:
+                    playlist_url = variant_url
+                    continue
                 break
-            with urllib.request.urlopen(ts_url, timeout=remaining) as ts_resp:
-                ts_data = ts_resp.read()
-            ts_elapsed = time.time() - ts_start
-            total_bytes += len(ts_data)
-            total_time += ts_elapsed
-            ts_downloaded += 1
-            seg_ms.append(ts_elapsed * 1000)
+            else:
+                ts_urls = []
+            m3u8_elapsed = time.monotonic() - m3u8_start
         except Exception:
-            continue
+            result["status"] = "failed"
+            result["detail"] += " m3u8_fail"
+            result["speed_kbps"] = 0
+            return result
 
-    # 计算综合速度
-    if ts_downloaded == 0:
-        result["status"] = "failed"
-        result["detail"] += " all_ts_fail"
-        result["speed_kbps"] = 0
-    elif total_time > 0:
-        speed_kbps = total_bytes * 8 / total_time / 1024
-        result["speed_kbps"] = int(speed_kbps)
-        result["detail"] += f" {ts_downloaded}ts_avg"
-    else:
-        result["speed_kbps"] = 0
+        # Detect SCTE-35 ad insertion markers in m3u8 playlist
+        ad_markers = sum(1 for line in m3u8_content.splitlines()
+            if any(marker in line for marker in ("SCTE35", "CUE-OUT", "CUE-IN", "DATERANGE")))
+        result["ad_detected"] = ad_markers > 0
+        result["ad_marker_count"] = ad_markers
+        if ad_markers:
+            result["detail"] += f" ad_markers={ad_markers}"
 
-    # 带宽评分
-    speed = result["speed_kbps"]
-    if speed >= 3000:
-        result["bandwidth_score"] = 90
-    elif speed >= 2000:
-        result["bandwidth_score"] = 70
-    elif speed >= 1000:
-        result["bandwidth_score"] = 50
-    else:
-        result["bandwidth_score"] = 30
+        if not ts_urls:
+            result["status"] = "failed"
+            result["detail"] += " no_ts"
+            result["speed_kbps"] = 0
+            return result
 
-    # 流质量
-    result["stream_quality"] = {
-        "first_frame_delay_ms": int(m3u8_elapsed * 1000),
-        "jitter_ms": 0,
-        "packet_loss": 0.0,
-    }
-    if len(seg_ms) >= 2:
-        mean = sum(seg_ms) / len(seg_ms)
-        variance = sum((x - mean) ** 2 for x in seg_ms) / len(seg_ms)
-        result["stream_quality"]["jitter_ms"] = int(variance ** 0.5)
+        # 下载前 3 个 TS 分片，综合计算速度（单分片限 2MB 防超大/无限流）
+        total_bytes = playlist_bytes
+        total_time = m3u8_elapsed
+        ts_downloaded = 0
+        seg_ms = []
+        max_seg_bytes = int(getattr(config, "speed_test_max_bytes", 512 * 1024)) * 4
 
-    if result["speed_kbps"] > 0:
-        result["detail"] += f" speed={result['speed_kbps']}kbps"
-    else:
-        result["detail"] += " speed=unknown"
+        for ts_url in ts_urls[:3]:
+            rem = deadline - time.monotonic()
+            if rem <= 0:
+                break
+            try:
+                ts_start = time.monotonic()
+                seg_bytes = 0
+                async with session.get(ts_url, timeout=aiohttp.ClientTimeout(total=rem)) as ts_resp:
+                    if ts_resp.status != 200:
+                        continue
+                    while seg_bytes < max_seg_bytes and time.monotonic() < deadline:
+                        chunk = await ts_resp.content.read(65536)
+                        if not chunk:
+                            break
+                        seg_bytes += len(chunk)
+                ts_elapsed = time.monotonic() - ts_start
+                if seg_bytes > 0:
+                    total_bytes += seg_bytes
+                    total_time += ts_elapsed
+                    ts_downloaded += 1
+                    seg_ms.append(ts_elapsed * 1000)
+            except Exception:
+                continue
 
-    return result
+        # 计算综合速度（统一使用标准 kbps = 1000 bps）
+        if ts_downloaded == 0:
+            result["status"] = "failed"
+            result["detail"] += " all_ts_fail"
+            result["speed_kbps"] = 0
+        elif total_time > 0:
+            speed_kbps = total_bytes * 8 / total_time / 1000
+            result["speed_kbps"] = int(speed_kbps)
+            result["detail"] += f" {ts_downloaded}ts_avg"
+        else:
+            result["speed_kbps"] = 0
 
+        speed = result["speed_kbps"]
+        if speed >= 3000:
+            result["bandwidth_score"] = 90
+        elif speed >= 2000:
+            result["bandwidth_score"] = 70
+        elif speed >= 1000:
+            result["bandwidth_score"] = 50
+        else:
+            result["bandwidth_score"] = 30
 
-async def _m3u8_speed_test(url, timeout):
-    """异步包装：把同步 urllib 测速放进线程池执行，避免阻塞事件循环"""
-    loop = asyncio.get_event_loop()
-    return await loop.run_in_executor(None, _m3u8_speed_test_sync, url, timeout)
+        result["stream_quality"] = {
+            "first_frame_delay_ms": int(m3u8_elapsed * 1000),
+            "jitter_ms": 0,
+            "packet_loss": 0.0,
+        }
+        if len(seg_ms) >= 2:
+            mean = sum(seg_ms) / len(seg_ms)
+            variance = sum((x - mean) ** 2 for x in seg_ms) / len(seg_ms)
+            result["stream_quality"]["jitter_ms"] = int(variance ** 0.5)
+
+        if result["speed_kbps"] > 0:
+            result["detail"] += f" speed={result['speed_kbps']}kbps"
+        else:
+            result["detail"] += " speed=unknown"
+
+        return result
+    finally:
+        if owns_session:
+            await session.close()
 
 
 async def _download_speed_test(session, url, timeout):
@@ -346,7 +458,7 @@ async def _download_speed_test(session, url, timeout):
                 total_bytes += len(data)
         elapsed = time.time() - req_start
         if total_bytes and elapsed > 0:
-            result["speed_kbps"] = int(total_bytes * 8 / elapsed / 1024)
+            result["speed_kbps"] = int(total_bytes * 8 / elapsed / 1000)
             result["status"] = "ok"
             result["detail"] = f"download={total_bytes}B {result['speed_kbps']}kbps"
             result["stream_quality"]["first_frame_delay_ms"] = first_chunk_ms
@@ -359,7 +471,7 @@ async def _download_speed_test(session, url, timeout):
     except asyncio.TimeoutError:
         if total_bytes:
             elapsed = time.time() - req_start
-            result["speed_kbps"] = int(total_bytes * 8 / elapsed / 1024)
+            result["speed_kbps"] = int(total_bytes * 8 / elapsed / 1000)
             result["status"] = "ok"
             result["detail"] = f"download={total_bytes}B {result['speed_kbps']}kbps"
             result["stream_quality"]["first_frame_delay_ms"] = first_chunk_ms
@@ -385,12 +497,20 @@ async def _download_speed_test(session, url, timeout):
 
     return result
 
-async def _unified_probe(session, clean_url, ffprobe_timeout):
-    """统一探测接口：一次 ffprobe 调用获取全部元数据 + m3u8 速度测试"""
-    if not config.enable_ffprobe:
-        return {"status": "ok", "detail": "ffprobe disabled", "layer": "fast"}
-    # 1. ffprobe 获取流元数据和格式信息（一次调用）
-    probe = await _ffprobe_thread_async(clean_url, ffprobe_timeout, config.ffprobe_max_streams)
+async def _unified_probe(session, clean_url, ffprobe_timeout, ffprobe_semaphore=None, ffprobe_available=None):
+    """统一探测接口：一次 ffprobe 调用获取全部元数据 + m3u8/HTTP 速度测试"""
+    if ffprobe_available is None:
+        ffprobe_available = bool(config.enable_ffprobe) and _is_ffprobe_available()
+    if not ffprobe_available:
+        return {"status": "ok", "detail": "ffprobe unavailable/disabled", "layer": "fast"}
+    # 1. ffprobe 获取流元数据和格式信息（通过独立信号量限制进程并发）
+    if ffprobe_semaphore is not None:
+        async with ffprobe_semaphore:
+            if check_stop_flag():
+                return {"status": "stopped", "detail": "stop requested", "layer": "fast"}
+            probe = await _ffprobe_thread_async(clean_url, ffprobe_timeout, config.ffprobe_max_streams)
+    else:
+        probe = await _ffprobe_thread_async(clean_url, ffprobe_timeout, config.ffprobe_max_streams)
     if probe["status"] != "ok":
         return {"status": probe["status"], "detail": probe["detail"], "layer": "ffprobe_fail"}
 
@@ -402,9 +522,33 @@ async def _unified_probe(session, clean_url, ffprobe_timeout):
         "ffprobe": probe,
     }
 
-    # 2. 如果是 m3u8，额外获取 segment info 和速度测试
+    # 若 ffprobe 采样阶段已读取足够字节并测出吞吐速度，直接复用结果避免二次下载
+    skip_redundant = bool(getattr(config, "skip_redundant_speed_test", True))
+    sampled_speed = probe.get("measured_speed_kbps", 0)
+    sampled_bytes = probe.get("sampled_bytes", 0)
+    if skip_redundant and sampled_speed > 0 and sampled_bytes >= 65536:
+        deep = {
+            "status": "ok",
+            "detail": f"ffprobe_sample={sampled_bytes}B speed={sampled_speed}kbps",
+            "speed_kbps": sampled_speed,
+            "target_duration": int(probe.get("target_duration", 0) or 0),
+            "duration": float(probe.get("duration", 0) or 0),
+            "is_live": "hls" in (probe.get("format_name") or "") or "mpegts" in (probe.get("format_name") or ""),
+            "stream_quality": {
+                "first_frame_delay_ms": probe.get("response_time_ms", 0),
+                "jitter_ms": 0,
+                "packet_loss": 0.0,
+            },
+        }
+        result["layer"] = "deep"
+        result["deep"] = deep
+        result["stream_quality"] = deep["stream_quality"]
+        result["speed_kbps"] = sampled_speed
+        return result
+
+    # 2. 如果是 m3u8，复用 aiohttp 会话进行异步速度测试
     if _is_m3u8_url(clean_url):
-        deep = await _m3u8_speed_test(clean_url, config.deep_probe_timeout)
+        deep = await _m3u8_speed_test(clean_url, config.deep_probe_timeout, session=session)
         # 合并 ffprobe 的格式信息到 deep 字典
         fmt_name = probe.get("format_name", "")
         fmt_target_dur = probe.get("target_duration", 0)
@@ -445,18 +589,33 @@ async def _unified_probe(session, clean_url, ffprobe_timeout):
 
 async def _ffprobe_thread_async(url, timeout, max_streams):
     """用线程池异步运行 ffprobe（避开 Windows ProcessPoolExecutor 问题）"""
-    loop = asyncio.get_event_loop()
+    loop = asyncio.get_running_loop()
     return await loop.run_in_executor(None, _run_ffprobe, url, timeout, max_streams)
 
 
 
 def _find_ffprobe():
     """查找 ffprobe 可执行文件"""
-    import shutil
     if config.ffprobe_path:
         return config.ffprobe_path
     path = shutil.which("ffprobe")
     return path or "ffprobe"
+
+
+def _is_ffprobe_available() -> bool:
+    if config.ffprobe_path:
+        return os.path.isfile(config.ffprobe_path) and os.access(config.ffprobe_path, os.X_OK)
+    return shutil.which("ffprobe") is not None
+
+
+def _ffprobe_env():
+    """构建 ffprobe 环境变量：默认直连（与 aiohttp 一致），避免国内直播源被本地代理拖慢 5 倍以上。"""
+    if getattr(config, "ffprobe_use_proxy", False):
+        return None
+    env = os.environ.copy()
+    for key in ("http_proxy", "https_proxy", "all_proxy", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
+        env.pop(key, None)
+    return env
 
 
 def _run_ffprobe(url, timeout, max_streams):
@@ -466,6 +625,7 @@ def _run_ffprobe(url, timeout, max_streams):
     cmd = [
         ffprobe,
         "-v", "quiet",
+        "-threads", "1",
         "-probesize", "1M",
         "-analyzeduration", "1500000",
         "-print_format", "json",
@@ -475,11 +635,14 @@ def _run_ffprobe(url, timeout, max_streams):
     if sample_sec > 0:
         cmd += ["-show_entries", "packet=stream_index,size,pts_time", "-read_intervals", f"%+{sample_sec}"]
     cmd += ["-rw_timeout", str(int(timeout * 1000000)), "-i", url]
+    probe_start = time.monotonic()
     try:
         proc = subprocess.run(
             cmd, capture_output=True, text=False,
             timeout=timeout + 2,
+            env=_ffprobe_env(),
         )
+        probe_elapsed = max(time.monotonic() - probe_start, 0.001)
         if proc.returncode != 0:
             return {"status": "failed", "detail": f"ffprobe exit={proc.returncode}"}
         data = json.loads(proc.stdout.decode("utf-8", errors="replace"))
@@ -494,6 +657,10 @@ def _run_ffprobe(url, timeout, max_streams):
         audio_stream = next((s for s in streams if s.get("codec_type") == "audio"), None)
         fmt = data.get("format", {})
 
+        all_pkts = data.get("packets", [])
+        sampled_bytes = sum(int(p.get("size", 0) or 0) for p in all_pkts) if all_pkts else 0
+        measured_speed_kbps = int(sampled_bytes * 8 / probe_elapsed / 1000) if sampled_bytes > 0 else 0
+
         result = {
             "status": "ok",
             "detail": "",
@@ -504,6 +671,9 @@ def _run_ffprobe(url, timeout, max_streams):
             "format_name": fmt.get("format_name", ""),
             "target_duration": int(fmt.get("target_duration", 0)) if fmt.get("target_duration") else 0,
             "duration": float(fmt.get("duration", 0)) if fmt.get("duration") else 0,
+            "response_time_ms": int(probe_elapsed * 1000),
+            "sampled_bytes": sampled_bytes,
+            "measured_speed_kbps": measured_speed_kbps,
         }
         if video_stream and video_stream.get("bit_rate"):
             result["bitrate"] = int(video_stream["bit_rate"])
@@ -511,7 +681,7 @@ def _run_ffprobe(url, timeout, max_streams):
         # scale from video (2-8Mbps). Let packet sampling calculate the real value.
         # packet 采样计算真实码率（TS 无 bit_rate 字段时 fallback）
         if result["bitrate"] == 0 and sample_sec > 0:
-            pkts = data.get("packets", [])
+            pkts = all_pkts
             video_index = video_stream.get("index") if video_stream else None
             if video_index is not None:
                 pkts = [p for p in pkts if p.get("stream_index") == video_index]
@@ -557,14 +727,18 @@ def _run_ffprobe(url, timeout, max_streams):
         return {"status": "error", "detail": str(e)}
 
 
-async def _check_single(session, url, http_timeout, ffprobe_timeout, ffprobe_semaphore=None):
+async def _check_single(session, url, http_timeout, ffprobe_timeout, ffprobe_semaphore=None, ffprobe_available=None):
     """统一检测：HTTP 快筛 + 一次 ffprobe 拿全部信息"""
     clean_url = _strip_suffix(url)
     fast = await _http_fast_check(session, clean_url, http_timeout)
     if fast["status"] not in ("ok", "ok_no_ts"):
         return fast
-    # 统一探测：一次 ffprobe + m3u8 速度测试
-    probe = await _unified_probe(session, clean_url, ffprobe_timeout)
+    # 统一探测：一次 ffprobe + 异步速度测试
+    probe = await _unified_probe(
+        session, clean_url, ffprobe_timeout,
+        ffprobe_semaphore=ffprobe_semaphore,
+        ffprobe_available=ffprobe_available,
+    )
     if probe["status"] != "ok":
         fast.update(probe)
         return fast
@@ -620,19 +794,21 @@ async def _isp_filter_urls(channels):
 
     if hostnames_to_resolve:
         ipv6_first = config.ip_version_priority == "ipv6"
+        dns_sem = asyncio.Semaphore(20)
 
         async def _resolve_one(hostname: str) -> list:
-            try:
-                addr_info = await asyncio.get_event_loop().run_in_executor(
-                    None, socket.getaddrinfo, hostname, None, socket.AF_UNSPEC, socket.SOCK_STREAM
-                )
-                ips = [info[4][0] for info in addr_info]
-                v4 = [ip for ip in ips if ipaddress.ip_address(ip).version == 4]
-                v6 = [ip for ip in ips if ipaddress.ip_address(ip).version == 6]
-                ordered = (v6 + v4) if ipv6_first else (v4 + v6)
-                return ordered
-            except Exception:
-                return []
+            async with dns_sem:
+                try:
+                    addr_info = await asyncio.get_running_loop().run_in_executor(
+                        None, socket.getaddrinfo, hostname, None, socket.AF_UNSPEC, socket.SOCK_STREAM
+                    )
+                    ips = [info[4][0] for info in addr_info]
+                    v4 = [ip for ip in ips if ipaddress.ip_address(ip).version == 4]
+                    v6 = [ip for ip in ips if ipaddress.ip_address(ip).version == 6]
+                    ordered = (v6 + v4) if ipv6_first else (v4 + v6)
+                    return ordered
+                except Exception:
+                    return []
 
         tasks = [_resolve_one(h) for h in hostnames_to_resolve]
         results = await asyncio.gather(*tasks, return_exceptions=True)
@@ -676,6 +852,11 @@ async def _isp_filter_urls(channels):
 async def check_all(channels):
     """
     双引擎并发检测所有频道的所有 URL。
+    优化：
+      1) 检测前跳过 url_blacklist 命中的 URL
+      2) 按 clean_url 全局去重，每条唯一 URL 仅探测一次
+      3) HTTP 快筛与 FFprobe 使用独立并发度控制
+      4) Host 级连续超时/连接失败熔断，避免对死主机反复超时
 
     参数:
         channels: {category: {channel_name: [url1, url2, ...]}}
@@ -683,43 +864,151 @@ async def check_all(channels):
     返回:
         (check_results, fail_domains)
     """
-    semaphore = asyncio.Semaphore(config.check_max_conn)
+    ffprobe_max_conn = max(1, int(getattr(config, "ffprobe_max_conn", config.check_max_conn)))
+    http_max_conn = max(ffprobe_max_conn, int(getattr(config, "http_max_conn", max(config.check_max_conn * 4, 40))))
+    host_fail_threshold = int(getattr(config, "host_fail_threshold", 3))
+    skip_private_ips = bool(getattr(config, "skip_private_ips", True))
+    dead_host_ttl_hours = float(getattr(config, "dead_host_ttl_hours", 6))
+    ffprobe_available = bool(config.enable_ffprobe) and _is_ffprobe_available()
+    if config.enable_ffprobe and not ffprobe_available:
+        logger.warning("[质量检测] 未检测到 ffprobe 可执行文件，本次自动降级为仅 HTTP 快筛模式（避免全部误判为 error）")
+
+    http_semaphore = asyncio.Semaphore(http_max_conn)
+    ffprobe_semaphore = asyncio.Semaphore(ffprobe_max_conn)
+    dead_hosts_cache = _load_dead_hosts(dead_host_ttl_hours)
+
+    # 1. 收集并按 clean_url 全局去重，同时预过滤黑名单、私网 IP、缓存死主机
+    url_refs = {}  # clean_url -> list[(cat, ch_name, original_url)]
+    raw_url_count = 0
+    blacklisted_skipped = 0
+    private_skipped = 0
+    dead_cached_skipped = 0
     results = {}
-
-    # FFprobe 并发限制（避免同时启动过多进程导致系统资源耗尽）
-    async def _worker(cat, ch_name, url):
-        nonlocal completed
-        async with semaphore:
-            # 排队任务拿到信号量后先检查停止标志，收到停止信号即跳过剩余检测
-            if check_stop_flag():
-                return None
-            r = await _check_single(session, url, config.check_timeout, config.ffprobe_timeout)
-            completed += 1
-            if completed % 100 == 0 or completed == total:
-                logger.info(f"[质量检测] 进度: {completed}/{total} ({completed*100//total}%)")
-            return (cat, ch_name, url, r)
-
-    connector = aiohttp.TCPConnector(limit=config.check_max_conn, ssl=False)
-    timeout = aiohttp.ClientTimeout(total=config.check_timeout)
-    all_tasks = []
     for cat, ch_dict in channels.items():
         for ch_name, url_list in ch_dict.items():
             for url in url_list:
-                all_tasks.append(_worker(cat, ch_name, url))
+                raw_url_count += 1
+                clean_url = _strip_suffix(url)
+                if _is_blacklisted(clean_url):
+                    blacklisted_skipped += 1
+                    results.setdefault(cat, {}).setdefault(ch_name, {})[url] = {
+                        "url": clean_url,
+                        "status": "blacklisted",
+                        "detail": "matched url_blacklist",
+                        "layer": "blacklist",
+                    }
+                    continue
+                if skip_private_ips and _is_private_or_reserved_url(clean_url):
+                    private_skipped += 1
+                    results.setdefault(cat, {}).setdefault(ch_name, {})[url] = {
+                        "url": clean_url,
+                        "status": "private_ip",
+                        "detail": "skipped private/reserved IP",
+                        "layer": "blacklist",
+                    }
+                    continue
+                domain = _get_domain(clean_url)
+                if dead_host_ttl_hours > 0 and domain and domain in dead_hosts_cache:
+                    dead_cached_skipped += 1
+                    results.setdefault(cat, {}).setdefault(ch_name, {})[url] = {
+                        "url": clean_url,
+                        "status": "dead_cached",
+                        "detail": f"cached dead host ({domain})",
+                        "layer": "fast",
+                        "response_time_ms": 9999,
+                    }
+                    continue
+                url_refs.setdefault(clean_url, []).append((cat, ch_name, url))
 
+    unique_urls = list(url_refs.keys())
+    dedup_saved = raw_url_count - blacklisted_skipped - private_skipped - dead_cached_skipped - len(unique_urls)
+
+    # 2. Host 级并发限制与熔断状态（避免同时打爆单台服务器，并让死主机更快熔断）
+    per_host_max_conn = max(1, int(getattr(config, "per_host_max_conn", 4)))
+    host_sems = {}
+    host_consecutive_fails = {}
+    host_circuit_open = set()
+    circuit_skipped = 0
     completed = 0
-    total = len(all_tasks)
+    total = len(unique_urls)
+
+    def _skip_circuit_result(clean_url, domain):
+        nonlocal completed, circuit_skipped
+        circuit_skipped += 1
+        completed += 1
+        if completed % 100 == 0 or completed == total:
+            logger.info(f"[质量检测] 进度: {completed}/{total} ({completed*100//total}%)")
+        return (clean_url, {
+            "url": clean_url,
+            "status": "circuit_open",
+            "detail": f"host circuit open ({domain})",
+            "layer": "fast",
+            "response_time_ms": 9999,
+        })
+
+    async def _worker(clean_url):
+        nonlocal completed
+        domain = _get_domain(clean_url)
+        host_sem = host_sems.setdefault(domain, asyncio.Semaphore(per_host_max_conn)) if domain else None
+
+        async def _run_with_http_sem():
+            nonlocal completed
+            async with http_semaphore:
+                if check_stop_flag():
+                    return None
+                if host_fail_threshold > 0 and domain and domain in host_circuit_open:
+                    return _skip_circuit_result(clean_url, domain)
+                r = await _check_single(
+                    session, clean_url, config.check_timeout, config.ffprobe_timeout,
+                    ffprobe_semaphore=ffprobe_semaphore,
+                    ffprobe_available=ffprobe_available,
+                )
+                if host_fail_threshold > 0 and domain:
+                    if r.get("status") in ("ok", "ok_no_ts"):
+                        host_consecutive_fails[domain] = 0
+                        host_circuit_open.discard(domain)
+                    elif r.get("failure_kind") in ("timeout", "connect_error"):
+                        cnt = host_consecutive_fails.get(domain, 0) + 1
+                        host_consecutive_fails[domain] = cnt
+                        if cnt >= host_fail_threshold:
+                            host_circuit_open.add(domain)
+                completed += 1
+                if completed % 100 == 0 or completed == total:
+                    logger.info(f"[质量检测] 进度: {completed}/{total} ({completed*100//total}%)")
+                return (clean_url, r)
+
+        if check_stop_flag():
+            return None
+        if host_fail_threshold > 0 and domain and domain in host_circuit_open:
+            return _skip_circuit_result(clean_url, domain)
+        if host_sem is not None:
+            # 先拿 host_sem 再拿 http_semaphore，避免单个慢主机占满全局并发槽
+            async with host_sem:
+                if check_stop_flag():
+                    return None
+                if host_fail_threshold > 0 and domain and domain in host_circuit_open:
+                    return _skip_circuit_result(clean_url, domain)
+                return await _run_with_http_sem()
+        return await _run_with_http_sem()
+
+    connector = aiohttp.TCPConnector(limit=http_max_conn, ssl=False)
+    timeout = aiohttp.ClientTimeout(total=config.check_timeout)
     fail_domains = {}
 
     logger.info(
-        f"开始质量检测，共 {len(all_tasks)} 个 URL，并发数 {config.check_max_conn}，"
-        f"HTTP 超时 {config.check_timeout}s"
-        + (f"，FFprobe 启用，超时 {config.ffprobe_timeout}s" if config.enable_ffprobe else "")
+        f"开始质量检测，原始 {raw_url_count} URL -> 去重后 {total} 个唯一 URL"
+        f"（黑名单 {blacklisted_skipped}，私网IP {private_skipped}，死主机缓存 {dead_cached_skipped}，去重节省 {dedup_saved}），"
+        f"HTTP 并发 {http_max_conn}，FFprobe 并发 {ffprobe_max_conn}，"
+        f"熔断阈值 {host_fail_threshold}，HTTP 超时 {config.check_timeout}s"
+        + (f"，FFprobe 超时 {config.ffprobe_timeout}s" if config.enable_ffprobe else "")
     )
 
-    async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
-        tasks = [asyncio.create_task(t) for t in all_tasks]
-        raw_results = await asyncio.gather(*tasks, return_exceptions=True)
+    if unique_urls:
+        async with aiohttp.ClientSession(connector=connector, timeout=timeout) as session:
+            tasks = [asyncio.create_task(_worker(u)) for u in unique_urls]
+            raw_results = await asyncio.gather(*tasks, return_exceptions=True)
+    else:
+        raw_results = []
 
     if total > completed and check_stop_flag():
         logger.info(f"[质量检测] 收到停止信号，跳过剩余 {total - completed} 个 URL")
@@ -727,72 +1016,116 @@ async def check_all(channels):
     for item in raw_results:
         if item is None or isinstance(item, Exception):
             continue
-        cat, ch_name, url, r = item
-        results.setdefault(cat, {}).setdefault(ch_name, {})[url] = r
+        clean_url, r = item
+        for cat, ch_name, orig_url in url_refs[clean_url]:
+            results.setdefault(cat, {}).setdefault(ch_name, {})[orig_url] = r
         if r["status"] in ("ok", "ok_no_ts"):
-            logger.debug(f"  [{ch_name}] OK  {url}  ({r.get('detail', '')})")
+            logger.debug(f"  OK  {clean_url}  ({r.get('detail', '')})")
         else:
-            logger.debug(f"  [{ch_name}] FAIL {url}  ({r.get('detail', '')})")
-            domain = _get_domain(url)
-            if domain:
+            logger.debug(f"  FAIL {clean_url}  ({r.get('detail', '')})")
+            domain = _get_domain(clean_url)
+            if domain and r["status"] != "circuit_open":
                 fail_domains.setdefault(domain, []).append(
-                    {"url": url, "status": r["status"], "detail": r.get("detail", "")}
+                    {"url": clean_url, "status": r["status"], "detail": r.get("detail", "")}
                 )
 
-    total = failed = timeout_cnt = error_cnt = 0
+    # 更新并持久化死主机缓存（TTL 内跳过；若本轮恢复成功则移除）
+    if dead_host_ttl_hours > 0:
+        now = time.time()
+        for host in host_circuit_open:
+            dead_hosts_cache[host] = {
+                "ts": now,
+                "fails": host_consecutive_fails.get(host, host_fail_threshold),
+            }
+        for item in raw_results:
+            if item is None or isinstance(item, Exception):
+                continue
+            clean_url, r = item
+            if r.get("status") in ("ok", "ok_no_ts"):
+                dead_hosts_cache.pop(_get_domain(clean_url), None)
+        _save_dead_hosts(dead_hosts_cache)
+
+    total_checked = failed = timeout_cnt = error_cnt = skipped_cnt = 0
     for cat_ch in results.values():
         for ch_urls in cat_ch.values():
             for r in ch_urls.values():
-                total += 1
-                if r["status"] == "failed":
+                total_checked += 1
+                st = r["status"]
+                if st == "failed":
                     failed += 1
-                elif r["status"] == "timeout":
+                elif st == "timeout":
                     timeout_cnt += 1
-                elif r["status"] in ("error", "empty"):
+                elif st in ("error", "empty"):
                     error_cnt += 1
-    ok_count = total - failed - timeout_cnt - error_cnt
+                elif st in ("circuit_open", "blacklisted", "private_ip", "dead_cached", "stopped"):
+                    skipped_cnt += 1
+    ok_count = total_checked - failed - timeout_cnt - error_cnt - skipped_cnt
     logger.info(
-        f"质量检测完成: 总计={total} 通过={ok_count} 失败={failed} 超时={timeout_cnt} 错误={error_cnt}"
+        f"质量检测完成: 总计={total_checked} 通过={ok_count} 失败={failed} "
+        f"超时={timeout_cnt} 错误={error_cnt} 跳过={skipped_cnt} "
+        f"(熔断跳过唯一URL={circuit_skipped}, 熔断主机={len(host_circuit_open)})"
     )
     return results, fail_domains
 
 
+def _resolution_ok(fp: dict, min_resolution_raw) -> bool:
+    """支持 '1080'（按文档匹配宽度 >= 1080）或 '1920x1080' 格式；0/空/非数字表示不限制。"""
+    s = str(min_resolution_raw or "0").strip().lower()
+    if not s or s == "0":
+        return True
+    if "x" in s:
+        parts = s.split("x", 1)
+        if parts[0].isdigit() and parts[1].isdigit():
+            min_w, min_h = int(parts[0]), int(parts[1])
+            return fp.get("width", 0) >= min_w and fp.get("height", 0) >= min_h
+        return True
+    if s.isdigit():
+        min_w = int(s)
+        return min_w <= 0 or fp.get("width", 0) >= min_w
+    return True
+
 
 def filter_dead_urls(channels, check_results, accept_layers=("ffprobe", "deep")):
     """
-    根据检测结果过滤失效源，返回去重后的 channels。
-    保留条件: status 为 "ok" 或 "ok_no_ts"，且 layer 为 "ffprobe" 或 "deep"（排除仅快筛无元数据的源）
+    根据检测结果过滤失效源，返回过滤后的 channels。
+    保留条件: status 为 "ok" 或 "ok_no_ts"，且 layer 在 accept_layers 中。
     """
+    ffprobe_enabled = bool(getattr(config, "enable_ffprobe", True)) and _is_ffprobe_available()
+    min_resolution = getattr(config, "min_resolution", "0")
+    min_bitrate = getattr(config, "min_bitrate", 0)
+    min_speed_kbps = getattr(config, "min_speed_kbps", 0)
+
     filtered = {}
+    kept = 0
+    removed = 0
     for cat, ch_dict in channels.items():
-        filtered[cat] = {}
+        filtered_cat = {}
         for ch_name, url_list in ch_dict.items():
             valid = []
             for url in url_list:
                 r = check_results.get(cat, {}).get(ch_name, {}).get(url, {})
-                # 接受 ffprobe 或 deep 层检测通过的源
                 fp = r.get("ffprobe", {})
-                min_resolution = str(getattr(config, "min_resolution", "0") or "0")
-                min_bitrate = getattr(config, "min_bitrate", 0)
-                resolution_ok = not min_resolution.isdigit() or int(min_resolution) <= 0 or fp.get("width", 0) >= int(min_resolution)
-                bitrate_ok = not min_bitrate or fp.get("bitrate", 0) <= 0 or fp.get("bitrate", 0) >= min_bitrate
+                # 关闭 ffprobe 时无元数据，跳过分辨率和码率过滤以免误杀全部源
+                resolution_ok = (not ffprobe_enabled) or _resolution_ok(fp, min_resolution)
+                bitrate_ok = (not ffprobe_enabled) or (not min_bitrate) or fp.get("bitrate", 0) <= 0 or fp.get("bitrate", 0) >= min_bitrate
+                speed_ok = (not min_speed_kbps) or r.get("deep", {}).get("speed_kbps", 0) >= min_speed_kbps
                 if (
                     r.get("layer") in accept_layers
                     and r.get("status") in ("ok", "ok_no_ts")
                     and r.get("deep", {}).get("status") != "ok_unstable"
                     and resolution_ok
                     and bitrate_ok
-                    and (not getattr(config, "min_speed_kbps", 0) or r.get("deep", {}).get("speed_kbps", 0) >= config.min_speed_kbps)
+                    and speed_ok
                 ):
                     valid.append(url)
+                else:
+                    removed += 1
             if valid:
-                filtered[cat][ch_name] = valid
+                filtered_cat[ch_name] = valid
+                kept += len(valid)
+        if filtered_cat:
+            filtered[cat] = filtered_cat
 
-    removed = 0
-    for c in filtered:
-        for n in filtered.get(c, {}):
-            removed += len(channels[c].get(n, [])) - len(filtered[c][n])
-    kept = sum(len(urls) for c in filtered for urls in filtered[c].values())
     logger.info(f"过滤后: 保留 {kept} 个有效源，移除 {removed} 个失效源")
     return filtered
 
