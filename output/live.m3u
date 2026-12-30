@@ -1,189 +1,383 @@
 #EXTM3U x-tvg-url="http://e.erw.cc/e.xml.gz","https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz","http://epg.51zmt.top:8000/e.xml.gz"
 #EXTINF:-1 tvg-id="www.776512.xyz" tvg-name="www.776512.xyz" tvg-logo="https://ts2.tc.mm.bing.net/th/id/OIP-C.2CL9t6gI2-c5n5DI9Sl_0QAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" group-title="公告-yuanzl77",www.776512.xyz
 https://liuliuliu.tv/api/channels/233/stream
-#EXTINF:-1 tvg-id="更新时间：2026-12-29" tvg-name="更新时间：2026-12-29" tvg-logo="https://ts2.tc.mm.bing.net/th/id/OIP-C.2CL9t6gI2-c5n5DI9Sl_0QAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" group-title="公告-yuanzl77",更新时间：2026-12-29
+#EXTINF:-1 tvg-id="更新时间：2026-12-30" tvg-name="更新时间：2026-12-30" tvg-logo="https://ts2.tc.mm.bing.net/th/id/OIP-C.2CL9t6gI2-c5n5DI9Sl_0QAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" group-title="公告-yuanzl77",更新时间：2026-12-30
 https://gitlab.com/lr77/IPTV/-/raw/main/%E4%B8%BB%E8%A7%92.mp4
 #EXTINF:-1 tvg-id="请勿传播" tvg-name="请勿传播" tvg-logo="https://ts2.tc.mm.bing.net/th/id/OIP-C.2CL9t6gI2-c5n5DI9Sl_0QAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" group-title="公告-yuanzl77",请勿传播
 https://liuliuliu.tv/api/channels/1997/stream
 #EXTINF:-1 tvg-id="1" tvg-name="CCTV1" tvg-logo="https://tb.zbds.top/logo/CCTV1.png" group-title="央视频道",CCTV1
-http://123.123.205.109:9998/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8041kbps 8.0Mbps】
+http://183.6.101.38:4022/udp/239.77.1.17:5146$LR—IPV4【线路1】 【1920x1080@7091kbps 6.4Mbps】
 #EXTINF:-1 tvg-id="1" tvg-name="CCTV1" tvg-logo="https://tb.zbds.top/logo/CCTV1.png" group-title="央视频道",CCTV1
-http://221.221.137.78:8000/tsfile/live/0001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@9732kbps 8.4Mbps】
+http://183.185.139.85:9020/rtp/226.0.2.153:9136$LR—IPV4【线路2】 【1920x1080@8182kbps 6.8Mbps】
 #EXTINF:-1 tvg-id="1" tvg-name="CCTV1" tvg-logo="https://tb.zbds.top/logo/CCTV1.png" group-title="央视频道",CCTV1
-http://42.227.91.32:9003/hls/1/index.m3u8$LR—IPV4【线路3】 【1920x1080@8044kbps 4.2Mbps】
+http://owenye.synology.me:8012/rtp/239.3.1.129:8008$LR—IPV4【线路3】 【1920x1080@7853kbps 6.8Mbps】
 #EXTINF:-1 tvg-id="1" tvg-name="CCTV1" tvg-logo="https://tb.zbds.top/logo/CCTV1.png" group-title="央视频道",CCTV1
-http://110.72.85.118:808/hls/54/index.m3u8$LR—IPV4【线路4】 【1920x1080@8385kbps 3.8Mbps】
+http://183.6.101.38:4022/udp/239.77.0.86:5146$LR—IPV4【线路4】 【1920x1080@6815kbps 5.9Mbps】
+#EXTINF:-1 tvg-id="1" tvg-name="CCTV1" tvg-logo="https://tb.zbds.top/logo/CCTV1.png" group-title="央视频道",CCTV1
+http://14.19.159.149:8100/udp/239.77.0.86:5146$LR—IPV4【线路5】 【1920x1080@7043kbps 6.3Mbps】
+#EXTINF:-1 tvg-id="1" tvg-name="CCTV1" tvg-logo="https://tb.zbds.top/logo/CCTV1.png" group-title="央视频道",CCTV1
+http://14.19.159.149:8100/udp/239.77.1.17:5146$LR—IPV4【线路6】 【1920x1080@6799kbps 5.2Mbps】
+#EXTINF:-1 tvg-id="1" tvg-name="CCTV1" tvg-logo="https://tb.zbds.top/logo/CCTV1.png" group-title="央视频道",CCTV1
+http://aixuexi.ccxsdz.cn:4022/rtp/239.37.0.008:5540$LR—IPV4【线路7】 【1920x1080@7030kbps 4.7Mbps】
+#EXTINF:-1 tvg-id="1" tvg-name="CCTV1" tvg-logo="https://tb.zbds.top/logo/CCTV1.png" group-title="央视频道",CCTV1
+http://183.184.150.29:8004/rtp/226.0.2.153:9136$LR—IPV4【线路8】 【1920x1080@4559kbps 2.5Mbps】
 #EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://tb.zbds.top/logo/CCTV2.png" group-title="央视频道",CCTV2
-http://owenye.synology.me:8012/rtp/239.3.1.60:8084$LR—IPV4【线路1】 【1920x1080@8067kbps 6.7Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.60:8084$LR—IPV4【线路1】 【1920x1080@6922kbps 6.1Mbps】
 #EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://tb.zbds.top/logo/CCTV2.png" group-title="央视频道",CCTV2
-http://111.199.0.194:8686/rtp/239.3.1.60:8084$LR—IPV4【线路2】 【1920x1080@6267kbps 5.1Mbps】
+http://tl.fzcydn.vip:49135/udp/229.58.190.153:5000$LR—IPV4【线路2】 【1920x1080@5925kbps 4.8Mbps】
 #EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://tb.zbds.top/logo/CCTV2.png" group-title="央视频道",CCTV2
-http://221.221.137.78:9000/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@10066kbps 5.2Mbps】
+http://183.184.150.29:8004/rtp/226.0.2.154:9144$LR—IPV4【线路3】 【1920x1080@5159kbps 2.9Mbps】
 #EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://tb.zbds.top/logo/CCTV2.png" group-title="央视频道",CCTV2
-http://123.123.205.109:9998/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8093kbps 4.2Mbps】
+http://183.185.139.85:9020/rtp/226.0.2.154:9144$LR—IPV4【线路4】 【1920x1080@2405kbps 933kbps】
 #EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://tb.zbds.top/logo/CCTV2.png" group-title="央视频道",CCTV2
-http://123.123.194.32:9998/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8174kbps 4.2Mbps】
+http://123.123.194.32:9998/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8076kbps 9.3Mbps】
+#EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://tb.zbds.top/logo/CCTV2.png" group-title="央视频道",CCTV2
+http://123.123.204.71:9998/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8076kbps 8.7Mbps】
+#EXTINF:-1 tvg-id="CCTV2" tvg-name="CCTV2" tvg-logo="https://tb.zbds.top/logo/CCTV2.png" group-title="央视频道",CCTV2
+http://123.123.205.109:9998/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8076kbps 4.8Mbps】
 #EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" tvg-logo="https://tb.zbds.top/logo/CCTV3.png" group-title="央视频道",CCTV3
-http://111.199.0.194:8686/rtp/239.3.1.172:8001$LR—IPV4【线路1】 【1920x1080@4823kbps 4.5Mbps】
+http://183.6.101.38:4022/udp/239.77.0.169:5146$LR—IPV4【线路1】 【1920x1080@6407kbps 5.8Mbps】
 #EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" tvg-logo="https://tb.zbds.top/logo/CCTV3.png" group-title="央视频道",CCTV3
-http://internet-wlan.cn:10001/rtp/233.18.204.69:5140$LR—IPV4【线路2】 【1920x1080@7475kbps 4.0Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.172:8001$LR—IPV4【线路2】 【1920x1080@6746kbps 5.5Mbps】
 #EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" tvg-logo="https://tb.zbds.top/logo/CCTV3.png" group-title="央视频道",CCTV3
-http://110.72.85.118:808/hls/37/index.m3u8$LR—IPV4【线路3】 【1920x1080@7854kbps 7.7Mbps】
+http://owenye.synology.me:8012/rtp/239.3.1.172:8001$LR—IPV4【线路3】 【1920x1080@7623kbps 5.7Mbps】
 #EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" tvg-logo="https://tb.zbds.top/logo/CCTV3.png" group-title="央视频道",CCTV3
-http://111.4.82.49:8008/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8264kbps 5.8Mbps】
+http://183.184.150.29:8004/rtp/226.0.2.208:9576$LR—IPV4【线路4】 【1920x1080@5006kbps 2.7Mbps】
 #EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" tvg-logo="https://tb.zbds.top/logo/CCTV3.png" group-title="央视频道",CCTV3
-http://118.122.144.115:8888/newlive/live/hls/3/live.m3u8$LR—IPV4【线路5】 【1920x1080@8028kbps 3.2Mbps】
+http://61.162.52.6:8088/newlive/live/hls/3/live.m3u8$LR—IPV4【线路5】 【1920x1080@8078kbps 6.0Mbps】
 #EXTINF:-1 tvg-id="CCTV3" tvg-name="CCTV3" tvg-logo="https://tb.zbds.top/logo/CCTV3.png" group-title="央视频道",CCTV3
-http://112.27.5.218:9901/tsfile/live/faacts/0003_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@6550kbps 3.5Mbps】
+http://111.4.82.49:8008/tsfile/live/0003_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8510kbps 4.1Mbps】
 #EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4" tvg-logo="https://tb.zbds.top/logo/CCTV4.png" group-title="央视频道",CCTV4
-http://internet-wlan.cn:10001/rtp/233.18.204.70:5140$LR—IPV4【线路1】 【1920x1080@7875kbps 6.6Mbps】
+http://183.6.101.38:4022/udp/239.77.1.163:5146$LR—IPV4【线路1】 【1920x1080@7088kbps 6.2Mbps】
 #EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4" tvg-logo="https://tb.zbds.top/logo/CCTV4.png" group-title="央视频道",CCTV4
-http://owenye.synology.me:8012/rtp/239.3.1.105:8092$LR—IPV4【线路2】 【1920x1080@7821kbps 6.3Mbps】
+http://183.6.101.38:4022/udp/239.77.0.78:5146$LR—IPV4【线路2】 【1920x1080@6933kbps 4.7Mbps】
 #EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4" tvg-logo="https://tb.zbds.top/logo/CCTV4.png" group-title="央视频道",CCTV4
-http://123.123.194.32:9998/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8605kbps 6.7Mbps】
+http://183.185.139.85:9020/rtp/226.0.2.156:9160$LR—IPV4【线路3】 【1920x1080@7917kbps 4.1Mbps】
+#EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4" tvg-logo="https://tb.zbds.top/logo/CCTV4.png" group-title="央视频道",CCTV4
+http://14.19.159.149:8100/udp/239.77.1.163:5146$LR—IPV4【线路4】 【1920x1080@7071kbps 3.8Mbps】
+#EXTINF:-1 tvg-id="CCTV4" tvg-name="CCTV4" tvg-logo="https://tb.zbds.top/logo/CCTV4.png" group-title="央视频道",CCTV4
+http://123.123.194.32:9998/tsfile/live/0004_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8079kbps 9.6Mbps】
 #EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://tb.zbds.top/logo/CCTV5.png" group-title="央视频道",CCTV5
-http://111.199.0.194:8686/rtp/239.3.1.173:8001$LR—IPV4【线路1】 【1920x1080@5988kbps 5.0Mbps】
+http://183.6.101.38:4022/udp/239.77.0.170:5146$LR—IPV4【线路1】 【1920x1080@6656kbps 5.9Mbps】
 #EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://tb.zbds.top/logo/CCTV5.png" group-title="央视频道",CCTV5
-http://110.72.85.118:808/hls/38/index.m3u8$LR—IPV4【线路2】 【1920x1080@7631kbps 7.6Mbps】
+http://14.19.159.149:8100/udp/239.77.0.170:5146$LR—IPV4【线路2】 【1920x1080@6734kbps 6.1Mbps】
 #EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://tb.zbds.top/logo/CCTV5.png" group-title="央视频道",CCTV5
-http://123.123.194.32:9998/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@6584kbps 6.4Mbps】
+http://owenye.synology.me:8012/rtp/239.3.1.173:8001$LR—IPV4【线路3】 【1920x1080@7559kbps 6.2Mbps】
 #EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://tb.zbds.top/logo/CCTV5.png" group-title="央视频道",CCTV5
-http://118.122.144.115:8888/newlive/live/hls/5/live.m3u8$LR—IPV4【线路4】 【1920x1080@7953kbps 4.5Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.173:8001$LR—IPV4【线路4】 【1920x1080@6223kbps 5.4Mbps】
 #EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://tb.zbds.top/logo/CCTV5.png" group-title="央视频道",CCTV5
-http://123.123.205.109:9998/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7446kbps 3.5Mbps】
+http://221.221.137.78:8000/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@10421kbps 7.6Mbps】
+#EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://tb.zbds.top/logo/CCTV5.png" group-title="央视频道",CCTV5
+http://111.4.82.49:8008/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8206kbps 6.5Mbps】
+#EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://tb.zbds.top/logo/CCTV5.png" group-title="央视频道",CCTV5
+http://61.162.52.6:8088/newlive/live/hls/5/live.m3u8$LR—IPV4【线路7】 【1920x1080@8451kbps 6.1Mbps】
+#EXTINF:-1 tvg-id="CCTV5" tvg-name="CCTV5" tvg-logo="https://tb.zbds.top/logo/CCTV5.png" group-title="央视频道",CCTV5
+http://123.123.204.71:9998/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@7222kbps 5.7Mbps】
 #EXTINF:-1 tvg-id="CCTV5+" tvg-name="CCTV5+" tvg-logo="https://tb.zbds.top/logo/CCTV5+.png" group-title="央视频道",CCTV5+
-http://110.72.85.118:808/hls/14/index.m3u8$LR—IPV4 【1920x1080@7547kbps 7.8Mbps】
+http://183.6.101.38:4022/udp/239.77.1.31:5146$LR—IPV4【线路1】 【1920x1080@7196kbps 5.9Mbps】
+#EXTINF:-1 tvg-id="CCTV5+" tvg-name="CCTV5+" tvg-logo="https://tb.zbds.top/logo/CCTV5+.png" group-title="央视频道",CCTV5+
+http://14.19.159.149:8100/udp/239.77.1.31:5146$LR—IPV4【线路2】 【1920x1080@6321kbps 5.5Mbps】
 #EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6" tvg-logo="https://tb.zbds.top/logo/CCTV6.png" group-title="央视频道",CCTV6
-http://111.199.0.194:8686/rtp/239.3.1.174:8001$LR—IPV4【线路1】 【1920x1080@6162kbps 5.0Mbps】
+http://14.19.159.149:8100/udp/239.77.0.171:5146$LR—IPV4【线路1】 【1920x1080@6781kbps 6.2Mbps】
 #EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6" tvg-logo="https://tb.zbds.top/logo/CCTV6.png" group-title="央视频道",CCTV6
-http://110.72.85.118:808/hls/39/index.m3u8$LR—IPV4【线路2】 【1920x1080@8692kbps 7.9Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.174:8001$LR—IPV4【线路2】 【1920x1080@6005kbps 5.0Mbps】
 #EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6" tvg-logo="https://tb.zbds.top/logo/CCTV6.png" group-title="央视频道",CCTV6
-http://221.221.137.78:8000/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7649kbps 6.3Mbps】
+http://123.123.194.32:9998/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7548kbps 8.5Mbps】
+#EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6" tvg-logo="https://tb.zbds.top/logo/CCTV6.png" group-title="央视频道",CCTV6
+http://123.123.205.109:9998/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7410kbps 8.2Mbps】
+#EXTINF:-1 tvg-id="CCTV6" tvg-name="CCTV6" tvg-logo="https://tb.zbds.top/logo/CCTV6.png" group-title="央视频道",CCTV6
+http://123.123.204.71:9998/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7548kbps 5.8Mbps】
 #EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://tb.zbds.top/logo/CCTV7.png" group-title="央视频道",CCTV7
-http://owenye.synology.me:8012/rtp/239.3.1.61:8104$LR—IPV4【线路1】 【1920x1080@7911kbps 6.4Mbps】
+http://183.6.101.38:4022/udp/239.77.1.159:5146$LR—IPV4【线路1】 【1920x1080@7079kbps 6.1Mbps】
 #EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://tb.zbds.top/logo/CCTV7.png" group-title="央视频道",CCTV7
-http://123.123.205.109:9998/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8066kbps 7.9Mbps】
+http://14.19.159.149:8100/udp/239.77.1.159:5146$LR—IPV4【线路2】 【1920x1080@7135kbps 6.0Mbps】
 #EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://tb.zbds.top/logo/CCTV7.png" group-title="央视频道",CCTV7
-http://123.123.194.32:9998/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8161kbps 3.5Mbps】
+http://123.123.194.32:9998/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8098kbps 8.6Mbps】
+#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://tb.zbds.top/logo/CCTV7.png" group-title="央视频道",CCTV7
+http://123.123.205.109:9998/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8098kbps 7.2Mbps】
+#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://tb.zbds.top/logo/CCTV7.png" group-title="央视频道",CCTV7
+http://123.123.204.71:9998/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8098kbps 6.7Mbps】
+#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://tb.zbds.top/logo/CCTV7.png" group-title="央视频道",CCTV7
+http://61.162.52.6:8088/newlive/live/hls/8/live.m3u8$LR—IPV4【线路6】 【1920x1080@8132kbps 5.8Mbps】
+#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://tb.zbds.top/logo/CCTV7.png" group-title="央视频道",CCTV7
+http://221.221.137.78:8000/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8107kbps 4.5Mbps】
+#EXTINF:-1 tvg-id="CCTV7" tvg-name="CCTV7" tvg-logo="https://tb.zbds.top/logo/CCTV7.png" group-title="央视频道",CCTV7
+http://42.227.91.32:9003/hls/7/index.m3u8$LR—IPV4【线路8】 【1920x1080@8352kbps 3.9Mbps】
 #EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://tb.zbds.top/logo/CCTV8.png" group-title="央视频道",CCTV8
-http://111.199.0.194:8686/rtp/239.3.1.175:8001$LR—IPV4【线路1】 【1920x1080@5512kbps 4.7Mbps】
+http://14.19.159.149:8100/udp/239.77.0.172:5146$LR—IPV4【线路1】 【1920x1080@7268kbps 6.6Mbps】
 #EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://tb.zbds.top/logo/CCTV8.png" group-title="央视频道",CCTV8
-http://110.72.85.118:808/hls/40/index.m3u8$LR—IPV4【线路2】 【1920x1080@7995kbps 7.9Mbps】
+http://owenye.synology.me:8012/rtp/239.3.1.175:8001$LR—IPV4【线路2】 【1920x1080@7272kbps 6.2Mbps】
 #EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://tb.zbds.top/logo/CCTV8.png" group-title="央视频道",CCTV8
-http://123.123.194.32:9998/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7315kbps 6.5Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.175:8001$LR—IPV4【线路3】 【1920x1080@6283kbps 5.4Mbps】
 #EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://tb.zbds.top/logo/CCTV8.png" group-title="央视频道",CCTV8
-http://111.4.82.49:8008/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8091kbps 4.4Mbps】
+http://183.6.101.38:4022/udp/239.77.0.172:5146$LR—IPV4【线路4】 【1920x1080@7276kbps 5.7Mbps】
 #EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://tb.zbds.top/logo/CCTV8.png" group-title="央视频道",CCTV8
-http://112.27.5.218:9901/tsfile/live/faacts/0008_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@6291kbps 2.9Mbps】
+http://123.123.204.71:9998/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7124kbps 8.1Mbps】
+#EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://tb.zbds.top/logo/CCTV8.png" group-title="央视频道",CCTV8
+http://123.123.194.32:9998/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@7381kbps 6.4Mbps】
+#EXTINF:-1 tvg-id="CCTV8" tvg-name="CCTV8" tvg-logo="https://tb.zbds.top/logo/CCTV8.png" group-title="央视频道",CCTV8
+http://120.40.39.246:352/newlive/live/hls/9/live.m3u8$LR—IPV4【线路7】 【1920x1080@8073kbps 6.9Mbps】
 #EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" tvg-logo="https://tb.zbds.top/logo/CCTV9.png" group-title="央视频道",CCTV9
-http://123.123.205.109:9998/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8198kbps 7.5Mbps】
+http://183.6.101.38:4022/udp/239.77.1.160:5146$LR—IPV4【线路1】 【1920x1080@7180kbps 6.3Mbps】
 #EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" tvg-logo="https://tb.zbds.top/logo/CCTV9.png" group-title="央视频道",CCTV9
-http://221.221.137.78:8000/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@9660kbps 7.2Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.62:8112$LR—IPV4【线路2】 【1920x1080@6831kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" tvg-logo="https://tb.zbds.top/logo/CCTV9.png" group-title="央视频道",CCTV9
+http://14.19.159.149:8100/udp/239.77.1.160:5146$LR—IPV4【线路3】 【1920x1080@7018kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" tvg-logo="https://tb.zbds.top/logo/CCTV9.png" group-title="央视频道",CCTV9
+http://123.123.194.32:9998/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8066kbps 9.2Mbps】
+#EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" tvg-logo="https://tb.zbds.top/logo/CCTV9.png" group-title="央视频道",CCTV9
+http://123.123.204.71:9998/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8066kbps 9.2Mbps】
+#EXTINF:-1 tvg-id="CCTV9" tvg-name="CCTV9" tvg-logo="https://tb.zbds.top/logo/CCTV9.png" group-title="央视频道",CCTV9
+http://123.123.205.109:9998/tsfile/live/0009_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8066kbps 3.2Mbps】
 #EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10" tvg-logo="https://tb.zbds.top/logo/CCTV10.png" group-title="央视频道",CCTV10
-http://owenye.synology.me:8012/rtp/239.3.1.63:8116$LR—IPV4【线路1】 【1920x1080@8081kbps 6.8Mbps】
+http://183.6.101.38:4022/udp/239.77.1.113:5146$LR—IPV4【线路1】 【1920x1080@6738kbps 5.6Mbps】
 #EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10" tvg-logo="https://tb.zbds.top/logo/CCTV10.png" group-title="央视频道",CCTV10
-http://111.199.0.194:8686/rtp/239.3.1.63:8116$LR—IPV4【线路2】 【1920x1080@5896kbps 5.1Mbps】
+http://14.19.159.149:8100/udp/239.77.1.113:5146$LR—IPV4【线路2】 【1920x1080@6034kbps 4.7Mbps】
 #EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10" tvg-logo="https://tb.zbds.top/logo/CCTV10.png" group-title="央视频道",CCTV10
-http://123.123.205.109:9998/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8080kbps 7.9Mbps】
+http://123.123.204.71:9998/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8218kbps 5.0Mbps】
 #EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10" tvg-logo="https://tb.zbds.top/logo/CCTV10.png" group-title="央视频道",CCTV10
-http://123.123.194.32:9998/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8080kbps 4.3Mbps】
+http://123.123.194.32:9998/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8002kbps 3.6Mbps】
 #EXTINF:-1 tvg-id="CCTV10" tvg-name="CCTV10" tvg-logo="https://tb.zbds.top/logo/CCTV10.png" group-title="央视频道",CCTV10
-http://221.221.137.78:9000/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8061kbps 3.4Mbps】
+http://219.139.230.63:7777/tsfile/live/0010_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8035kbps 3.1Mbps】
 #EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://tb.zbds.top/logo/CCTV11.png" group-title="央视频道",CCTV11
-http://111.199.0.194:8686/rtp/239.3.1.152:8120$LR—IPV4【线路1】 【1920x1080@6181kbps 5.2Mbps】
+http://183.6.101.38:4022/udp/239.77.1.238:5146$LR—IPV4【线路1】 【1920x1080@7389kbps 6.4Mbps】
 #EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://tb.zbds.top/logo/CCTV11.png" group-title="央视频道",CCTV11
-http://123.123.205.109:9998/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8267kbps 8.1Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.152:8120$LR—IPV4【线路2】 【1920x1080@6656kbps 5.8Mbps】
 #EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://tb.zbds.top/logo/CCTV11.png" group-title="央视频道",CCTV11
-http://123.123.194.32:9998/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8267kbps 7.6Mbps】
+http://owenye.synology.me:8012/rtp/239.3.1.152:8120$LR—IPV4【线路3】 【1920x1080@7634kbps 6.6Mbps】
+#EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://tb.zbds.top/logo/CCTV11.png" group-title="央视频道",CCTV11
+http://14.19.159.149:8100/udp/239.77.1.238:5146$LR—IPV4【线路4】 【1920x1080@6867kbps 2.8Mbps】
+#EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://tb.zbds.top/logo/CCTV11.png" group-title="央视频道",CCTV11
+http://123.123.194.32:9998/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@8088kbps 9.4Mbps】
+#EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://tb.zbds.top/logo/CCTV11.png" group-title="央视频道",CCTV11
+http://123.123.205.109:9998/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@8088kbps 8.9Mbps】
+#EXTINF:-1 tvg-id="CCTV11" tvg-name="CCTV11" tvg-logo="https://tb.zbds.top/logo/CCTV11.png" group-title="央视频道",CCTV11
+http://123.123.204.71:9998/tsfile/live/0011_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@8088kbps 8.9Mbps】
 #EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12" tvg-logo="https://tb.zbds.top/logo/CCTV12.png" group-title="央视频道",CCTV12
-http://123.123.194.32:9998/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8085kbps 7.9Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.64:8124$LR—IPV4【线路1】 【1920x1080@6749kbps 5.8Mbps】
 #EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12" tvg-logo="https://tb.zbds.top/logo/CCTV12.png" group-title="央视频道",CCTV12
-http://118.122.144.115:8888/newlive/live/hls/13/live.m3u8$LR—IPV4【线路2】 【1920x1080@7887kbps 3.7Mbps】
+http://123.123.205.109:9998/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8226kbps 9.5Mbps】
+#EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12" tvg-logo="https://tb.zbds.top/logo/CCTV12.png" group-title="央视频道",CCTV12
+http://123.123.204.71:9998/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8049kbps 8.6Mbps】
+#EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12" tvg-logo="https://tb.zbds.top/logo/CCTV12.png" group-title="央视频道",CCTV12
+http://123.123.194.32:9998/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8061kbps 8.7Mbps】
+#EXTINF:-1 tvg-id="CCTV12" tvg-name="CCTV12" tvg-logo="https://tb.zbds.top/logo/CCTV12.png" group-title="央视频道",CCTV12
+http://221.221.137.78:8000/tsfile/live/0012_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@10172kbps 7.1Mbps】
 #EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://tb.zbds.top/logo/CCTV13.png" group-title="央视频道",CCTV13
-http://123.123.194.32:9998/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8265kbps 7.5Mbps】
+http://183.6.101.38:4022/udp/239.77.0.188:5146$LR—IPV4【线路1】 【1920x1080@7170kbps 6.4Mbps】
 #EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://tb.zbds.top/logo/CCTV13.png" group-title="央视频道",CCTV13
-http://123.123.205.109:9998/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8054kbps 7.8Mbps】
+http://183.6.101.38:4022/udp/239.253.43.196:5146$LR—IPV4【线路2】 【1920x1080@7156kbps 6.3Mbps】
 #EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://tb.zbds.top/logo/CCTV13.png" group-title="央视频道",CCTV13
-http://118.122.144.115:8888/newlive/live/hls/14/live.m3u8$LR—IPV4【线路3】 【1920x1080@9329kbps 159kbps】
+http://111.199.0.194:8686/rtp/239.3.1.124:8128$LR—IPV4【线路3】 【1920x1080@6765kbps 5.9Mbps】
+#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://tb.zbds.top/logo/CCTV13.png" group-title="央视频道",CCTV13
+http://14.19.159.149:8100/udp/239.253.43.196:5146$LR—IPV4【线路4】 【1920x1080@7202kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://tb.zbds.top/logo/CCTV13.png" group-title="央视频道",CCTV13
+http://123.123.194.32:9998/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7901kbps 9.1Mbps】
+#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://tb.zbds.top/logo/CCTV13.png" group-title="央视频道",CCTV13
+http://123.123.204.71:9998/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路6】 【1920x1080@7901kbps 6.2Mbps】
+#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://tb.zbds.top/logo/CCTV13.png" group-title="央视频道",CCTV13
+http://61.162.52.6:8088/newlive/live/hls/14/live.m3u8$LR—IPV4【线路7】 【1920x1080@8087kbps 6.2Mbps】
+#EXTINF:-1 tvg-id="CCTV13" tvg-name="CCTV13" tvg-logo="https://tb.zbds.top/logo/CCTV13.png" group-title="央视频道",CCTV13
+http://123.123.205.109:9998/tsfile/live/0013_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@8125kbps 3.6Mbps】
 #EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://tb.zbds.top/logo/CCTV14.png" group-title="央视频道",CCTV14
-http://123.123.194.32:9998/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8081kbps 7.4Mbps】
+http://14.19.159.149:8100/udp/239.77.1.161:5146$LR—IPV4【线路1】 【1920x1080@6916kbps 5.9Mbps】
 #EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://tb.zbds.top/logo/CCTV14.png" group-title="央视频道",CCTV14
-http://61.162.52.6:8088/newlive/live/hls/15/live.m3u8$LR—IPV4【线路2】 【1920x1080@8354kbps 3.3Mbps】
+http://183.6.101.38:4022/udp/239.77.1.161:5146$LR—IPV4【线路2】 【1920x1080@6134kbps 5.6Mbps】
+#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://tb.zbds.top/logo/CCTV14.png" group-title="央视频道",CCTV14
+http://111.199.0.194:8686/rtp/239.3.1.65:8132$LR—IPV4【线路3】 【1920x1080@6788kbps 5.4Mbps】
+#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://tb.zbds.top/logo/CCTV14.png" group-title="央视频道",CCTV14
+http://123.123.194.32:9998/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7809kbps 8.6Mbps】
+#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://tb.zbds.top/logo/CCTV14.png" group-title="央视频道",CCTV14
+http://123.123.204.71:9998/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7809kbps 8.8Mbps】
+#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://tb.zbds.top/logo/CCTV14.png" group-title="央视频道",CCTV14
+http://61.162.52.6:8088/newlive/live/hls/15/live.m3u8$LR—IPV4【线路6】 【1920x1080@8112kbps 4.7Mbps】
+#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://tb.zbds.top/logo/CCTV14.png" group-title="央视频道",CCTV14
+http://123.123.205.109:9998/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@7861kbps 4.2Mbps】
+#EXTINF:-1 tvg-id="CCTV14" tvg-name="CCTV14" tvg-logo="https://tb.zbds.top/logo/CCTV14.png" group-title="央视频道",CCTV14
+http://219.140.4.76:7777/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@7909kbps 3.5Mbps】
+#EXTINF:-1 tvg-id="CCTV15" tvg-name="CCTV15" tvg-logo="https://tb.zbds.top/logo/CCTV15.png" group-title="央视频道",CCTV15
+http://183.6.101.38:4022/udp/239.77.1.239:5146$LR—IPV4【线路1】 【1920x1080@7276kbps 6.5Mbps】
+#EXTINF:-1 tvg-id="CCTV15" tvg-name="CCTV15" tvg-logo="https://tb.zbds.top/logo/CCTV15.png" group-title="央视频道",CCTV15
+http://111.199.0.194:8686/rtp/239.3.1.153:8136$LR—IPV4【线路2】 【1920x1080@6927kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="CCTV15" tvg-name="CCTV15" tvg-logo="https://tb.zbds.top/logo/CCTV15.png" group-title="央视频道",CCTV15
+http://14.19.159.149:8100/udp/239.77.1.239:5146$LR—IPV4【线路3】 【1920x1080@7162kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://tb.zbds.top/logo/CCTV16.png" group-title="央视频道",CCTV16
+http://183.6.101.38:4022/udp/239.77.0.165:5146$LR—IPV4【线路1】 【1920x1080@6898kbps 6.1Mbps】
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://tb.zbds.top/logo/CCTV16.png" group-title="央视频道",CCTV16
+http://111.199.0.194:8686/rtp/239.3.1.184:8001$LR—IPV4【线路2】 【1920x1080@6697kbps 5.7Mbps】
+#EXTINF:-1 tvg-id="CCTV16" tvg-name="CCTV16" tvg-logo="https://tb.zbds.top/logo/CCTV16.png" group-title="央视频道",CCTV16
+http://221.221.137.78:8000/tsfile/live/1001_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@9538kbps 9.7Mbps】
+#EXTINF:-1 tvg-id="CCTV17" tvg-name="CCTV17" tvg-logo="https://tb.zbds.top/logo/CCTV17.png" group-title="央视频道",CCTV17
+http://183.6.101.38:4022/udp/239.77.1.121:5146$LR—IPV4【线路1】 【1920x1080@7321kbps 6.3Mbps】
+#EXTINF:-1 tvg-id="CCTV17" tvg-name="CCTV17" tvg-logo="https://tb.zbds.top/logo/CCTV17.png" group-title="央视频道",CCTV17
+http://14.19.159.149:8100/udp/239.77.1.121:5146$LR—IPV4【线路2】 【1920x1080@7134kbps 4.7Mbps】
+#EXTINF:-1 tvg-id="CCTV17" tvg-name="CCTV17" tvg-logo="https://tb.zbds.top/logo/CCTV17.png" group-title="央视频道",CCTV17
+http://59.175.10.132:7777/tsfile/live/0112_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8038kbps 3.3Mbps】
 #EXTINF:-1 tvg-id="CETV1" tvg-name="CETV1" tvg-logo="https://tb.zbds.top/logo/CETV1.png" group-title="央视频道",CETV1
-http://111.199.0.194:8686/rtp/239.3.1.57:8152$LR—IPV4 【1920x1080@5768kbps 5.0Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.57:8152$LR—IPV4 【1920x1080@6906kbps 6.1Mbps】
+#EXTINF:-1 tvg-id="广东珠江" tvg-name="广东珠江" tvg-logo="https://tb.zbds.top/logo/广东珠江.png" group-title="广东频道",广东珠江
+http://14.19.159.149:8100/udp/239.77.0.1:5146$LR—IPV4 【1920x1080@6909kbps 6.2Mbps】
+#EXTINF:-1 tvg-id="广东体育" tvg-name="广东体育" tvg-logo="https://tb.zbds.top/logo/广东体育.png" group-title="广东频道",广东体育
+http://183.6.101.38:4022/udp/239.77.0.6:5146$LR—IPV4【线路1】 【1920x1080@6854kbps 5.9Mbps】
+#EXTINF:-1 tvg-id="广东体育" tvg-name="广东体育" tvg-logo="https://tb.zbds.top/logo/广东体育.png" group-title="广东频道",广东体育
+http://14.19.159.149:8100/udp/239.77.0.168:5146$LR—IPV4【线路2】 【1920x1080@9529kbps 6.4Mbps】
+#EXTINF:-1 tvg-id="广东民生" tvg-name="广东民生" tvg-logo="https://tb.zbds.top/logo/广东民生.png" group-title="广东频道",广东民生
+http://183.6.101.38:4022/udp/239.77.0.225:5146$LR—IPV4【线路1】 【1920x1080@7030kbps 5.9Mbps】
+#EXTINF:-1 tvg-id="广东民生" tvg-name="广东民生" tvg-logo="https://tb.zbds.top/logo/广东民生.png" group-title="广东频道",广东民生
+http://14.19.159.149:8100/udp/239.77.0.5:5146$LR—IPV4【线路2】 【1920x1080@7072kbps 5.3Mbps】
+#EXTINF:-1 tvg-id="广东少儿" tvg-name="广东少儿" tvg-logo="https://tb.zbds.top/logo/广东少儿.png" group-title="广东频道",广东少儿
+http://183.6.101.38:4022/udp/239.77.0.12:5146$LR—IPV4【线路1】 【1920x1080@7017kbps 6.1Mbps】
+#EXTINF:-1 tvg-id="广东少儿" tvg-name="广东少儿" tvg-logo="https://tb.zbds.top/logo/广东少儿.png" group-title="广东频道",广东少儿
+http://183.6.101.38:4022/udp/239.77.0.250:5146$LR—IPV4【线路2】 【1920x1080@6768kbps 5.6Mbps】
+#EXTINF:-1 tvg-id="广东影视" tvg-name="广东影视" tvg-logo="https://tb.zbds.top/logo/广东影视.png" group-title="广东频道",广东影视
+http://183.6.101.38:4022/udp/239.77.0.217:5146$LR—IPV4【线路1】 【1920x1080@7679kbps 6.4Mbps】
+#EXTINF:-1 tvg-id="广东影视" tvg-name="广东影视" tvg-logo="https://tb.zbds.top/logo/广东影视.png" group-title="广东频道",广东影视
+http://14.19.159.149:8100/udp/239.77.0.217:5146$LR—IPV4【线路2】 【1920x1080@7803kbps 6.5Mbps】
+#EXTINF:-1 tvg-id="经济科教" tvg-name="经济科教" tvg-logo="https://tb.zbds.top/logo/经济科教.png" group-title="广东频道",经济科教
+http://14.19.159.149:8100/udp/239.77.0.85:5146$LR—IPV4【线路1】 【1920x1080@6599kbps 5.9Mbps】
+#EXTINF:-1 tvg-id="经济科教" tvg-name="经济科教" tvg-logo="https://tb.zbds.top/logo/经济科教.png" group-title="广东频道",经济科教
+http://14.19.159.149:8100/udp/239.77.0.8:5146$LR—IPV4【线路2】 【1920x1080@6809kbps 5.8Mbps】
+#EXTINF:-1 tvg-id="经济科教" tvg-name="经济科教" tvg-logo="https://tb.zbds.top/logo/经济科教.png" group-title="广东频道",经济科教
+http://183.6.101.38:4022/udp/239.77.0.8:5146$LR—IPV4【线路3】 【1920x1080@7010kbps 6.1Mbps】
+#EXTINF:-1 tvg-id="岭南戏曲" tvg-name="岭南戏曲" tvg-logo="https://tb.zbds.top/logo/岭南戏曲.png" group-title="广东频道",岭南戏曲
+http://183.6.101.38:4022/udp/239.77.0.16:5146$LR—IPV4【线路1】 【1920x1080@6871kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="岭南戏曲" tvg-name="岭南戏曲" tvg-logo="https://tb.zbds.top/logo/岭南戏曲.png" group-title="广东频道",岭南戏曲
+http://14.19.159.149:8100/udp/239.77.0.16:5146$LR—IPV4【线路2】 【1920x1080@7183kbps 6.1Mbps】
+#EXTINF:-1 tvg-id="大湾区卫视" tvg-name="大湾区卫视" tvg-logo="https://tb.zbds.top/logo/大湾区卫视.png" group-title="广东频道",大湾区卫视
+http://183.6.101.38:4022/udp/239.77.0.215:5146$LR—IPV4【线路1】 【1920x1080@7818kbps 6.4Mbps】
+#EXTINF:-1 tvg-id="大湾区卫视" tvg-name="大湾区卫视" tvg-logo="https://tb.zbds.top/logo/大湾区卫视.png" group-title="广东频道",大湾区卫视
+http://14.19.159.149:8100/udp/239.77.0.9:5146$LR—IPV4【线路2】 【1920x1080@6904kbps 5.3Mbps】
+#EXTINF:-1 tvg-id="广州综合" tvg-name="广州综合" tvg-logo="https://tb.zbds.top/logo/广州综合.png" group-title="广东频道",广州综合
+http://183.6.101.38:4022/udp/239.253.43.71:5146$LR—IPV4 【1920x1080@6500kbps 5.4Mbps】
+#EXTINF:-1 tvg-id="广州竞赛" tvg-name="广州竞赛" tvg-logo="https://tb.zbds.top/logo/广州竞赛.png" group-title="广东频道",广州竞赛
+http://183.6.101.38:4022/udp/239.253.43.75:5146$LR—IPV4【线路1】 【1920x1080@6401kbps 5.1Mbps】
+#EXTINF:-1 tvg-id="广州竞赛" tvg-name="广州竞赛" tvg-logo="https://tb.zbds.top/logo/广州竞赛.png" group-title="广东频道",广州竞赛
+http://14.19.159.149:8100/udp/239.253.43.75:5146$LR—IPV4【线路2】 【1920x1080@6830kbps 4.5Mbps】
+#EXTINF:-1 tvg-id="广州竞赛" tvg-name="广州竞赛" tvg-logo="https://tb.zbds.top/logo/广州竞赛.png" group-title="广东频道",广州竞赛
+http://183.6.101.38:4022/udp/239.253.43.70:5146$LR—IPV4【线路3】 【1920x1080@6139kbps 4.9Mbps】
+#EXTINF:-1 tvg-id="江门综合" tvg-name="江门综合" tvg-logo="https://tb.zbds.top/logo/江门综合.png" group-title="广东频道",江门综合
+http://183.6.101.38:4022/udp/239.77.0.201:5146$LR—IPV4 【1920x1080@7123kbps 6.3Mbps】
+#EXTINF:-1 tvg-id="佛山综合" tvg-name="佛山综合" tvg-logo="https://tb.zbds.top/logo/佛山综合.png" group-title="广东频道",佛山综合
+http://14.19.159.149:8100/udp/239.253.43.57:5146$LR—IPV4【线路1】 【1920x1080@6996kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="佛山综合" tvg-name="佛山综合" tvg-logo="https://tb.zbds.top/logo/佛山综合.png" group-title="广东频道",佛山综合
+http://183.6.101.38:4022/udp/239.253.43.57:5146$LR—IPV4【线路2】 【1920x1080@7027kbps 5.9Mbps】
 #EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://tb.zbds.top/logo/深圳卫视.png" group-title="广东频道",深圳卫视
-http://111.199.0.194:8686/rtp/239.3.1.134:8020$LR—IPV4【线路1】 【1920x1080@6340kbps 5.1Mbps】
+http://183.6.101.38:4022/udp/239.77.1.148:5146$LR—IPV4【线路1】 【1920x1080@7829kbps 6.8Mbps】
 #EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://tb.zbds.top/logo/深圳卫视.png" group-title="广东频道",深圳卫视
-http://123.123.194.32:9998/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7581kbps 7.3Mbps】
+http://14.19.159.149:8100/udp/239.77.1.21:5146$LR—IPV4【线路2】 【1920x1080@7089kbps 6.1Mbps】
 #EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://tb.zbds.top/logo/深圳卫视.png" group-title="广东频道",深圳卫视
-http://221.221.137.78:9000/tsfile/live/0126_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7383kbps 4.6Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.134:8020$LR—IPV4【线路3】 【1920x1080@7096kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://tb.zbds.top/logo/深圳卫视.png" group-title="广东频道",深圳卫视
+http://14.19.159.149:8100/udp/239.77.0.92:5146$LR—IPV4【线路4】 【1920x1080@7182kbps 6.3Mbps】
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://tb.zbds.top/logo/深圳卫视.png" group-title="广东频道",深圳卫视
+http://183.6.101.38:4022/udp/239.77.1.21:5146$LR—IPV4【线路5】 【1920x1080@7432kbps 6.2Mbps】
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://tb.zbds.top/logo/深圳卫视.png" group-title="广东频道",深圳卫视
+http://183.185.139.85:9020/rtp/226.0.2.147:9088$LR—IPV4【线路6】 【1920x1080@6360kbps 5.3Mbps】
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://tb.zbds.top/logo/深圳卫视.png" group-title="广东频道",深圳卫视
+http://14.19.159.149:8100/udp/239.77.1.3:5146$LR—IPV4【线路7】 【1920x1080@7841kbps 5.7Mbps】
+#EXTINF:-1 tvg-id="深圳卫视" tvg-name="深圳卫视" tvg-logo="https://tb.zbds.top/logo/深圳卫视.png" group-title="广东频道",深圳卫视
+http://14.19.159.149:8100/udp/239.77.1.148:5146$LR—IPV4【线路8】 【1920x1080@7822kbps 5.4Mbps】
 #EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://tb.zbds.top/logo/湖南卫视.png" group-title="卫视频道",湖南卫视
-http://123.123.194.32:9998/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4 【1920x1080@7744kbps 3.2Mbps】
-#EXTINF:-1 tvg-id="浙江卫视" tvg-name="浙江卫视" tvg-logo="https://tb.zbds.top/logo/浙江卫视.png" group-title="卫视频道",浙江卫视
-http://120.40.39.246:352/newlive/live/hls/32/live.m3u8$LR—IPV4 【1920x1080@8019kbps 4.1Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.112:3002$LR—IPV4【线路1】 【3840x2160@8245kbps 6.6Mbps】
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://tb.zbds.top/logo/湖南卫视.png" group-title="卫视频道",湖南卫视
+http://111.199.0.194:8686/rtp/239.3.1.132:8012$LR—IPV4【线路2】 【1920x1080@6232kbps 5.3Mbps】
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://tb.zbds.top/logo/湖南卫视.png" group-title="卫视频道",湖南卫视
+http://123.123.194.32:9998/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8193kbps 9.4Mbps】
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://tb.zbds.top/logo/湖南卫视.png" group-title="卫视频道",湖南卫视
+http://123.123.205.109:9998/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@8193kbps 9.2Mbps】
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://tb.zbds.top/logo/湖南卫视.png" group-title="卫视频道",湖南卫视
+http://123.123.204.71:9998/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@7724kbps 8.8Mbps】
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://tb.zbds.top/logo/湖南卫视.png" group-title="卫视频道",湖南卫视
+http://61.162.52.6:8088/newlive/live/hls/30/live.m3u8$LR—IPV4【线路6】 【1920x1080@8229kbps 4.1Mbps】
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://tb.zbds.top/logo/湖南卫视.png" group-title="卫视频道",湖南卫视
+http://219.140.4.76:7777/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路7】 【1920x1080@10172kbps 3.0Mbps】
+#EXTINF:-1 tvg-id="湖南卫视" tvg-name="湖南卫视" tvg-logo="https://tb.zbds.top/logo/湖南卫视.png" group-title="卫视频道",湖南卫视
+http://219.139.230.63:7777/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路8】 【1920x1080@10172kbps 2.9Mbps】
 #EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="https://tb.zbds.top/logo/东方卫视.png" group-title="卫视频道",东方卫视
-http://111.199.0.194:8686/rtp/239.3.1.136:8032$LR—IPV4【线路1】 【1920x1080@6121kbps 5.1Mbps】
+http://123.123.204.71:9998/tsfile/live/0107_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8206kbps 9.3Mbps】
 #EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="https://tb.zbds.top/logo/东方卫视.png" group-title="卫视频道",东方卫视
-http://123.123.194.32:9998/tsfile/live/0107_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7628kbps 5.4Mbps】
+http://221.221.137.78:8000/tsfile/live/0107_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@11527kbps 11.0Mbps】
 #EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="https://tb.zbds.top/logo/北京卫视.png" group-title="卫视频道",北京卫视
-http://111.199.0.194:8686/rtp/239.3.1.241:8000$LR—IPV4【线路1】 【1920x1080@6296kbps 5.2Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.139:8001$LR—IPV4【线路1】 【3840x2160@9491kbps 7.0Mbps】
 #EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="https://tb.zbds.top/logo/北京卫视.png" group-title="卫视频道",北京卫视
-http://111.199.0.194:8686/rtp/239.3.1.140:8001$LR—IPV4【线路2】 【1920x1080@6205kbps 5.1Mbps】
+http://183.185.139.85:9020/rtp/226.0.2.177:9328$LR—IPV4【线路2】 【1920x1080@2671kbps 1.2Mbps】
 #EXTINF:-1 tvg-id="北京卫视" tvg-name="北京卫视" tvg-logo="https://tb.zbds.top/logo/北京卫视.png" group-title="卫视频道",北京卫视
-http://221.221.137.78:9000/tsfile/live/0122_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8084kbps 6.8Mbps】
+http://42.227.91.32:9003/hls/31/index.m3u8$LR—IPV4【线路3】 【1920x1080@7921kbps 4.4Mbps】
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="https://tb.zbds.top/logo/江苏卫视.png" group-title="卫视频道",江苏卫视
+http://183.185.139.85:9020/rtp/226.0.2.176:9320$LR—IPV4【线路1】 【1920x1080@9645kbps 7.7Mbps】
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="https://tb.zbds.top/logo/江苏卫视.png" group-title="卫视频道",江苏卫视
+http://123.123.204.71:9998/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7357kbps 8.3Mbps】
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="https://tb.zbds.top/logo/江苏卫视.png" group-title="卫视频道",江苏卫视
+http://123.123.194.32:9998/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7357kbps 8.4Mbps】
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="https://tb.zbds.top/logo/江苏卫视.png" group-title="卫视频道",江苏卫视
+http://123.123.205.109:9998/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7952kbps 8.9Mbps】
+#EXTINF:-1 tvg-id="江苏卫视" tvg-name="江苏卫视" tvg-logo="https://tb.zbds.top/logo/江苏卫视.png" group-title="卫视频道",江苏卫视
+http://221.221.137.78:8000/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路5】 【1920x1080@10137kbps 8.5Mbps】
 #EXTINF:-1 tvg-id="安徽卫视" tvg-name="安徽卫视" tvg-logo="https://tb.zbds.top/logo/安徽卫视.png" group-title="卫视频道",安徽卫视
-http://111.199.0.194:8686/rtp/239.3.1.211:8064$LR—IPV4【线路1】 【1920x1080@4751kbps 4.2Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.211:8064$LR—IPV4【线路1】 【1920x1080@6726kbps 5.9Mbps】
 #EXTINF:-1 tvg-id="安徽卫视" tvg-name="安徽卫视" tvg-logo="https://tb.zbds.top/logo/安徽卫视.png" group-title="卫视频道",安徽卫视
-http://123.123.194.32:9998/tsfile/live/0130_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8047kbps 3.9Mbps】
+http://123.123.204.71:9998/tsfile/live/0130_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7911kbps 8.5Mbps】
+#EXTINF:-1 tvg-id="安徽卫视" tvg-name="安徽卫视" tvg-logo="https://tb.zbds.top/logo/安徽卫视.png" group-title="卫视频道",安徽卫视
+http://42.227.91.32:9003/hls/34/index.m3u8$LR—IPV4【线路3】 【1920x1080@7906kbps 4.0Mbps】
 #EXTINF:-1 tvg-id="重庆卫视" tvg-name="重庆卫视" tvg-logo="https://tb.zbds.top/logo/重庆卫视.png" group-title="卫视频道",重庆卫视
-http://111.199.0.194:8686/rtp/239.3.1.122:8160$LR—IPV4 【1920x1080@3962kbps 3.2Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.122:8160$LR—IPV4 【1920x1080@5097kbps 4.2Mbps】
 #EXTINF:-1 tvg-id="东南卫视" tvg-name="东南卫视" tvg-logo="https://tb.zbds.top/logo/东南卫视.png" group-title="卫视频道",东南卫视
-http://118.122.144.115:8888/newlive/live/hls/20/live.m3u8$LR—IPV4 【1920x1080@8004kbps 3.2Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.156:8148$LR—IPV4 【1920x1080@5126kbps 3.9Mbps】
 #EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="https://tb.zbds.top/logo/广东卫视.png" group-title="卫视频道",广东卫视
-http://111.199.0.194:8686/rtp/239.3.1.142:8048$LR—IPV4【线路1】 【1920x1080@6459kbps 5.3Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.142:8048$LR—IPV4【线路1】 【1920x1080@7532kbps 5.6Mbps】
 #EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="https://tb.zbds.top/logo/广东卫视.png" group-title="卫视频道",广东卫视
-http://110.72.85.118:808/hls/11/index.m3u8$LR—IPV4【线路2】 【1920x1080@7965kbps 7.7Mbps】
+http://123.123.194.32:9998/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@7798kbps 8.9Mbps】
 #EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="https://tb.zbds.top/logo/广东卫视.png" group-title="卫视频道",广东卫视
-http://118.122.144.115:8888/newlive/live/hls/34/live.m3u8$LR—IPV4【线路3】 【1920x1080@8647kbps 7.2Mbps】
-#EXTINF:-1 tvg-id="广西卫视" tvg-name="广西卫视" tvg-logo="https://tb.zbds.top/logo/广西卫视.png" group-title="卫视频道",广西卫视
-http://110.72.85.118:808/hls/9/index.m3u8$LR—IPV4 【1920x1080@8358kbps 7.2Mbps】
+http://123.123.204.71:9998/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7798kbps 8.8Mbps】
+#EXTINF:-1 tvg-id="广东卫视" tvg-name="广东卫视" tvg-logo="https://tb.zbds.top/logo/广东卫视.png" group-title="卫视频道",广东卫视
+http://123.123.205.109:9998/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路4】 【1920x1080@7373kbps 7.8Mbps】
 #EXTINF:-1 tvg-id="贵州卫视" tvg-name="贵州卫视" tvg-logo="https://tb.zbds.top/logo/贵州卫视.png" group-title="卫视频道",贵州卫视
-http://123.123.194.32:9998/tsfile/live/0120_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4 【1920x1080@7033kbps 3.1Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.149:8076$LR—IPV4【线路1】 【1920x1080@5477kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="贵州卫视" tvg-name="贵州卫视" tvg-logo="https://tb.zbds.top/logo/贵州卫视.png" group-title="卫视频道",贵州卫视
+http://123.123.204.71:9998/tsfile/live/0120_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@6464kbps 7.9Mbps】
+#EXTINF:-1 tvg-id="贵州卫视" tvg-name="贵州卫视" tvg-logo="https://tb.zbds.top/logo/贵州卫视.png" group-title="卫视频道",贵州卫视
+http://123.123.194.32:9998/tsfile/live/0120_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@6464kbps 7.8Mbps】
 #EXTINF:-1 tvg-id="河北卫视" tvg-name="河北卫视" tvg-logo="https://tb.zbds.top/logo/河北卫视.png" group-title="卫视频道",河北卫视
-http://221.221.137.78:9000/tsfile/live/0117_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@7933kbps 4.0Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.148:8072$LR—IPV4【线路1】 【1920x1080@5776kbps 4.5Mbps】
 #EXTINF:-1 tvg-id="河北卫视" tvg-name="河北卫视" tvg-logo="https://tb.zbds.top/logo/河北卫视.png" group-title="卫视频道",河北卫视
-http://118.122.144.115:8888/newlive/live/hls/33/live.m3u8$LR—IPV4【线路2】 【1920x1080@8241kbps 4.0Mbps】
-#EXTINF:-1 tvg-id="河南卫视" tvg-name="河南卫视" tvg-logo="https://tb.zbds.top/logo/河南卫视.png" group-title="卫视频道",河南卫视
-http://221.221.137.78:8000/tsfile/live/0139_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4 【1920x1080@11358kbps 4.8Mbps】
+http://221.221.137.78:8000/tsfile/live/0117_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@5239kbps 5.6Mbps】
+#EXTINF:-1 tvg-id="河北卫视" tvg-name="河北卫视" tvg-logo="https://tb.zbds.top/logo/河北卫视.png" group-title="卫视频道",河北卫视
+http://61.162.52.6:8088/newlive/live/hls/33/live.m3u8$LR—IPV4【线路3】 【1920x1080@6226kbps 4.1Mbps】
 #EXTINF:-1 tvg-id="黑龙江卫视" tvg-name="黑龙江卫视" tvg-logo="https://tb.zbds.top/logo/黑龙江卫视.png" group-title="卫视频道",黑龙江卫视
-http://118.122.144.115:8888/newlive/live/hls/38/live.m3u8$LR—IPV4 【1920x1080@2303kbps 1.7Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.133:8016$LR—IPV4 【1920x1080@4770kbps 4.0Mbps】
 #EXTINF:-1 tvg-id="湖北卫视" tvg-name="湖北卫视" tvg-logo="https://tb.zbds.top/logo/湖北卫视.png" group-title="卫视频道",湖北卫视
-http://111.199.0.194:8686/rtp/239.3.1.138:8044$LR—IPV4【线路1】 【1920x1080@4834kbps 2.9Mbps】
+http://123.123.194.32:9998/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路1】 【1920x1080@8139kbps 8.7Mbps】
 #EXTINF:-1 tvg-id="湖北卫视" tvg-name="湖北卫视" tvg-logo="https://tb.zbds.top/logo/湖北卫视.png" group-title="卫视频道",湖北卫视
-http://123.123.194.32:9998/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8235kbps 7.8Mbps】
+http://123.123.204.71:9998/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8139kbps 8.5Mbps】
 #EXTINF:-1 tvg-id="湖北卫视" tvg-name="湖北卫视" tvg-logo="https://tb.zbds.top/logo/湖北卫视.png" group-title="卫视频道",湖北卫视
-http://111.4.82.49:8008/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8155kbps 4.9Mbps】
+http://123.123.205.109:9998/tsfile/live/0132_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@8175kbps 8.0Mbps】
 #EXTINF:-1 tvg-id="湖北卫视" tvg-name="湖北卫视" tvg-logo="https://tb.zbds.top/logo/湖北卫视.png" group-title="卫视频道",湖北卫视
-http://120.40.39.246:352/newlive/live/hls/36/live.m3u8$LR—IPV4【线路4】 【1920x1080@6195kbps 2.4Mbps】
-#EXTINF:-1 tvg-id="江西卫视" tvg-name="江西卫视" tvg-logo="https://tb.zbds.top/logo/江西卫视.png" group-title="卫视频道",江西卫视
-http://111.199.0.194:8686/rtp/239.3.1.123:8164$LR—IPV4【线路1】 【1920x1080@5727kbps 4.9Mbps】
-#EXTINF:-1 tvg-id="江西卫视" tvg-name="江西卫视" tvg-logo="https://tb.zbds.top/logo/江西卫视.png" group-title="卫视频道",江西卫视
-http://221.221.137.78:8000/tsfile/live/0138_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8306kbps 3.7Mbps】
+http://118.122.144.115:8888/newlive/live/hls/36/live.m3u8$LR—IPV4【线路4】 【1920x1080@8618kbps 3.5Mbps】
+#EXTINF:-1 tvg-id="湖北卫视" tvg-name="湖北卫视" tvg-logo="https://tb.zbds.top/logo/湖北卫视.png" group-title="卫视频道",湖北卫视
+http://42.227.91.32:9003/hls/37/index.m3u8$LR—IPV4【线路5】 【1920x1080@8175kbps 3.2Mbps】
+#EXTINF:-1 tvg-id="湖北卫视" tvg-name="湖北卫视" tvg-logo="https://tb.zbds.top/logo/湖北卫视.png" group-title="卫视频道",湖北卫视
+http://120.40.39.246:352/newlive/live/hls/36/live.m3u8$LR—IPV4【线路6】 【1920x1080@6291kbps 2.2Mbps】
 #EXTINF:-1 tvg-id="吉林卫视" tvg-name="吉林卫视" tvg-logo="https://tb.zbds.top/logo/吉林卫视.png" group-title="卫视频道",吉林卫视
-http://111.199.0.194:8686/rtp/239.3.1.240:8172$LR—IPV4 【1920x1080@6061kbps 4.9Mbps】
-#EXTINF:-1 tvg-id="辽宁卫视" tvg-name="辽宁卫视" tvg-logo="https://tb.zbds.top/logo/辽宁卫视.png" group-title="卫视频道",辽宁卫视
-http://111.199.0.194:8686/rtp/239.3.1.210:8056$LR—IPV4 【1920x1080@4348kbps 3.1Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.240:8172$LR—IPV4 【1920x1080@6905kbps 6.0Mbps】
 #EXTINF:-1 tvg-id="宁夏卫视" tvg-name="宁夏卫视" tvg-logo="https://tb.zbds.top/logo/宁夏卫视.png" group-title="卫视频道",宁夏卫视
-http://219.145.59.166:8888/tsfile/live/1049_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4 【1920x1080@8207kbps 3.7Mbps】
+http://183.185.139.85:9020/rtp/226.0.2.64:8424$LR—IPV4 【1920x1080@2342kbps 1.3Mbps】
+#EXTINF:-1 tvg-id="青海卫视" tvg-name="青海卫视" tvg-logo="https://tb.zbds.top/logo/青海卫视.png" group-title="卫视频道",青海卫视
+http://42.227.91.32:9003/hls/53/index.m3u8$LR—IPV4 【1920x1080@8220kbps 3.5Mbps】
 #EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="https://tb.zbds.top/logo/山东卫视.png" group-title="卫视频道",山东卫视
-http://111.199.0.194:8686/rtp/239.3.1.209:8052$LR—IPV4【线路1】 【1920x1080@6123kbps 4.6Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.209:8052$LR—IPV4【线路1】 【1920x1080@6941kbps 6.1Mbps】
 #EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="https://tb.zbds.top/logo/山东卫视.png" group-title="卫视频道",山东卫视
-http://221.221.137.78:8000/tsfile/live/0131_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路2】 【1920x1080@8378kbps 7.3Mbps】
-#EXTINF:-1 tvg-id="山东卫视" tvg-name="山东卫视" tvg-logo="https://tb.zbds.top/logo/山东卫视.png" group-title="卫视频道",山东卫视
-http://221.221.137.78:9000/tsfile/live/0131_1.m3u8?key=txiptv&playlive=1&authid=0$LR—IPV4【线路3】 【1920x1080@7125kbps 4.3Mbps】
+http://42.227.91.32:9003/hls/33/index.m3u8$LR—IPV4【线路2】 【1920x1080@7862kbps 3.7Mbps】
 #EXTINF:-1 tvg-id="天津卫视" tvg-name="天津卫视" tvg-logo="https://tb.zbds.top/logo/天津卫视.png" group-title="卫视频道",天津卫视
-http://111.199.0.194:8686/rtp/239.3.1.141:1234$LR—IPV4【线路1】 【1920x1080@6034kbps 4.9Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.141:1234$LR—IPV4【线路1】 【1920x1080@6789kbps 5.8Mbps】
 #EXTINF:-1 tvg-id="天津卫视" tvg-name="天津卫视" tvg-logo="https://tb.zbds.top/logo/天津卫视.png" group-title="卫视频道",天津卫视
-http://42.227.91.32:9003/hls/32/index.m3u8$LR—IPV4【线路2】 【1920x1080@7884kbps 3.5Mbps】
+http://42.227.91.32:9003/hls/32/index.m3u8$LR—IPV4【线路2】 【1920x1080@8033kbps 4.3Mbps】
+#EXTINF:-1 tvg-id="西藏卫视" tvg-name="西藏卫视" tvg-logo="https://tb.zbds.top/logo/西藏卫视.png" group-title="卫视频道",西藏卫视
+http://183.185.139.85:9020/rtp/226.0.2.66:8440$LR—IPV4 【1920x1080@4716kbps 3.9Mbps】
+#EXTINF:-1 tvg-id="海峡卫视" tvg-name="海峡卫视" tvg-logo="https://tb.zbds.top/logo/海峡卫视.png" group-title="卫视频道",海峡卫视
+http://61.162.52.6:8088/newlive/live/hls/27/live.m3u8$LR—IPV4 【1920x1080@8099kbps 6.0Mbps】
+#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://tb.zbds.top/logo/CHC动作电影.png" group-title="影视频道",CHC动作电影
+http://42.227.91.32:9003/hls/60/index.m3u8$LR—IPV4 【1920x1080@7904kbps 4.2Mbps】
 #EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://tb.zbds.top/logo/CHC家庭影院.png" group-title="影视频道",CHC家庭影院
-http://111.199.0.194:8686/rtp/239.3.1.93:4120$LR—IPV4 【1920x1080@2186kbps 1.9Mbps】
+http://111.199.0.194:8686/rtp/239.3.1.93:4120$LR—IPV4【线路1】 【1920x1080@2120kbps 1.9Mbps】
+#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://tb.zbds.top/logo/CHC家庭影院.png" group-title="影视频道",CHC家庭影院
+http://42.227.91.32:9003/hls/61/index.m3u8$LR—IPV4【线路2】 【1920x1080@7963kbps 4.2Mbps】
